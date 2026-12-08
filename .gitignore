@@ -41,7 +41,8 @@ yarn-error.log*
 next-env.d.ts
 
 # agents and notes
-.agents/
+.agents/*
+!.agents/environment.json
 obsidian-vault/
 
 scratch/
