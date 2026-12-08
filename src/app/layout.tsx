@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://samariatech.com'),
+  metadataBase: new URL('https://www.samariatech.co.zw'),
   title: 'Samaria Tech | Web Development, Software & Tech Solutions',
   description:
     'Samaria Tech builds high-performance websites, custom web applications, and practical tech solutions for businesses.',
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     title: 'Samaria Tech | Web Development, Software & Tech Solutions',
     description:
       'Samaria Tech builds high-performance websites, custom web applications, and practical tech solutions for businesses.',
-    url: 'https://samariatech.com',
+    url: 'https://www.samariatech.co.zw',
     siteName: 'Samaria Tech',
     images: [
       {
