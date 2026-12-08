@@ -1,23 +1,15 @@
-import fs from 'fs';
-import path from 'path';
+import { serveTemplate } from '@/lib/serve-template';
 
 const SLUG_MAP: Record<string, string> = {
   'a-new-economy-is-knocking': 'post-a-new-economy-is-knocking.html',
   'engineering-the-systems-of-abundance': 'post-engineering-the-systems-of-abundance.html',
   'turning-sci-fi-into-economic-fact': 'post-turning-sci-fi-into-economic-fact.html',
-  'we-engineer-the-future-economy-in-the-real-world-not-in-theory': 'post-we-engineer-the-future-economy-in-the-real-world-not-in-theory.html',
+  'we-engineer-the-future-economy-in-the-real-world-not-in-theory':
+    'post-we-engineer-the-future-economy-in-the-real-world-not-in-theory.html',
 };
 
-function get404Response() {
-  const notFoundPath = path.join(process.cwd(), 'src', 'templates', '404.html');
-  const html = fs.existsSync(notFoundPath) ? fs.readFileSync(notFoundPath, 'utf-8') : '404 - Page not found';
-  return new Response(html, {
-    status: 404,
-    headers: {
-      'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'no-cache, no-store, must-revalidate',
-    },
-  });
+export function generateStaticParams() {
+  return Object.keys(SLUG_MAP).map((slug) => ({ slug }));
 }
 
 export async function GET(
@@ -28,21 +20,8 @@ export async function GET(
   const templateName = SLUG_MAP[slug];
 
   if (!templateName) {
-    return get404Response();
+    return serveTemplate('404.html', { status: 404 });
   }
 
-  const filePath = path.join(process.cwd(), 'src', 'templates', templateName);
-  if (!fs.existsSync(filePath)) {
-    return get404Response();
-  }
-
-  const html = fs.readFileSync(filePath, 'utf-8');
-
-  return new Response(html, {
-    status: 200,
-    headers: {
-      'Content-Type': 'text/html; charset=utf-8',
-      'Cache-Control': 'no-cache, no-store, must-revalidate',
-    },
-  });
+  return serveTemplate(templateName);
 }

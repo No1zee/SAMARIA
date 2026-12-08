@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Privacy Policy | Samaria Tech</title>
+  <meta name="description" content="How Samaria Tech collects, processes, protects, and retains information submitted through our website, contact forms, and Scope Architect platform."/>
+  <link rel="canonical" href="https://www.samariatech.co.zw/privacy"/>
+  <meta property="og:title" content="Privacy Policy | Samaria Tech"/>
+  <meta property="og:description" content="How Samaria Tech collects, processes, protects, and retains information submitted through our website, contact forms, and Scope Architect platform."/>
+  <meta property="og:url" content="https://www.samariatech.co.zw/privacy"/>
+  <meta property="og:image" content="https://www.samariatech.co.zw/og-image.png"/>
+  <meta property="og:type" content="website"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="Privacy Policy | Samaria Tech"/>
+  <meta name="twitter:description" content="How Samaria Tech collects, processes, protects, and retains information submitted through our website, contact forms, and Scope Architect platform."/>
+  <meta name="twitter:image" content="https://www.samariatech.co.zw/og-image.png"/>
+
+  <link href="/favicon.ico" rel="shortcut icon" type="image/x-icon"/>
+  <link href="/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
+  <link href="/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/>
+  <link href="/favicon-48x48.png" rel="icon" sizes="48x48" type="image/png"/>
+  <link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      min-height: 100%;
+      width: 100%;
+      background-color: #080808;
+      color: #f5f5f5;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.65;
+    }
+    body {
+      display: flex;
+      justify-content: center;
+      padding: 3.5rem 1.25rem 4.5rem;
+    }
+    .background-ambient {
+      position: fixed;
+      top: 25%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 720px;
+      height: 720px;
+      background: radial-gradient(circle, rgba(222, 179, 74, 0.08) 0%, rgba(8, 8, 8, 0) 70%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .samaria-noise-overlay {
+      position: fixed;
+      top: -100%;
+      left: -100%;
+      width: 300%;
+      height: 300%;
+      pointer-events: none;
+      opacity: 0.04;
+      z-index: 9999;
+      background-image: url("/noise.png");
+      background-repeat: repeat;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      animation: 2.5s steps(5, end) infinite noise-grain;
+    }
+    @keyframes noise-grain {
+      0%   { transform: translate3d(0, 0, 0); }
+      20%  { transform: translate3d(-3%, -6%, 0); }
+      40%  { transform: translate3d(-8%, 3%, 0); }
+      60%  { transform: translate3d(4%, -10%, 0); }
+      80%  { transform: translate3d(-3%, 7%, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .samaria-noise-overlay {
+        animation: none !important;
+      }
+    }
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 780px;
+      padding: 3rem 2.75rem;
+      background: rgba(18, 18, 18, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 16px;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.85rem;
+      border: 1px solid rgba(222, 179, 74, 0.35);
+      border-radius: 9999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #deb34a;
+      margin-bottom: 1.5rem;
+      background: rgba(222, 179, 74, 0.05);
+    }
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #deb34a;
+    }
+    h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      margin-bottom: 0.6rem;
+      line-height: 1.15;
+    }
+    .meta-updated {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.5);
+      margin-bottom: 2.25rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    section {
+      margin-bottom: 1.9rem;
+    }
+    h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #deb34a;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.65rem;
+    }
+    p, li {
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.78);
+      margin-bottom: 0.75rem;
+    }
+    ul {
+      padding-left: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+    li {
+      margin-bottom: 0.45rem;
+    }
+    a.inline-link {
+      color: #deb34a;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    a.inline-link:hover {
+      color: #f2cf78;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 2.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.82rem 1.6rem;
+      border-radius: 8px;
+      background: #deb34a;
+      color: #080808;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn-primary:hover {
+      background: #e6be65;
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.82rem 1.5rem;
+      border-radius: 8px;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.32);
+    }
+    @media (max-width: 640px) {
+      body {
+        padding: 1.75rem 0.9rem 3rem;
+      }
+      .container {
+        padding: 2rem 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="samaria-noise-overlay" aria-hidden="true"></div>
+  <div class="background-ambient" aria-hidden="true"></div>
+  <main class="container">
+    <div class="eyebrow">
+      <span class="eyebrow-dot" aria-hidden="true"></span>
+      <span>Legal &amp; Governance</span>
+    </div>
+    <h1>Privacy Policy</h1>
+    <div class="meta-updated">Samaria Tech &bull; Effective 2026 &bull; Data Protection &amp; Compliance</div>
+
+    <section>
+      <h2>1. Scope &amp; Data Controller</h2>
+      <p>Samaria Tech (&ldquo;Samaria Tech&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) operates <a class="inline-link" href="https://www.samariatech.co.zw">https://www.samariatech.co.zw</a>. Our compliance and data-protection practices are designed in alignment with Zimbabwe&rsquo;s Cyber and Data Protection Act [Chapter 12:07] and international data-protection standards.</p>
+      <p>For all privacy questions or data requests, contact our compliance desk at <a class="inline-link" href="mailto:contact@samariatech.com">contact@samariatech.com</a>.</p>
+    </section>
+
+    <section>
+      <h2>2. Information We Collect</h2>
+      <p>We minimize data collection to information you intentionally submit when reaching out to us:</p>
+      <ul>
+        <li><strong>Contact Forms:</strong> your name, email address, and message submitted through our homepage or editorial pages.</li>
+        <li><strong>Scope Architect Wizard (<code>/scope</code>):</strong> your full name, work email, organization or company, target kickoff timeline, selected platform and capability specifications, and any engineering requirements you provide.</li>
+        <li><strong>Essential Technical Logs:</strong> transient server logs (such as IP-based rate limiting to prevent automated form abuse) that are not used to build marketing profiles.</li>
+      </ul>
+      <p>We do not deploy third-party behavioral advertising trackers, cross-site tracking pixels, or ad-targeting cookies.</p>
+    </section>
+
+    <section>
+      <h2>3. How We Use Your Information</h2>
+      <p>Submitted information is used solely to:</p>
+      <ul>
+        <li>Respond to your project inquiries, RFP specifications, and partnership requests.</li>
+        <li>Prepare technical proposals, architectural scoping estimates, and statements of work.</li>
+        <li>Maintain service security, prevent spam or abuse, and satisfy applicable legal obligations.</li>
+      </ul>
+      <p>We never sell, rent, or broker personal or project data to third parties.</p>
+    </section>
+
+    <section>
+      <h2>4. Data Security &amp; Retention</h2>
+      <p>All submissions are transmitted over encrypted TLS connections and routed directly to authorized Samaria Tech engineering and leadership personnel via secured mail infrastructure. We retain inquiry and specification records only for as long as needed to evaluate or deliver a client engagement or as required by applicable law.</p>
+    </section>
+
+    <section>
+      <h2>5. Your Rights</h2>
+      <p>You may request access to, correction of, or deletion of personal information you have provided to us, or withdraw consent for follow-up communications at any time, by emailing <a class="inline-link" href="mailto:contact@samariatech.com">contact@samariatech.com</a>.</p>
+    </section>
+
+    <div class="actions">
+      <a href="/" class="btn-primary">Return Home</a>
+      <a href="/scope" class="btn-secondary">Start a Project</a>
+    </div>
+  </main>
+</body>
+</html>
