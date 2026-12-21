@@ -323,9 +323,10 @@
 
     .budget-tier {
       font-family: 'Fragment Mono', monospace;
-      font-size: 1.25rem;
+      font-size: 1.08rem;
       color: var(--gold-accent);
       font-weight: 600;
+      white-space: nowrap;
     }
 
     /* Right Column: Active Canvas Stage */
@@ -720,10 +721,289 @@
       margin-bottom: 2rem;
     }
 
+    /* Tabular numerals, Native View Transitions & Focus-Visible Polish */
+    @view-transition {
+      navigation: auto;
+    }
+
+    ::view-transition-old(root),
+    ::view-transition-new(root) {
+      animation-duration: 0.32s;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .spine-step-num,
+    .metric-value,
+    .budget-tier,
+    .stage-step-eyebrow,
+    .success-ref {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Subtle Sovereign Gold Pulse on Live Spec Ledger Update */
+    @keyframes specShimmer {
+      0% { opacity: 0.55; transform: scaleX(0.25); }
+      55% { opacity: 1; transform: scaleX(1); }
+      100% { opacity: 0.8; transform: scaleX(1); }
+    }
+
+    .sovereign-spec-card.is-updating::before {
+      animation: specShimmer 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Machined Gold Focus Sweep on Step 4 Inputs */
+    .form-group {
+      position: relative;
+    }
+
+    .form-group::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold-accent), #e8c670);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .form-group:focus-within::after {
+      transform: scaleX(1);
+    }
+
+    .form-group:focus-within .form-label {
+      color: var(--gold-accent);
+      transition: color 0.22s ease;
+    }
+
+    /* Discreet Print / Save Brief Button */
+    .btn-brief-print {
+      background: transparent;
+      border: 1px solid rgba(197, 160, 89, 0.38);
+      color: var(--gold-accent);
+      padding: 0.55rem 1.05rem;
+      font-family: 'Fragment Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+    }
+
+    .btn-brief-print:hover {
+      background-color: rgba(197, 160, 89, 0.12);
+      border-color: var(--gold-accent);
+      color: #f3f4f6;
+    }
+
+    .summary-header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .summary-header-kicker {
+      font-family: 'Fragment Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    /* Dedicated Print Sheet Header (Hidden on Screen, Shown in Print) */
+    .print-brief-header {
+      display: none !important;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    .spine-step-item:focus-visible,
+    .tactile-plate:focus-visible,
+    .cap-plate:focus-visible,
+    .velocity-plate:focus-visible {
+      outline: 2px solid var(--gold-accent);
+      outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation: none !important;
+      }
+
+      .sovereign-spec-card.is-updating::before {
+        animation: none !important;
+      }
+    }
+
+    /* Clean Architectural Print Stylesheet (@media print) */
+    @media print {
+      @page {
+        margin: 18mm;
+      }
+
+      body {
+        background: #FAF9F6 !important;
+        color: #161920 !important;
+        min-height: auto !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .scope-nav,
+      .spine-steps,
+      .scope-canvas,
+      .btn-brief-print,
+      .scope-mobile-home-btn {
+        display: none !important;
+      }
+
+      .print-brief-header {
+        display: flex !important;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-bottom: 16pt;
+        margin-bottom: 20pt;
+        border-bottom: 1.5pt solid #161920;
+      }
+
+      .print-brief-brand {
+        font-family: 'Flecha M', Georgia, serif;
+        font-size: 20pt;
+        color: #161920;
+        letter-spacing: -0.01em;
+      }
+
+      .print-brief-meta {
+        font-family: 'Fragment Mono', monospace;
+        font-size: 8.5pt;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: #525866;
+        text-align: right;
+      }
+
+      .scope-layout {
+        display: block !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+      }
+
+      .scope-spine {
+        position: static !important;
+        height: auto !important;
+        border: none !important;
+        padding: 0 !important;
+        background: transparent !important;
+        overflow: visible !important;
+      }
+
+      .sovereign-spec-card {
+        background: #FFFFFF !important;
+        border: 1pt solid #D4D8E0 !important;
+        padding: 20pt !important;
+        color: #161920 !important;
+      }
+
+      .sovereign-spec-card::before {
+        background: #6B0F26 !important;
+      }
+
+      .spec-header {
+        border-bottom: 1pt solid #E2E5EC !important;
+      }
+
+      .spec-tag,
+      .budget-tier {
+        color: #6B0F26 !important;
+      }
+
+      .spec-header div,
+      .metric-value {
+        color: #161920 !important;
+      }
+
+      .metric-label,
+      .budget-label {
+        color: #525866 !important;
+      }
+
+      .spec-stack-list {
+        border-top: 1pt solid #E2E5EC !important;
+      }
+
+      .spec-stack-badge {
+        background: #F4F5F7 !important;
+        border: 0.75pt solid #D4D8E0 !important;
+        color: #161920 !important;
+      }
+
+      .spec-budget-box {
+        background: #FAF9F6 !important;
+        border: 1pt solid #6B0F26 !important;
+      }
+
+      .spine-footer {
+        margin-top: 18pt !important;
+        border-top: 0.75pt solid #D4D8E0 !important;
+        color: #525866 !important;
+      }
+    }
+
+    .scope-preset-pill {
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.75rem;
+      padding: 0.35rem 0.6rem;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      background: rgba(197, 160, 89, 0.08);
+      color: #E5C17B;
+      font-family: 'Fragment Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: 2px;
+    }
+
+    .scope-preset-pill.is-visible {
+      display: inline-flex;
+    }
+
+    .rfp-error-banner {
+      display: none;
+      margin-bottom: 1rem;
+      padding: 0.75rem 1rem;
+      border: 1px solid rgba(214, 72, 102, 0.45);
+      background: rgba(107, 15, 38, 0.24);
+      color: #FFD6DF;
+      font-size: 0.84rem;
+      border-radius: 2px;
+    }
+
+    .rfp-error-banner.is-visible {
+      display: block;
+    }
+
     /* Mobile Responsive */
     @media screen and (max-width: 991px) {
+      .scope-nav {
+        padding: 0.85rem 1.25rem;
+      }
+
       .scope-layout {
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+        grid-template-columns: none;
+        min-height: auto;
       }
 
       .scope-nav-links {
@@ -732,20 +1012,32 @@
 
       .scope-mobile-home-btn {
         display: inline-flex !important;
+        align-items: center;
+        min-height: 40px;
       }
 
-      .scope-spine {
-        position: static;
-        height: auto;
-        border-right: none;
-        border-bottom: 1px solid var(--border-zinc);
-        padding: 1.5rem 1.25rem;
+      /* Unwrap spine on mobile so step progress sits at top, active wizard is immediately above the fold, and live spec card sits cleanly below */
+      .scope-spine,
+      .scope-spine > .scope-spine-main {
+        display: contents;
       }
 
       .spine-steps {
+        order: 1;
         flex-direction: row;
         justify-content: space-between;
-        margin-bottom: 1.25rem;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0;
+        padding: 0.9rem 1.25rem;
+        background-color: var(--panel-dark);
+        border-bottom: 1px solid var(--border-zinc);
+      }
+
+      .spine-step-item {
+        min-width: 44px;
+        min-height: 44px;
+        justify-content: center;
       }
 
       .spine-step-title {
@@ -753,18 +1045,42 @@
       }
 
       .scope-canvas {
-        padding: 2.25rem 1.25rem 4rem;
+        order: 2;
+        padding: 1.75rem 1.25rem 2.25rem;
+      }
+
+      .sovereign-spec-card {
+        order: 3;
+        margin: 0 1.25rem 2.5rem 1.25rem;
+        padding: 1.35rem;
+      }
+
+      .spine-footer {
+        order: 4;
+        padding: 0 1.25rem 2.5rem 1.25rem;
       }
 
       .plates-grid,
       .capabilities-grid,
       .velocity-grid,
-      .form-row {
+      .form-row,
+      .dispatch-summary-box {
         grid-template-columns: 1fr;
       }
 
       .stage-title {
-        font-size: 1.875rem;
+        font-size: 1.75rem;
+        line-height: 1.15;
+        text-wrap: balance;
+      }
+
+      .stage-footer {
+        gap: 0.75rem;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        min-height: 46px;
       }
     }
 
@@ -776,6 +1092,7 @@
       color: #fff;
       background-color: var(--maroon);
       padding: 0.5rem 1rem;
+      border-radius: 3px;
       text-decoration: none;
     }
   </style>
@@ -804,7 +1121,17 @@
 
     <!-- Left Column: Architectural Spine (Sticky) -->
     <aside class="scope-spine">
-      <div>
+      <div class="print-brief-header" aria-hidden="true">
+        <div>
+          <div class="print-brief-brand">Samaria Tech</div>
+          <div style="font-size: 9pt; color: #525866; margin-top: 3pt;">Architectural Scope Specification Brief</div>
+        </div>
+        <div class="print-brief-meta">
+          <div id="print-brief-ref">SAMARIA-SPEC-DRAFT</div>
+          <div>contact@samariatech.com</div>
+        </div>
+      </div>
+      <div class="scope-spine-main">
         <!-- Step Navigation -->
         <nav class="spine-steps" aria-label="Wizard Steps">
           <div class="spine-step-item is-active" data-step-target="1">
@@ -833,6 +1160,7 @@
               <div style="font-size: 0.875rem; color: #fff; font-weight: 500; margin-top: 0.25rem;">
                 Architectural Spec
               </div>
+              <div class="scope-preset-pill" id="scope-preset-badge"></div>
             </div>
             
           </div>
@@ -870,7 +1198,7 @@
         </div>
       </div>
 
-      <div style="padding-top: 2rem; border-top: 1px solid var(--border-zinc); font-size: 0.6875rem; color: var(--text-muted); display: flex; justify-content: space-between;">
+      <div class="spine-footer" style="padding-top: 2rem; border-top: 1px solid var(--border-zinc); font-size: 0.6875rem; color: var(--text-muted); display: flex; justify-content: space-between;">
         <span>Samaria Physical Intelligence Systems</span>
         <span style="font-family: 'Fragment Mono', monospace;">MMXXVI</span>
       </div>
@@ -1072,6 +1400,13 @@
         </header>
 
         <!-- Dynamic Spec Summary -->
+        <div class="summary-header-bar">
+          <span class="summary-header-kicker">Specification Overview</span>
+          <button type="button" class="btn-brief-print" id="print-brief-btn">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6V2H12V6M4 12H2.5C1.95 12 1.5 11.55 1.5 11V7.5C1.5 6.95 1.95 6.5 2.5 6.5H13.5C14.05 6.5 14.5 6.95 14.5 7.5V11C14.5 11.55 14.05 12 13.5 12H12M4 10H12V14H4V10Z" stroke="currentColor" stroke-width="1.3"/></svg>
+            <span>Print / Save Brief</span>
+          </button>
+        </div>
         <div class="dispatch-summary-box">
           <div class="summary-item">
             <span class="summary-label">Selected System</span>
@@ -1120,6 +1455,8 @@
             <textarea id="client-notes" name="notes" class="form-textarea"></textarea>
           </div>
 
+          <div class="rfp-error-banner" id="rfp-error-banner" role="alert"></div>
+
           <div class="stage-actions">
             <button type="button" class="btn-secondary" data-prev-step="3">Back</button>
             <button type="submit" class="btn-primary" id="rfp-submit-btn">
@@ -1135,7 +1472,13 @@
           <h3 class="success-title">Specification Dispatched.</h3>
           <div class="success-ref" id="success-ref-code">REF-SAMARIA-2026-0000</div>
           <p class="success-lead">Our engineering team has received your architectural parameters. We will review the requirements and respond with a formal technical proposal within 24 hours.</p>
-          <a href="/" class="btn-primary" style="text-decoration: none;">Return to Home</a>
+          <div style="display: inline-flex; flex-wrap: wrap; gap: 0.85rem; justify-content: center; align-items: center;">
+            <button type="button" class="btn-brief-print" id="print-brief-success-btn" style="padding: 0.78rem 1.35rem;">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 6V2H12V6M4 12H2.5C1.95 12 1.5 11.55 1.5 11V7.5C1.5 6.95 1.95 6.5 2.5 6.5H13.5C14.05 6.5 14.5 6.95 14.5 7.5V11C14.5 11.55 14.05 12 13.5 12H12M4 10H12V14H4V10Z" stroke="currentColor" stroke-width="1.3"/></svg>
+              <span>Print / Save Brief</span>
+            </button>
+            <a href="/" class="btn-primary" style="text-decoration: none;">Return to Home</a>
+          </div>
         </div>
       </div>
 
@@ -1154,9 +1497,41 @@
       baseWeeks: 4,
       baseBudget: '$8k – $14k',
       capabilities: [],
-      velocity: 'Rapid MVP (3–4 Weeks)',
+      velocityKey: 'mvp',
+      velocity: 'Rapid MVP',
       velocityMultiplier: 1,
+      computedSprints: 2,
+      computedWeeks: 4,
+      computedComplexity: 'Standard',
+      computedBudget: '$8k – $14k',
+      presetOrigin: '',
     };
+
+    const PRESET_META = {
+      hems: { label: 'HEMS Architecture', platform: 'spatial-iot', caps: ['websockets', 'audit-sec'], vel: 'enterprise' },
+      kinetic: { label: 'Kinetic Engine', platform: 'automation-erp', caps: ['ai-pipeline', 'websockets'], vel: 'production' },
+      bambino: { label: 'Bambino Spatial World', platform: 'spatial-iot', caps: ['webgl-3d', 'billing'], vel: 'production' },
+    };
+
+    let suppressUrlSync = false;
+
+    function syncScopeUrl() {
+      if (suppressUrlSync || !window.history || typeof window.history.replaceState !== 'function') return;
+      const params = new URLSearchParams();
+      params.set('platform', state.platformKey);
+      if (state.capabilities.length > 0) {
+        params.set('caps', state.capabilities.map(c => c.key).join(','));
+      }
+      params.set('vel', state.velocityKey);
+      if (state.step > 1) {
+        params.set('step', String(state.step));
+      }
+      if (state.presetOrigin && PRESET_META[state.presetOrigin]) {
+        params.set('preset', state.presetOrigin);
+      }
+      const nextUrl = `${window.location.pathname}?${params.toString()}`;
+      window.history.replaceState(null, '', nextUrl);
+    }
 
     const baseStacks = {
       'web-flagship': ['Next.js App Router', 'Tailwind v4', 'TypeScript'],
@@ -1165,11 +1540,118 @@
       'spatial-iot': ['Three.js WebGL', 'WebSockets', 'Next.js App Router', 'TypeScript'],
     };
 
+    const reducedMotionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+    function isReducedMotion() {
+      return Boolean(reducedMotionQuery && reducedMotionQuery.matches);
+    }
+
+    // Track displayed numerical values for smooth tabular roll transitions
+    const displayLedger = {
+      sprints: 2,
+      weeks: 4,
+      budgetMin: 8,
+      budgetMax: 14,
+      budgetPlus: false,
+      rafId: null,
+    };
+
+    function parseBudget(label) {
+      const m = String(label).match(/\$(\d+)k\s*[–-]\s*\$(\d+)k(\+)?/i);
+      if (!m) return { min: 8, max: 14, plus: false };
+      return { min: parseInt(m[1], 10), max: parseInt(m[2], 10), plus: Boolean(m[3]) };
+    }
+
+    function animateLedgerNumbers(targetSprints, targetWeeks, targetBudgetLabel) {
+      const sprintsEl = document.getElementById('spec-sprints-display');
+      const weeksEl = document.getElementById('spec-weeks-display');
+      const budgetEl = document.getElementById('spec-budget-display');
+      const specCard = document.querySelector('.sovereign-spec-card');
+
+      const targetBudget = parseBudget(targetBudgetLabel);
+
+      if (displayLedger.rafId) {
+        cancelAnimationFrame(displayLedger.rafId);
+        displayLedger.rafId = null;
+      }
+
+      if (specCard && !isReducedMotion()) {
+        specCard.classList.remove('is-updating');
+        void specCard.offsetWidth;
+        specCard.classList.add('is-updating');
+      }
+
+      if (isReducedMotion()) {
+        displayLedger.sprints = targetSprints;
+        displayLedger.weeks = targetWeeks;
+        displayLedger.budgetMin = targetBudget.min;
+        displayLedger.budgetMax = targetBudget.max;
+        displayLedger.budgetPlus = targetBudget.plus;
+        sprintsEl.textContent = `${targetSprints} ${targetSprints === 1 ? 'Sprint' : 'Sprints'}`;
+        weeksEl.textContent = `${targetWeeks} ${targetWeeks === 1 ? 'Week' : 'Weeks'}`;
+        budgetEl.textContent = targetBudgetLabel;
+        return;
+      }
+
+      const fromSprints = displayLedger.sprints;
+      const fromWeeks = displayLedger.weeks;
+      const fromMin = displayLedger.budgetMin;
+      const fromMax = displayLedger.budgetMax;
+      const duration = 380;
+      const startTime = performance.now();
+
+      function tick(now) {
+        const rawT = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - rawT, 3);
+
+        const curSprints = Math.round(fromSprints + (targetSprints - fromSprints) * eased);
+        const curWeeks = Math.round(fromWeeks + (targetWeeks - fromWeeks) * eased);
+        const curMin = Math.round(fromMin + (targetBudget.min - fromMin) * eased);
+        const curMax = Math.round(fromMax + (targetBudget.max - fromMax) * eased);
+        const suffix = targetBudget.plus && eased >= 0.85 ? '+' : '';
+
+        sprintsEl.textContent = `${curSprints} ${curSprints === 1 ? 'Sprint' : 'Sprints'}`;
+        weeksEl.textContent = `${curWeeks} ${curWeeks === 1 ? 'Week' : 'Weeks'}`;
+        budgetEl.textContent = `$${curMin}k – $${curMax}k${suffix}`;
+
+        displayLedger.sprints = curSprints;
+        displayLedger.weeks = curWeeks;
+        displayLedger.budgetMin = curMin;
+        displayLedger.budgetMax = curMax;
+        displayLedger.budgetPlus = Boolean(suffix);
+
+        if (rawT < 1) {
+          displayLedger.rafId = requestAnimationFrame(tick);
+        } else {
+          displayLedger.rafId = null;
+          budgetEl.textContent = targetBudgetLabel;
+        }
+      }
+
+      displayLedger.rafId = requestAnimationFrame(tick);
+    }
+
+    function bindAccessibleActivation(el, handler) {
+      el.setAttribute('role', 'button');
+      el.setAttribute('tabindex', '0');
+      el.addEventListener('click', handler);
+      el.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          handler();
+        }
+      });
+    }
+
     // Platform Selection
     document.querySelectorAll('.tactile-plate').forEach(plate => {
-      plate.addEventListener('click', () => {
-        document.querySelectorAll('.tactile-plate').forEach(p => p.classList.remove('is-selected'));
+      plate.setAttribute('aria-pressed', plate.classList.contains('is-selected') ? 'true' : 'false');
+      bindAccessibleActivation(plate, () => {
+        document.querySelectorAll('.tactile-plate').forEach(p => {
+          p.classList.remove('is-selected');
+          p.setAttribute('aria-pressed', 'false');
+        });
         plate.classList.add('is-selected');
+        plate.setAttribute('aria-pressed', 'true');
 
         state.platform = plate.dataset.title;
         state.platformKey = plate.dataset.platform;
@@ -1183,12 +1665,15 @@
 
     // Capabilities Multi-Select
     document.querySelectorAll('.cap-plate').forEach(cap => {
-      cap.addEventListener('click', () => {
+      cap.setAttribute('aria-pressed', cap.classList.contains('is-selected') ? 'true' : 'false');
+      bindAccessibleActivation(cap, () => {
         cap.classList.toggle('is-selected');
+        const selected = cap.classList.contains('is-selected');
+        cap.setAttribute('aria-pressed', selected ? 'true' : 'false');
         const capKey = cap.dataset.capability;
         const stackTag = cap.dataset.stack;
 
-        if (cap.classList.contains('is-selected')) {
+        if (selected) {
           state.capabilities.push({ key: capKey, stack: stackTag });
         } else {
           state.capabilities = state.capabilities.filter(c => c.key !== capKey);
@@ -1200,10 +1685,16 @@
 
     // Velocity Selection
     document.querySelectorAll('.velocity-plate').forEach(vPlate => {
-      vPlate.addEventListener('click', () => {
-        document.querySelectorAll('.velocity-plate').forEach(p => p.classList.remove('is-selected'));
+      vPlate.setAttribute('aria-pressed', vPlate.classList.contains('is-selected') ? 'true' : 'false');
+      bindAccessibleActivation(vPlate, () => {
+        document.querySelectorAll('.velocity-plate').forEach(p => {
+          p.classList.remove('is-selected');
+          p.setAttribute('aria-pressed', 'false');
+        });
         vPlate.classList.add('is-selected');
+        vPlate.setAttribute('aria-pressed', 'true');
 
+        state.velocityKey = vPlate.dataset.velocity || 'mvp';
         state.velocity = vPlate.dataset.velLabel;
         state.velocityMultiplier = parseFloat(vPlate.dataset.multiplier);
 
@@ -1225,42 +1716,67 @@
     });
 
     document.querySelectorAll('.spine-step-item').forEach(item => {
-      item.addEventListener('click', () => {
+      bindAccessibleActivation(item, () => {
         const target = parseInt(item.dataset.stepTarget, 10);
         goToStep(target);
       });
     });
+
+    // Printable Brief triggers
+    function triggerPrintBrief() {
+      const refNode = document.getElementById('print-brief-ref');
+      const liveRef = document.getElementById('success-ref-code');
+      if (refNode) {
+        const text = liveRef && liveRef.textContent && liveRef.textContent !== 'REF-SAMARIA-2026-0000'
+          ? liveRef.textContent
+          : `SAMARIA-BRIEF-${new Date().getFullYear()}`;
+        refNode.textContent = text;
+      }
+      window.print();
+    }
+
+    const printBtn = document.getElementById('print-brief-btn');
+    const printSuccessBtn = document.getElementById('print-brief-success-btn');
+    if (printBtn) printBtn.addEventListener('click', triggerPrintBrief);
+    if (printSuccessBtn) printSuccessBtn.addEventListener('click', triggerPrintBrief);
 
     function goToStep(targetStep) {
       if (targetStep === state.step || targetStep < 1 || targetStep > 4) return;
 
       const currentStage = document.getElementById(`stage-${state.step}`);
       const nextStage = document.getElementById(`stage-${targetStep}`);
+      const direction = targetStep > state.step ? 1 : -1;
 
-      // GSAP transition
-      gsap.to(currentStage, {
-        opacity: 0,
-        y: targetStep > state.step ? -12 : 12,
-        duration: 0.25,
-        ease: 'power2.in',
-        onComplete: () => {
-          currentStage.classList.remove('is-active');
-          nextStage.classList.add('is-active');
+      if (isReducedMotion()) {
+        currentStage.classList.remove('is-active');
+        nextStage.classList.add('is-active');
+      } else {
+        gsap.to(currentStage, {
+          opacity: 0,
+          y: direction * -12,
+          duration: 0.24,
+          ease: 'power2.in',
+          onComplete: () => {
+            currentStage.classList.remove('is-active');
+            nextStage.classList.add('is-active');
 
-          gsap.fromTo(nextStage, 
-            { opacity: 0, y: targetStep > state.step ? 16 : -16 },
-            { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out' }
-          );
-        }
-      });
+            gsap.fromTo(nextStage,
+              { opacity: 0, y: direction * 16 },
+              { opacity: 1, y: 0, duration: 0.36, ease: 'power3.out' }
+            );
+          }
+        });
+      }
 
       // Update Step Timeline in Spine
       state.step = targetStep;
       document.querySelectorAll('.spine-step-item').forEach(item => {
         const num = parseInt(item.dataset.stepTarget, 10);
         item.classList.remove('is-active', 'is-completed');
+        item.removeAttribute('aria-current');
         if (num === state.step) {
           item.classList.add('is-active');
+          item.setAttribute('aria-current', 'step');
         } else if (num < state.step) {
           item.classList.add('is-completed');
         }
@@ -1268,16 +1784,21 @@
 
       // Update summary box if entering Step 4
       if (state.step === 4) {
-        document.getElementById('summary-platform').textContent = state.platform;
-        document.getElementById('summary-velocity').textContent = state.velocity;
-        document.getElementById('summary-budget').textContent = document.getElementById('spec-budget-display').textContent;
-        const capNames = state.capabilities.length > 0 
-          ? state.capabilities.map(c => c.stack).join(', ')
-          : 'Standard Core Platform';
-        document.getElementById('summary-capabilities').textContent = capNames;
+        refreshSummaryBox();
       }
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      syncScopeUrl();
+      window.scrollTo({ top: 0, behavior: isReducedMotion() ? 'auto' : 'smooth' });
+    }
+
+    function refreshSummaryBox() {
+      document.getElementById('summary-platform').textContent = state.platform;
+      document.getElementById('summary-velocity').textContent = state.velocity;
+      document.getElementById('summary-budget').textContent = state.computedBudget || state.baseBudget;
+      const capNames = state.capabilities.length > 0
+        ? state.capabilities.map(c => c.stack).join(', ')
+        : 'Standard Core Platform';
+      document.getElementById('summary-capabilities').textContent = capNames;
     }
 
     // Ledger Calculation Engine
@@ -1288,8 +1809,6 @@
       // Sprint computation
       const totalSprints = Math.ceil(state.baseSprints * state.velocityMultiplier + (state.capabilities.length * 0.5));
       const totalWeeks = totalSprints * 2;
-      document.getElementById('spec-sprints-display').textContent = `${totalSprints} Sprints`;
-      document.getElementById('spec-weeks-display').textContent = `${totalWeeks} Weeks`;
 
       // Complexity
       const totalPoints = state.baseSprints + state.capabilities.length;
@@ -1322,36 +1841,192 @@
       } else if (state.platformKey === 'web-flagship') {
         budget = state.capabilities.length > 1 ? '$12k – $18k' : '$8k – $14k';
       }
-      document.getElementById('spec-budget-display').textContent = budget;
+      state.computedSprints = totalSprints;
+      state.computedWeeks = totalWeeks;
+      state.computedComplexity = complexity;
+      state.computedBudget = budget;
+
+      if (state.step === 4) {
+        refreshSummaryBox();
+      }
+
+      animateLedgerNumbers(totalSprints, totalWeeks, budget);
+      syncScopeUrl();
     }
 
-    // Form Submission
-    function handleRfpSubmit(e) {
+    function hydrateScopeFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      if (!params.toString()) return;
+
+      suppressUrlSync = true;
+
+      const rawPreset = (params.get('preset') || '').trim().toLowerCase();
+      const presetDef = PRESET_META[rawPreset] || null;
+      if (presetDef) {
+        state.presetOrigin = rawPreset;
+        const badge = document.getElementById('scope-preset-badge');
+        if (badge) {
+          badge.textContent = `Preset · ${presetDef.label}`;
+          badge.classList.add('is-visible');
+        }
+      }
+
+      const targetPlatform = (params.get('platform') || (presetDef ? presetDef.platform : '')).trim().toLowerCase();
+      if (targetPlatform) {
+        const plate = document.querySelector(`.tactile-plate[data-platform="${targetPlatform}"]`);
+        if (plate) {
+          document.querySelectorAll('.tactile-plate').forEach(p => {
+            p.classList.remove('is-selected');
+            p.setAttribute('aria-pressed', 'false');
+          });
+          plate.classList.add('is-selected');
+          plate.setAttribute('aria-pressed', 'true');
+          state.platform = plate.dataset.title;
+          state.platformKey = plate.dataset.platform;
+          state.baseSprints = parseInt(plate.dataset.sprints, 10);
+          state.baseWeeks = parseInt(plate.dataset.weeks, 10);
+          state.baseBudget = plate.dataset.budget;
+        }
+      }
+
+      const rawCaps = params.get('caps');
+      const capKeys = rawCaps !== null
+        ? rawCaps.split(',').map(s => s.trim().toLowerCase()).filter(Boolean)
+        : (presetDef ? presetDef.caps : []);
+      if (rawCaps !== null || presetDef) {
+        state.capabilities = [];
+        document.querySelectorAll('.cap-plate').forEach(cap => {
+          const k = cap.dataset.capability;
+          const active = capKeys.includes(k);
+          cap.classList.toggle('is-selected', active);
+          cap.setAttribute('aria-pressed', active ? 'true' : 'false');
+          if (active) {
+            state.capabilities.push({ key: k, stack: cap.dataset.stack });
+          }
+        });
+      }
+
+      const targetVel = (params.get('vel') || (presetDef ? presetDef.vel : '')).trim().toLowerCase();
+      if (targetVel) {
+        const vPlate = document.querySelector(`.velocity-plate[data-velocity="${targetVel}"]`);
+        if (vPlate) {
+          document.querySelectorAll('.velocity-plate').forEach(p => {
+            p.classList.remove('is-selected');
+            p.setAttribute('aria-pressed', 'false');
+          });
+          vPlate.classList.add('is-selected');
+          vPlate.setAttribute('aria-pressed', 'true');
+          state.velocityKey = vPlate.dataset.velocity;
+          state.velocity = vPlate.dataset.velLabel;
+          state.velocityMultiplier = parseFloat(vPlate.dataset.multiplier);
+        }
+      }
+
+      const rawStep = parseInt(params.get('step') || '1', 10);
+      const targetStep = Number.isFinite(rawStep) ? Math.max(1, Math.min(4, rawStep)) : 1;
+      if (targetStep !== 1) {
+        document.querySelectorAll('.wizard-stage').forEach(s => s.classList.remove('is-active'));
+        const nextStage = document.getElementById(`stage-${targetStep}`);
+        if (nextStage) nextStage.classList.add('is-active');
+        state.step = targetStep;
+        document.querySelectorAll('.spine-step-item').forEach(item => {
+          const num = parseInt(item.dataset.stepTarget, 10);
+          item.classList.remove('is-active', 'is-completed');
+          item.removeAttribute('aria-current');
+          if (num === state.step) {
+            item.classList.add('is-active');
+            item.setAttribute('aria-current', 'step');
+          } else if (num < state.step) {
+            item.classList.add('is-completed');
+          }
+        });
+      }
+
+      updateLedger();
+      if (state.step === 4) {
+        refreshSummaryBox();
+      }
+      suppressUrlSync = false;
+      syncScopeUrl();
+    }
+
+    hydrateScopeFromUrl();
+
+    // Form Submission (Real Firestore Lead Capture via /assets/samaria-leads.js)
+    async function handleRfpSubmit(e) {
       e.preventDefault();
       const submitBtn = document.getElementById('rfp-submit-btn');
+      const errorBanner = document.getElementById('rfp-error-banner');
+      if (errorBanner) {
+        errorBanner.textContent = '';
+        errorBanner.classList.remove('is-visible');
+      }
+
+      const nameVal = (document.getElementById('client-name').value || '').trim();
+      const emailVal = (document.getElementById('client-email').value || '').trim();
+      const companyVal = (document.getElementById('client-company').value || '').trim();
+      const kickoffVal = (document.getElementById('client-timeline').value || 'Immediate').trim();
+      const notesVal = (document.getElementById('client-notes').value || '').trim();
+
+      if (nameVal.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+        if (errorBanner) {
+          errorBanner.textContent = 'Please provide your full name and a valid work email address.';
+          errorBanner.classList.add('is-visible');
+        }
+        return;
+      }
+
+      const labelSpan = submitBtn.querySelector('span');
+      const originalBtnLabel = labelSpan ? labelSpan.textContent : 'Dispatch Specification to Samaria Tech';
       submitBtn.disabled = true;
-      submitBtn.querySelector('span').textContent = 'Encrypting & Dispatching...';
+      if (labelSpan) labelSpan.textContent = 'Encrypting & Dispatching...';
 
-      const name = document.getElementById('client-name').value;
-      const email = document.getElementById('client-email').value;
-      const company = document.getElementById('client-company').value;
-      const notes = document.getElementById('client-notes').value;
+      try {
+        if (!window.__samariaLeads || typeof window.__samariaLeads.submitScopeBrief !== 'function') {
+          throw new Error('Lead capture service is still initializing. Please try again in a moment.');
+        }
 
-      const refCode = `SAMARIA-SPEC-${Math.floor(100000 + Math.random() * 900000)}`;
+        const result = await window.__samariaLeads.submitScopeBrief({
+          name: nameVal,
+          email: emailVal,
+          company: companyVal,
+          kickoff: kickoffVal,
+          notes: notesVal,
+          platformKey: state.platformKey,
+          platformLabel: state.platform,
+          capabilities: state.capabilities.map(c => c.key),
+          velocityKey: state.velocityKey,
+          velocityLabel: state.velocity,
+          estimatedSprints: state.computedSprints,
+          estimatedWeeks: state.computedWeeks,
+          complexity: state.computedComplexity,
+          estimatedBudget: state.computedBudget || state.baseBudget,
+          presetOrigin: state.presetOrigin,
+        });
 
-      // Simulate instantaneous dispatch
-      setTimeout(() => {
+        const refCode = result.referenceCode;
         document.getElementById('rfp-form').style.display = 'none';
         const successPlate = document.getElementById('success-plate');
         document.getElementById('success-ref-code').textContent = refCode;
+        const printRef = document.getElementById('print-brief-ref');
+        if (printRef) printRef.textContent = refCode;
+        successPlate.dataset.persistedDocId = result.id;
         successPlate.style.display = 'block';
 
         gsap.fromTo(successPlate,
           { opacity: 0, scale: 0.96 },
-          { opacity: 1, scale: 1, duration: 0.4, ease: 'power2.out' }
+          { opacity: 1, scale: 1, duration: isReducedMotion() ? 0.01 : 0.42, ease: 'power2.out' }
         );
-      }, 700);
+      } catch (err) {
+        submitBtn.disabled = false;
+        if (labelSpan) labelSpan.textContent = originalBtnLabel;
+        if (errorBanner) {
+          errorBanner.textContent = 'Unable to dispatch specification right now. Please try again or email contact@samariatech.com.';
+          errorBanner.classList.add('is-visible');
+        }
+      }
     }
   </script>
+  <script type="module" src="/assets/samaria-leads.js"></script>
 </body>
 </html>

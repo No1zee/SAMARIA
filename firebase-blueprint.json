@@ -1,0 +1,276 @@
+{
+  "entities": {
+    "ContactInquiry": {
+      "title": "ContactInquiry",
+      "description": "A prospective client or partner inquiry submitted via Samaria Tech contact forms.",
+      "type": "object",
+      "properties": {
+        "referenceCode": {
+          "type": "string",
+          "description": "Unique client-facing confirmation reference code.",
+          "minLength": 16,
+          "maxLength": 32,
+          "pattern": "^SAMARIA-INQ-[A-Z0-9]{6,10}$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the sender.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Contact email address of the sender.",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "message": {
+          "type": "string",
+          "description": "Optional inquiry message or project summary.",
+          "maxLength": 4000
+        },
+        "source": {
+          "type": "string",
+          "description": "Which form surface originated this inquiry.",
+          "enum": [
+            "home-inline",
+            "home-modal",
+            "blog-modal",
+            "essay-modal"
+          ]
+        },
+        "pagePath": {
+          "type": "string",
+          "description": "Relative URL path where the inquiry was submitted.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "status": {
+          "type": "string",
+          "description": "Triage lifecycle state of the inquiry.",
+          "enum": [
+            "new",
+            "reviewed",
+            "archived"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the inquiry was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional server timestamp when an admin last updated the inquiry status."
+        }
+      },
+      "required": [
+        "referenceCode",
+        "name",
+        "email",
+        "message",
+        "source",
+        "pagePath",
+        "status",
+        "createdAt"
+      ]
+    },
+    "ScopeBrief": {
+      "title": "ScopeBrief",
+      "description": "An interactive Scope Architect RFP specification dispatched to Samaria Tech.",
+      "type": "object",
+      "properties": {
+        "referenceCode": {
+          "type": "string",
+          "description": "Unique client-facing RFP reference code.",
+          "minLength": 17,
+          "maxLength": 32,
+          "pattern": "^SAMARIA-SPEC-[A-Z0-9]{6,10}$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the requester.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Work email address of the requester.",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "company": {
+          "type": "string",
+          "description": "Organization or company name.",
+          "maxLength": 140
+        },
+        "kickoff": {
+          "type": "string",
+          "description": "Requested kickoff timing.",
+          "maxLength": 80
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional engineering requirements or context.",
+          "maxLength": 4000
+        },
+        "platformKey": {
+          "type": "string",
+          "description": "Selected system platform identifier.",
+          "enum": [
+            "web-flagship",
+            "fullstack-saas",
+            "automation-erp",
+            "spatial-iot"
+          ]
+        },
+        "platformLabel": {
+          "type": "string",
+          "description": "Human-readable platform label.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "capabilities": {
+          "type": "array",
+          "description": "Bounded list of selected architectural capability keys (max 6)."
+        },
+        "velocityKey": {
+          "type": "string",
+          "description": "Selected delivery velocity tier key.",
+          "enum": [
+            "mvp",
+            "production",
+            "enterprise"
+          ]
+        },
+        "velocityLabel": {
+          "type": "string",
+          "description": "Human-readable velocity label.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "estimatedSprints": {
+          "type": "number",
+          "description": "Computed sprint count estimate (1 to 40)."
+        },
+        "estimatedWeeks": {
+          "type": "number",
+          "description": "Computed delivery duration in weeks (2 to 80)."
+        },
+        "complexity": {
+          "type": "string",
+          "description": "Computed architecture complexity tier.",
+          "enum": [
+            "Standard",
+            "Vanguard",
+            "Enterprise"
+          ]
+        },
+        "estimatedBudget": {
+          "type": "string",
+          "description": "Computed investment bracket label.",
+          "minLength": 4,
+          "maxLength": 40
+        },
+        "presetOrigin": {
+          "type": "string",
+          "description": "Optional case study preset identifier that pre-configured this brief.",
+          "maxLength": 40
+        },
+        "status": {
+          "type": "string",
+          "description": "Triage lifecycle state of the specification.",
+          "enum": [
+            "new",
+            "reviewed",
+            "archived"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the brief was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional server timestamp when an admin last updated the brief status."
+        }
+      },
+      "required": [
+        "referenceCode",
+        "name",
+        "email",
+        "company",
+        "kickoff",
+        "notes",
+        "platformKey",
+        "platformLabel",
+        "capabilities",
+        "velocityKey",
+        "velocityLabel",
+        "estimatedSprints",
+        "estimatedWeeks",
+        "complexity",
+        "estimatedBudget",
+        "presetOrigin",
+        "status",
+        "createdAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Trusted Samaria Tech administrator record authorizing lead triage access.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "admin"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "email",
+        "role",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/contact_inquiries/{inquiryId}": {
+      "schema": {
+        "$ref": "#/entities/ContactInquiry"
+      },
+      "description": "Write-only public dropbox for Contact form leads; readable and triageable strictly by verified Samaria Tech admins."
+    },
+    "/scope_briefs/{briefId}": {
+      "schema": {
+        "$ref": "#/entities/ScopeBrief"
+      },
+      "description": "Write-only public dropbox for Scope Architect RFP briefs; readable and triageable strictly by verified Samaria Tech admins."
+    },
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Trusted administrator allowlist documents for RBAC verification."
+    }
+  }
+}

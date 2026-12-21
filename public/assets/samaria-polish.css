@@ -1,0 +1,3022 @@
+/* ============================================================================
+ * SAMARIA TECH — ARCHITECTURAL POLISH, PROPORTION & ALIGNMENT SYSTEM
+ * Loaded after /assets/mecha-shared.css across Home, Blog, and Essay pages.
+ * Establishes consistent spatial rhythm, responsive alignment, refined
+ * surface hierarchy, and cohesive typography without adding extraneous chrome.
+ * ============================================================================ */
+
+:root {
+  --samaria-canvas: #FAF9F6;
+  --samaria-surface: #FFFFFF;
+  --samaria-surface-muted: #F2F1EC;
+  --samaria-team-bg: #D9E0E6;
+  --samaria-team-wash: #D9E0E6;
+  --samaria-team-wash-opacity: 0;
+  --samaria-active-canvas: #FAF9F6;
+  --samaria-nav-bg-desktop: rgba(250, 249, 246, 0.9);
+  --samaria-nav-bg-mobile: rgba(250, 249, 246, 0.94);
+  --samaria-ink: #161920;
+  --samaria-ink-secondary: rgba(22, 25, 32, 0.72);
+  --samaria-ink-muted: rgba(22, 25, 32, 0.50);
+  --samaria-hairline: rgba(22, 25, 32, 0.11);
+  --samaria-hairline-strong: rgba(22, 25, 32, 0.22);
+  --samaria-burgundy: #7D1538;
+  --samaria-burgundy-hover: #620F2B;
+  --samaria-gold: #B0872B;
+  --samaria-gutter: clamp(24px, 4.2vw, 60px);
+  --samaria-gutter-mobile: 20px;
+  --samaria-font-serif: 'Flecha M', Georgia, 'Times New Roman', serif;
+  --samaria-font-sans: 'Neue Haas Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --samaria-font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+}
+
+/* Base Canvas & Anti-Overflow Guard */
+html,
+body.body {
+  background-color: var(--samaria-active-canvas) !important;
+  color: var(--samaria-ink) !important;
+  font-family: var(--samaria-font-sans) !important;
+  overflow-x: clip !important;
+}
+
+body.body.bg-blog,
+body.body.is-essay-page {
+  background-color: var(--samaria-canvas) !important;
+}
+
+/* Remove harsh film-grain flicker if distracting; keep ultra-subtle surface depth */
+.samaria-noise-overlay {
+  opacity: 0.022 !important;
+}
+
+/* Refined Hairline Dividers (replaces harsh 1px black wireframe rules) */
+.line,
+.line.is-bottom,
+.line.is-top,
+.line.is-right,
+.line.s {
+  background-color: var(--samaria-hairline) !important;
+}
+
+.contact-modal .line,
+.contact-modal .line.is-bottom,
+.contact-modal .line.is-right {
+  background-color: rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Focus-Visible Keyboard Accessibility */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--samaria-burgundy) !important;
+  outline-offset: 2px !important;
+}
+
+/* ============================================================================
+ * 1. DESKTOP SIDEBAR, UNIFIED VIEWPORT CANVAS & BRAND IDENTITY LOCKUP
+ * ============================================================================ */
+main.main-wrapper.side-wrapper {
+  background-color: var(--samaria-active-canvas) !important;
+  z-index: 2 !important;
+}
+
+/* Neutralize legacy Webflow IX2 wash & static mobile team backdrop so GSAP/scroll wash has sole ownership */
+.change-bg-element,
+.section.is-team .mobile-bg {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Unified Full-Viewport Scroll-Driven Team Steel-Mist Wash (Desktop + Mobile) */
+.samaria-team-wash {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100lvh !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  background-color: var(--samaria-team-wash) !important;
+  opacity: var(--samaria-team-wash-opacity, 0) !important;
+  will-change: opacity;
+}
+
+.sidebar {
+  background-color: transparent !important;
+  z-index: 10 !important;
+}
+
+.sidebar-wrapper {
+  padding: 0 24px 24px 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+
+.sidebar .navigation {
+  position: static !important;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  width: 100% !important;
+}
+
+/* Hide mobile nav drawer completely on desktop & retire floating preloader S mark */
+@media screen and (min-width: 992px) {
+  .bold-nav-full {
+    display: none !important;
+  }
+}
+
+.is-svg.preloader-logo-wrapper,
+.preloader-logo-wrapper {
+  display: none !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Restore visible Samaria Tech brand mark at top-left of sidebar, flush to vertical divider */
+.sidebar .logo_nav {
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  height: 68px !important;
+  padding: 0 24px !important;
+  margin: 0 -24px !important;
+  width: calc(100% + 48px) !important;
+  box-sizing: border-box !important;
+  border-bottom: 1px solid var(--samaria-hairline) !important;
+  text-decoration: none !important;
+  color: var(--samaria-ink) !important;
+  position: relative !important;
+  z-index: 20 !important;
+}
+
+.sidebar .logo_nav .navbar-logo {
+  display: none !important;
+}
+
+.samaria-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--samaria-ink);
+  text-decoration: none;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.samaria-brand-mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid rgba(22, 25, 32, 0.14);
+}
+
+.samaria-brand-wordmark {
+  font-family: var(--samaria-font-serif);
+  font-size: 1.05rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--samaria-ink);
+}
+
+/* Center 3D Coin proportionally inside sidebar */
+.sidebar .video-wrapper {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 1 1 auto !important;
+  margin: 0 !important;
+  padding: 12px 0 !important;
+}
+
+.sidebar .sidebar-video.is-3d {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  overflow: visible !important;
+}
+
+#m-mecha-container {
+  width: 100% !important;
+  height: clamp(320px, 42vh, 420px) !important;
+  min-height: 300px !important;
+}
+
+/* Sidebar Index Navigation Polish */
+.navi-list {
+  margin-top: auto !important;
+  padding-top: 8px !important;
+}
+
+.navi-li {
+  padding-top: 9px !important;
+  padding-bottom: 9px !important;
+  min-height: 34px !important;
+  transition: color 0.2s ease !important;
+}
+
+.navi-li .is-caption {
+  font-family: var(--samaria-font-sans) !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+}
+
+.navi-li .is-caption.is-mono {
+  font-family: var(--samaria-font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  color: var(--samaria-gold) !important;
+}
+
+.navi-li .scroll-loader {
+  background-color: var(--samaria-burgundy) !important;
+  height: 1.5px !important;
+}
+
+/* ============================================================================
+ * 2. DESKTOP TOP NAVIGATION — SEAMLESS 68PX ARCHITECTURAL HEADER BAR
+ * ============================================================================ */
+@media screen and (min-width: 992px) {
+  body > .page-wrapper > .navigation,
+  .page-wrapper > .navigation {
+    position: fixed !important;
+    top: 0 !important;
+    left: 33.725% !important;
+    right: 0 !important;
+    width: 66.275% !important;
+    height: 68px !important;
+    z-index: 950 !important;
+    background: var(--samaria-nav-bg-desktop) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border-bottom: 1px solid var(--samaria-hairline) !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 28px !important;
+    padding: 0 calc(var(--samaria-gutter) + 196px) 0 var(--samaria-gutter) !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Subpages (Blog / Essays) without sidebar: full-width top bar with brand on left */
+  body.bg-blog > .page-wrapper > .navigation,
+  body.bg-blog .page-wrapper > .navigation {
+    left: 0 !important;
+    width: 100% !important;
+    background: rgba(250, 249, 246, 0.9) !important;
+    flex-direction: row !important;
+    justify-content: space-between !important;
+    padding: 0 calc(clamp(24px, 4.5vw, 64px) + 196px) 0 clamp(24px, 4.5vw, 64px) !important;
+  }
+}
+
+.page-wrapper > .navigation .is-clip {
+  position: static !important;
+  inset: auto !important;
+  overflow: visible !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.top-nav {
+  position: static !important;
+  inset: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 28px !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.top-link {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 40px !important;
+  padding: 0 2px !important;
+  border: none !important;
+  background: transparent !important;
+  color: var(--samaria-ink-secondary) !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  transition: color 0.2s ease !important;
+}
+
+.top-link.is-last {
+  border-right: none !important;
+}
+
+.top-link .is-caption {
+  font-family: var(--samaria-font-sans) !important;
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: inherit !important;
+  white-space: nowrap !important;
+}
+
+/* Clean hairline bottom indicator instead of full black block fill */
+.top-link::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  bottom: 4px !important;
+  width: 100% !important;
+  height: 1.5px !important;
+  background-color: var(--samaria-burgundy) !important;
+  transform: scaleX(0) !important;
+  transform-origin: left center !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  z-index: 1 !important;
+}
+
+.top-link:hover,
+.top-link.w--current {
+  color: var(--samaria-ink) !important;
+}
+
+.top-link:hover::after,
+.top-link.w--current::after {
+  height: 1.5px !important;
+  transform: scaleX(1) !important;
+}
+
+/* ============================================================================
+ * 3. DESKTOP CTA ("START A PROJECT") — DOCKED IN TOP BAR (ZERO CONTENT OVERLAP)
+ * ============================================================================ */
+@media screen and (min-width: 992px) {
+  [data-wf--fixed-cta-button--variant="desktop"].action-wrap {
+    position: fixed !important;
+    top: 14px !important;
+    right: var(--samaria-gutter) !important;
+    bottom: auto !important;
+    left: auto !important;
+    z-index: 960 !important;
+    width: auto !important;
+    height: 40px !important;
+    pointer-events: auto !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  body.bg-blog [data-wf--fixed-cta-button--variant="desktop"].action-wrap {
+    right: clamp(24px, 4.5vw, 64px) !important;
+  }
+
+  /* Keep top-bar CTA always accessible since it never occludes section content */
+  [data-wf--fixed-cta-button--variant="desktop"].action-wrap.is-yielded {
+    opacity: 1 !important;
+    transform: none !important;
+    pointer-events: auto !important;
+  }
+}
+
+[data-wf--fixed-cta-button--variant="desktop"] .action-button.is-g {
+  position: static !important;
+  inset: auto !important;
+  min-width: 0 !important;
+  width: auto !important;
+  height: 40px !important;
+  padding: 0 18px !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  background-color: var(--samaria-burgundy) !important;
+  color: #FFFFFF !important;
+  border-radius: 3px !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  overflow: hidden !important;
+  transition: background-color 0.2s ease, transform 0.2s ease !important;
+}
+
+[data-wf--fixed-cta-button--variant="desktop"] .action-button.is-g::after {
+  display: none !important;
+}
+
+[data-wf--fixed-cta-button--variant="desktop"] .action-button.is-g:hover {
+  background-color: var(--samaria-burgundy-hover) !important;
+  transform: translateY(-1px) !important;
+}
+
+[data-wf--fixed-cta-button--variant="desktop"] .action-button.is-g .is-b-l {
+  font-family: var(--samaria-font-sans) !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+  color: #FFFFFF !important;
+  margin: 0 !important;
+  white-space: nowrap !important;
+}
+
+[data-wf--fixed-cta-button--variant="desktop"] .action-button.is-g .is-button-icon {
+  position: relative !important;
+  inset: auto !important;
+  width: 10px !important;
+  height: 10px !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+[data-wf--fixed-cta-button--variant="desktop"] .action-button.is-g .action-line {
+  background-color: #FFFFFF !important;
+}
+
+/* ============================================================================
+ * 4. HERO SECTION PROPORTIONS & ALIGNMENT
+ * ============================================================================ */
+.main-body {
+  background-color: transparent !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.section.is-hero:not(.is-blog) {
+  min-height: min(76vh, 660px) !important;
+  height: auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  background-color: transparent !important;
+  position: relative !important;
+}
+
+.section.is-hero:not(.is-blog) .container.hero-container {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: clamp(118px, 14vh, 152px) var(--samaria-gutter) clamp(64px, 8vh, 96px) var(--samaria-gutter) !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  min-height: auto !important;
+}
+
+.section.is-hero:not(.is-blog) .hero-title {
+  max-width: 900px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.section.is-hero:not(.is-blog) .is-svg.is-manifesto {
+  opacity: 0.78 !important;
+  margin-bottom: 24px !important;
+  height: 22px !important;
+  width: auto !important;
+}
+
+.section.is-hero:not(.is-blog) h1.hero-name,
+.section.is-hero:not(.is-blog) h1.is-h-m {
+  font-family: var(--samaria-font-serif) !important;
+  font-size: clamp(2.4rem, 4.1vw, 4.1rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.07 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--samaria-ink) !important;
+  text-wrap: balance !important;
+  margin: 0 !important;
+}
+
+/* ============================================================================
+ * 5. PROJECTS SHOWCASE (#what-we-do) — EDITORIAL ALIGNMENT & ZERO-PILL FINISH
+ * ============================================================================ */
+.navigation-section.is-1 {
+  background-color: transparent !important;
+  padding: 0 var(--samaria-gutter) clamp(48px, 6vw, 88px) var(--samaria-gutter) !important;
+  box-sizing: border-box !important;
+}
+
+.navigation-section.is-1 > .title-li.is-investments {
+  padding: 16px 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  border: none !important;
+}
+
+.navigation-section.is-1 > .title-li.is-investments .is-caption {
+  font-family: var(--samaria-font-sans) !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--samaria-ink-muted) !important;
+}
+
+.navigation-section.is-1 .section.is-regular {
+  padding: 0 !important;
+  min-height: auto !important;
+  height: auto !important;
+  background: transparent !important;
+}
+
+.samaria-project-row {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr) !important;
+  gap: clamp(32px, 4.5vw, 64px) !important;
+  align-items: center !important;
+  padding: clamp(48px, 6vw, 76px) 0 !important;
+  border-bottom: 1px solid var(--samaria-hairline) !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.samaria-project-row.is-reversed {
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr) !important;
+}
+
+.navigation-section.is-1 .section.is-last .samaria-project-row {
+  border-bottom: none !important;
+  padding-bottom: clamp(24px, 3vw, 40px) !important;
+}
+
+.samaria-project-media {
+  position: relative !important;
+  border-radius: 6px !important;
+  overflow: hidden !important;
+  background: var(--samaria-surface-muted) !important;
+  border: 1px solid var(--samaria-hairline) !important;
+  box-shadow: 0 14px 36px rgba(22, 25, 32, 0.06), 0 2px 6px rgba(22, 25, 32, 0.03) !important;
+  aspect-ratio: 16 / 10 !important;
+  width: 100% !important;
+  --samaria-parallax-y: 0px;
+  transition: box-shadow 0.35s ease, border-color 0.35s ease !important;
+}
+
+.samaria-project-media:hover {
+  border-color: var(--samaria-hairline-strong) !important;
+  box-shadow: 0 22px 48px rgba(22, 25, 32, 0.11), 0 4px 10px rgba(22, 25, 32, 0.04) !important;
+}
+
+.samaria-project-media img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+  transform: translate3d(0, var(--samaria-parallax-y, 0px), 0) !important;
+  scale: 1.06;
+  will-change: transform;
+  transition: scale 0.6s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.samaria-project-media:hover img {
+  scale: 1.095;
+}
+
+.samaria-project-info {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  padding: 0 !important;
+}
+
+/* Zero-pill editorial metadata row */
+.samaria-project-meta {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  margin-bottom: 14px !important;
+}
+
+.samaria-project-order {
+  font-family: var(--samaria-font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em !important;
+  color: var(--samaria-gold) !important;
+  margin-right: 4px !important;
+}
+
+.samaria-project-tag {
+  font-family: var(--samaria-font-sans) !important;
+  font-size: 0.72rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  color: var(--samaria-ink-muted) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.samaria-project-tag::before {
+  content: "·";
+  margin-right: 8px;
+  color: var(--samaria-hairline-strong);
+}
+
+.samaria-project-title {
+  font-family: var(--samaria-font-serif) !important;
+  font-size: clamp(2rem, 3.1vw, 2.85rem) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.02em !important;
+  line-height: 1.1 !important;
+  color: var(--samaria-ink) !important;
+  text-transform: none !important;
+  margin: 0 0 16px 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.samaria-project-desc {
+  font-family: var(--samaria-font-sans) !important;
+  font-size: 0.96rem !important;
+  line-height: 1.65 !important;
+  color: var(--samaria-ink-secondary) !important;
+  margin: 0 0 26px 0 !important;
+  max-width: 46ch !important;
+}
+
+/* In-flow Project Case Study Link (fully decoupled from fixed .action-button) */
+.samaria-project-link {
+  position: relative !important;
+  inset: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+  min-height: 40px !important;
+  padding: 6px 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1.5px solid var(--samaria-ink) !important;
+  color: var(--samaria-ink) !important;
+  font-family: var(--samaria-font-sans) !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+  text-decoration: none !important;
+  align-self: flex-start !important;
+  transition: color 0.22s ease, border-color 0.22s ease !important;
+}
+
+.samaria-project-link::after {
+  display: none !important;
+}
+
+.samaria-project-link span {
+  display: inline-block;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.samaria-project-link:hover {
+  opacity: 1 !important;
+  color: var(--samaria-burgundy) !important;
+  border-bottom-color: var(--samaria-burgundy) !important;
+}
+
+.samaria-project-link:hover span {
+  transform: translateX(4px);
+}
+
+/* ============================================================================
+ * 6. TEAM SECTION (#teams) — PROPORTIONAL GRID & CURATED PORTRAIT FRAMING
+ * ============================================================================ */
+.section.is-team {
+  background-color: transparent !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: clamp(56px, 7vw, 96px) 0 !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  box-sizing: border-box !important;
+}
+
+.section.is-team > .container {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 var(--samaria-gutter) !important;
+  box-sizing: border-box !important;
+}
+
+.section.is-team .title-li {
+  padding: 14px 0 !important;
+  margin-bottom: clamp(24px, 4vw, 44px) !important;
+}
+
+.section.is-team .section-heading.big-gap,
+.section.is-team .section-heading.is-team-gap {
+  margin-top: 0 !important;
+  margin-bottom: clamp(32px, 5vw, 56px) !important;
+  padding-top: 0 !important;
+  padding-bottom: clamp(24px, 3vw, 40px) !important;
+  position: relative !important;
+}
+
+.section.is-team .section-heading h2 {
+  font-family: var(--samaria-font-serif) !important;
+  font-size: clamp(2.1rem, 3.6vw, 3.35rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--samaria-ink) !important;
+  text-wrap: balance !important;
+  max-width: 720px !important;
+}
+
+/* Desktop Team Member Row — balanced 2-column architectural grid */
+.cl_team {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+}
+
+.ci_team {
+  display: grid !important;
+  grid-template-columns: minmax(200px, 240px) minmax(0, 1fr) !important;
+  gap: clamp(28px, 4vw, 56px) !important;
+  align-items: start !important;
+  padding: clamp(32px, 4vw, 48px) 0 !important;
+  margin: 0 !important;
+  position: relative !important;
+  border-bottom: 1px solid var(--samaria-hairline) !important;
+}
+
+.ci_team:last-child {
+  border-bottom: none !important;
+}
+
+.ci_team > .line.is-desktop {
+  display: none !important;
+}
+
+.ci_team .author-tags {
+  width: 100% !important;
+  max-width: none !important;
+  padding: 0 !important;
+}
+
+.ci_team .tags-wrapper {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  overflow: visible !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
+  text-decoration: none !important;
+}
+
+.ci_team .tags-wrapper .is-caption:first-child {
+  font-family: var(--samaria-font-serif) !important;
+  font-size: 1.3rem !important;
+  font-weight: 400 !important;
+  text-transform: none !important;
+  letter-spacing: -0.01em !important;
+  color: var(--samaria-ink) !important;
+  line-height: 1.2 !important;
+}
+
+.ci_team .tags-wrapper .is-caption:nth-child(2) {
+  font-family: var(--samaria-font-sans) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--samaria-burgundy) !important;
+  margin-top: 2px !important;
+  white-space: nowrap !important;
+}
+
+.ci_team .tags-wrapper .is-caption.is-op-50 {
+  font-family: var(--samaria-font-sans) !important;
+  font-size: 0.84rem !important;
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  line-height: 1.45 !important;
+  color: var(--samaria-ink-secondary) !important;
+  opacity: 1 !important;
+}
+
+.ci_team .author-bio {
+  width: 100% !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 28px !important;
+}
+
+.ci_team .author-description {
+  display: grid !important;
+  grid-template-columns: 148px minmax(0, 1fr) !important;
+  gap: 28px !important;
+  align-items: start !important;
+}
+
+/* Curated Portrait Framing — multiply blends studio-white backdrop into cool architectural matte */
+.ci_team .author-photo {
+  width: 148px !important;
+  height: 168px !important;
+  border-radius: 4px !important;
+  overflow: hidden !important;
+  background-color: rgba(202, 211, 221, 0.62) !important;
+  border: 1px solid rgba(22, 25, 32, 0.12) !important;
+  box-shadow: 0 8px 24px rgba(22, 25, 32, 0.06) !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+.ci_team .author-photo img.full-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center top !important;
+  mix-blend-mode: multiply !important;
+  filter: contrast(1.04) saturate(0.92) !important;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease !important;
+}
+
+.ci_team .author-photo:hover img.full-img {
+  transform: scale(1.03) !important;
+  filter: contrast(1.05) saturate(1) !important;
+}
+
+.ci_team .author-description .is-b-s {
+  font-family: var(--samaria-font-sans) !important;
+  font-size: 0.96rem !important;
+  line-height: 1.65 !important;
+  color: var(--samaria-ink-secondary) !important;
+  opacity: 1 !important;
+  max-width: 56ch !important;
+}
+
+/* Team Specification Ledger */
+.ci_team [line-container] .item-numbers {
+  display: grid !important;
+  grid-template-columns: minmax(130px, 190px) minmax(0, 1fr) !important;
+  gap: 16px !important;
+  align-items: baseline !important;
+  padding: 11px 0 !important;
+  position: relative !important;
+}
+
+.ci_team [line-container] .item-numbers p.is-caption {
+  margin: 0 !important;
+  font-family: var(--samaria-font-sans) !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.06em !important;
+  opacity: 1 !important;
+}
+
+.ci_team [line-container] .item-numbers p.is-caption:first-of-type {
+  text-transform: uppercase !important;
+  color: var(--samaria-ink-muted) !important;
+  font-weight: 500 !important;
+}
+
+.ci_team [line-container] .item-numbers p.is-caption:last-of-type {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+  color: var(--samaria-ink) !important;
+  font-weight: 500 !important;
+  text-align: left !important;
+}
+
+/* ============================================================================
+ * 7. CONTACT SECTION & FOOTER (#contact) — FLUSH ALIGNMENT & FORM POLISH
+ * ============================================================================ */
+.section.is-contact {
+  background-color: transparent !important;
+  padding: clamp(56px, 7vw, 96px) 0 0 0 !important;
+  min-height: auto !important;
+  height: auto !important;
+}
+
+.section.is-contact .full-flex {
+  height: auto !important;
+  min-height: auto !important;
+}
+
+.section.is-contact .container.is-full {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 var(--samaria-gutter) 32px var(--samaria-gutter) !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: clamp(32px, 4vw, 48px) !important;
+}
+
+.section.is-contact .contact-infographics {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.section.is-contact .is-contact {
+  padding: 0 !important;
+  margin: 0 !important;
+  position: relative !important;
+}
+
+.section.is-contact .is-contact > .line {
+  display: none !important;
+}
+
+.section.is-contact .contact-title {
+  max-width: 720px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.section.is-contact .contact-title h2 {
+  font-family: var(--samaria-font-serif) !important;
+  font-size: clamp(2rem, 3.4vw, 3.2rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--samaria-ink) !important;
+  text-wrap: balance !important;
+  margin: 0 !important;
+}
+
+/* Fix the rogue -16px inset on .contact-form-block.is-c */
+.contact-form-block.is-c {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  max-width: 760px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.contact-form-block.is-c .contact-form {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 28px 32px !important;
+  width: 100% !important;
+}
+
+.contact-form-block.is-c .form-field-group {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  position: relative !important;
+  padding-bottom: 0 !important;
+  margin: 0 !important;
+}
+
+/* Machined Burgundy Hairline Focus Sweep (Left -> Right) */
+.contact-form-block.is-c .form-field-group::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: 2px !important;
+  background-color: var(--samaria-burgundy) !important;
+  transform: scaleX(0) !important;
+  transform-origin: left center !important;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+
+.contact-form-block.is-c .form-field-group:focus-within::after {
+  transform: scaleX(1) !important;
+}
+
+.contact-form-block.is-c #w-node-_9cf6740e-b6cb-7af9-1e67-cf8c0f705b87-1a7ef8f9,
+.contact-form-block.is-c #w-node-_9cf6740e-b6cb-7af9-1e67-cf8c0f705b8c-1a7ef8f9 {
+  grid-column: 1 / -1 !important;
+}
+
+.contact-form-block.is-c label.is-caption {
+  font-family: var(--samaria-font-sans) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--samaria-ink-muted) !important;
+  margin: 0 !important;
+  transition: color 0.24s ease !important;
+}
+
+.contact-form-block.is-c .form-field-group:focus-within label.is-caption {
+  color: var(--samaria-burgundy) !important;
+}
+
+.contact-form-block.is-c .input.w-input {
+  width: 100% !important;
+  min-height: 46px !important;
+  padding: 10px 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--samaria-hairline-strong) !important;
+  color: var(--samaria-ink) !important;
+  font-family: var(--samaria-font-sans) !important;
+  font-size: 0.98rem !important;
+  transition: border-color 0.25s ease !important;
+}
+
+.contact-form-block.is-c .input.w-input:focus {
+  border-bottom-color: rgba(125, 21, 56, 0.25) !important;
+  outline: none !important;
+}
+
+.contact-form-block.is-c .input.is-text-area,
+.contact-form-block.is-c textarea.w-input {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 92px !important;
+  height: auto !important;
+  resize: vertical !important;
+  display: block !important;
+  box-sizing: border-box !important;
+}
+
+.contact-form-block.is-c .form-field-group > .line.is-bottom {
+  display: none !important;
+}
+
+/* Flush In-Flow Submit Button (Zero Overlap, Clean Burgundy Architectural CTA) */
+.contact-form-block.is-c .action-button.is-s {
+  position: relative !important;
+  inset: auto !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  min-width: 210px !important;
+  width: fit-content !important;
+  height: 50px !important;
+  padding: 0 28px !important;
+  background-color: var(--samaria-burgundy) !important;
+  color: #FFFFFF !important;
+  border-radius: 3px !important;
+  border: none !important;
+  cursor: pointer !important;
+  overflow: hidden !important;
+  margin-top: 4px !important;
+  transition: background-color 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.contact-form-block.is-c .action-button.is-s::after {
+  display: none !important;
+}
+
+.contact-form-block.is-c .action-button.is-s:hover {
+  background-color: var(--samaria-burgundy-hover) !important;
+  transform: translateY(-1px) !important;
+}
+
+.contact-form-block.is-c .action-button.is-s:active {
+  transform: translateY(0) scale(0.985) !important;
+}
+
+.contact-form-block.is-c .action-button.is-s .submit-button {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  opacity: 0 !important;
+  z-index: 3 !important;
+  cursor: pointer !important;
+}
+
+.contact-form-block.is-c .action-button.is-s .is-b-l {
+  font-family: var(--samaria-font-sans) !important;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.09em !important;
+  text-transform: uppercase !important;
+  color: #FFFFFF !important;
+  margin: 0 !important;
+  z-index: 1 !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+}
+
+.contact-form-block.is-c .action-button.is-s .is-button-icon {
+  position: relative !important;
+  inset: auto !important;
+  width: 12px !important;
+  height: 12px !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+
+.contact-form-block.is-c .action-button.is-s .action-line {
+  background-color: #FFFFFF !important;
+}
+
+.contact-form-block .success-message.w-form-done {
+  background-color: rgba(125, 21, 56, 0.06) !important;
+  border: 1px solid rgba(125, 21, 56, 0.22) !important;
+  border-radius: 4px !important;
+  padding: 20px 24px !important;
+  color: var(--samaria-ink) !important;
+  font-size: 0.95rem !important;
+  line-height: 1.55 !important;
+  text-align: left !important;
+}
+
+.contact-modal .success-message.modal-19.w-form-done {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  color: #FFFFFF !important;
+}
+
+/* Footer Menu & Brand Alignment — strictly in-flow, never absolute */
+.footer-menu {
+  position: relative !important;
+  inset: auto !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 16px 32px !important;
+  padding-top: 24px !important;
+  margin-top: 16px !important;
+  margin-bottom: 0 !important;
+  border-top: 1px solid var(--samaria-hairline) !important;
+  width: 100% !important;
+}
+
+.footer-menu a.is-caption {
+  font-family: var(--samaria-font-sans) !important;
+  font-size: 0.78rem !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: var(--samaria-ink-secondary) !important;
+  text-decoration: none !important;
+  padding: 6px 0 !important;
+}
+
+.footer-menu a.is-caption:hover {
+  color: var(--samaria-ink) !important;
+}
+
+/* Remove clunky leftover external decorative footer icon strip */
+.footer-menu .is-mobile-icons {
+  display: none !important;
+}
+
+.footer-brand {
+  padding-top: 16px !important;
+  width: 100% !important;
+  transition: opacity 0.25s ease !important;
+}
+
+.footer-brand .svg-image {
+  width: 100% !important;
+  max-height: 120px !important;
+  object-fit: contain !important;
+  object-position: left center !important;
+  opacity: 0.85 !important;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease !important;
+}
+
+/* Architectural Bottom Curtain Plate ("SAMARIATECH" Reveal — Desktop + Mobile) */
+.footer-logo {
+  position: fixed !important;
+  inset: auto 0 0 0 !important;
+  width: 100% !important;
+  z-index: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: linear-gradient(180deg, #E8ECEF 0%, #DCE3E9 100%) !important;
+  border-top: 1px solid rgba(22, 25, 32, 0.12) !important;
+  color: var(--samaria-ink) !important;
+  padding: clamp(28px, 3.2vw, 46px) clamp(20px, 4vw, 56px) !important;
+  box-sizing: border-box !important;
+  pointer-events: none !important;
+}
+
+.footer-logo .is-footer-full {
+  width: 100% !important;
+  display: block !important;
+  opacity: 0.12;
+  will-change: transform, opacity;
+}
+
+.footer-logo .is-footer-full svg {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+}
+
+.footer-logo .is-footer-full svg g {
+  opacity: 1 !important;
+}
+
+main.main-wrapper.side-wrapper {
+  transition: box-shadow 0.28s ease;
+}
+
+main.main-wrapper.side-wrapper.is-footer-lifting {
+  box-shadow: 0 24px 52px rgba(22, 25, 32, 0.14) !important;
+}
+
+/* ============================================================================
+ * 8. CASE STUDY DRAWER MODAL — EDITORIAL POLISH (ZERO PILLS, NO LEFT BORDER)
+ * ============================================================================ */
+.projects-detail-modal .details-bg {
+  background: var(--samaria-canvas) !important;
+  color: var(--samaria-ink) !important;
+}
+
+.projects-detail-modal .details-bg .close-project {
+  border-radius: 3px !important;
+  min-height: 40px !important;
+  padding: 8px 16px !important;
+  border: 1px solid var(--samaria-hairline-strong) !important;
+  background: rgba(250, 249, 246, 0.96) !important;
+  box-shadow: none !important;
+  font-family: var(--samaria-font-sans) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.09em !important;
+  font-size: 0.74rem !important;
+}
+
+.cs-meta-row {
+  gap: 10px !important;
+  margin-bottom: 18px !important;
+}
+
+.cs-order-badge {
+  font-family: var(--samaria-font-mono) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.12em !important;
+  color: var(--samaria-gold) !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+.cs-tags {
+  gap: 8px !important;
+}
+
+.cs-tag {
+  font-family: var(--samaria-font-sans) !important;
+  font-size: 0.75rem !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  color: var(--samaria-ink-muted) !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+.cs-tag::before {
+  content: "·";
+  margin-right: 8px;
+  color: var(--samaria-hairline-strong);
+}
+
+.cs-title {
+  font-family: var(--samaria-font-serif) !important;
+  font-weight: 400 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--samaria-ink) !important;
+  text-wrap: balance !important;
+}
+
+.cs-subtitle {
+  font-family: var(--samaria-font-sans) !important;
+  color: var(--samaria-ink-secondary) !important;
+}
+
+/* Remove thick left accent border; replace with clean editorial hairline framing */
+.cs-tagline-box {
+  background: var(--samaria-surface) !important;
+  border: none !important;
+  border-top: 1px solid var(--samaria-hairline-strong) !important;
+  border-bottom: 1px solid var(--samaria-hairline-strong) !important;
+  border-radius: 0 !important;
+  padding: 22px 0 !important;
+  margin-bottom: 28px !important;
+}
+
+.cs-tagline-quote {
+  font-family: var(--samaria-font-serif) !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem) !important;
+  color: var(--samaria-ink) !important;
+}
+
+.cs-metric-card {
+  background: var(--samaria-surface) !important;
+  border: 1px solid var(--samaria-hairline) !important;
+  border-radius: 4px !important;
+  text-align: left !important;
+  padding: 20px 22px !important;
+}
+
+.cs-metric-val {
+  font-family: var(--samaria-font-serif) !important;
+  font-variant-numeric: tabular-nums !important;
+  font-weight: 400 !important;
+  color: var(--samaria-ink) !important;
+}
+
+.cs-act-kicker {
+  font-family: var(--samaria-font-mono) !important;
+  color: var(--samaria-gold) !important;
+}
+
+.cs-act-headline {
+  font-family: var(--samaria-font-serif) !important;
+  font-weight: 400 !important;
+  color: var(--samaria-ink) !important;
+  text-wrap: balance !important;
+}
+
+.cs-p {
+  font-family: var(--samaria-font-sans) !important;
+  color: var(--samaria-ink-secondary) !important;
+  max-width: 66ch !important;
+}
+
+.cs-media-frame {
+  border-radius: 6px !important;
+  border: 1px solid var(--samaria-hairline) !important;
+}
+
+.cs-media-caption {
+  font-family: var(--samaria-font-sans) !important;
+  font-size: 0.78rem !important;
+  color: var(--samaria-ink-muted) !important;
+  background: var(--samaria-surface) !important;
+}
+
+.cs-tech-section {
+  background: var(--samaria-surface) !important;
+  border: 1px solid var(--samaria-hairline) !important;
+  border-radius: 6px !important;
+}
+
+.cs-tech-label {
+  font-family: var(--samaria-font-mono) !important;
+  color: var(--samaria-gold) !important;
+}
+
+.cs-outcome-card {
+  border-radius: 4px !important;
+  border: 1px solid var(--samaria-hairline) !important;
+}
+
+.cs-outcome-metric {
+  border-bottom: 1px solid var(--samaria-hairline-strong) !important;
+  font-family: var(--samaria-font-serif) !important;
+  font-weight: 400 !important;
+  font-size: 1.2rem !important;
+}
+
+.cs-cta-box {
+  border-radius: 6px !important;
+  background: var(--samaria-ink) !important;
+}
+
+.cs-cta-headline {
+  font-family: var(--samaria-font-serif) !important;
+  font-weight: 400 !important;
+}
+
+.cs-cta-btn {
+  border-radius: 3px !important;
+  background: var(--samaria-burgundy) !important;
+  color: #FFFFFF !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  font-size: 0.78rem !important;
+}
+
+.cs-cta-btn:hover {
+  background: #FFFFFF !important;
+  color: var(--samaria-ink) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* ============================================================================
+ * 9. CONTACT MODAL POLISH — ARCHITECTURAL LEFT-ALIGNED HIERARCHY & IVORY CTA
+ * ============================================================================ */
+.contact-modal .modal-form {
+  gap: 36px !important;
+}
+
+.contact-modal .modal-title,
+.contact-modal .modal-txts {
+  align-items: flex-start !important;
+  text-align: left !important;
+  gap: 14px !important;
+}
+
+.contact-modal .m-wrapper {
+  position: relative !important;
+  inset: auto !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin-bottom: 4px !important;
+  letter-spacing: 0.14em !important;
+}
+
+.contact-modal .is-h-m {
+  font-family: var(--samaria-font-serif) !important;
+  font-weight: 400 !important;
+  line-height: 1.1 !important;
+  text-wrap: balance !important;
+  text-align: left !important;
+}
+
+.contact-modal .action-button.is-s.is-modal {
+  position: relative !important;
+  inset: auto !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  min-width: 210px !important;
+  width: fit-content !important;
+  height: 50px !important;
+  padding: 0 28px !important;
+  border-radius: 3px !important;
+  margin-top: 8px !important;
+  background-color: var(--samaria-canvas) !important;
+  color: var(--samaria-ink) !important;
+  transition: background-color 0.2s ease, transform 0.2s ease !important;
+}
+
+.contact-modal .action-button.is-s.is-modal:hover {
+  background-color: #E8C670 !important;
+  color: var(--samaria-ink) !important;
+  transform: translateY(-1px) !important;
+}
+
+.contact-modal .action-button.is-s.is-modal::after {
+  display: none !important;
+}
+
+.contact-modal .action-button.is-s.is-modal .is-button-icon {
+  position: relative !important;
+  inset: auto !important;
+  width: 12px !important;
+  height: 12px !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+}
+
+.contact-modal .action-button.is-s.is-modal .action-line {
+  background-color: var(--samaria-ink) !important;
+}
+
+.contact-modal .action-button.is-s.is-modal .is-b-l {
+  margin: 0 !important;
+  color: var(--samaria-ink) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.09em !important;
+  font-size: 0.78rem !important;
+  font-weight: 600 !important;
+  white-space: nowrap !important;
+}
+
+/* ============================================================================
+ * 10. BLOG & ESSAY PAGES POLISH
+ * ============================================================================ */
+body.bg-blog .section.is-hero.is-blog,
+body.is-essay-page .section.is-hero.is-post {
+  background-color: var(--samaria-canvas) !important;
+  padding-top: 108px !important;
+  padding-bottom: 32px !important;
+  min-height: auto !important;
+  height: auto !important;
+}
+
+body.is-essay-page .main-wrapper,
+body.is-essay-page .main-body.is-full.no-p.is-white,
+body.is-essay-page .main-body.is-full.no-p.is-white.on-p {
+  background-color: var(--samaria-canvas) !important;
+  padding: 0 !important;
+  z-index: auto !important;
+  overflow: visible !important;
+}
+
+body.bg-blog .container.is-blog-container,
+body.is-essay-page .container.is-blog-container {
+  max-width: 1320px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 clamp(24px, 4.5vw, 64px) !important;
+  box-sizing: border-box !important;
+}
+
+body.bg-blog .blog-intro .hero-name {
+  font-family: var(--samaria-font-serif) !important;
+  font-weight: 400 !important;
+  color: var(--samaria-ink) !important;
+}
+
+body.bg-blog .blog-item,
+body.is-essay-page .blog-item {
+  transition: color 0.2s ease, background-color 0.2s ease !important;
+}
+
+body.bg-blog .blog-item .is-caption,
+body.is-essay-page .blog-item .is-caption {
+  font-family: var(--samaria-font-sans) !important;
+}
+
+/* Essay Article Typography & Back Link */
+body.is-essay-page .section.is-hero.is-post .line.is-top {
+  display: none !important;
+}
+
+body.is-essay-page .post-intro {
+  display: grid !important;
+  grid-template-columns: minmax(140px, 220px) minmax(0, 740px) !important;
+  gap: clamp(24px, 4vw, 56px) !important;
+  align-items: start !important;
+  padding: clamp(24px, 3vw, 40px) 0 !important;
+  width: 100% !important;
+}
+
+body.is-essay-page .post-intro.is-1 {
+  padding-top: 20px !important;
+  padding-bottom: 32px !important;
+}
+
+body.is-essay-page .post-intro .project-icon.is-absolute {
+  position: static !important;
+  inset: auto !important;
+  grid-column: 1 !important;
+  margin-top: 8px !important;
+}
+
+body.is-essay-page .post-intro .article-box {
+  grid-column: 2 !important;
+  width: 100% !important;
+  max-width: 740px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.is-essay-page .top-link.is-single {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  border: none !important;
+  border-bottom: 1.5px solid var(--samaria-hairline-strong) !important;
+  padding: 4px 0 !important;
+  height: auto !important;
+  color: var(--samaria-ink-secondary) !important;
+}
+
+body.is-essay-page .top-link.is-single::before {
+  content: "←";
+  font-size: 0.85rem;
+}
+
+body.is-essay-page .top-link.is-single:hover {
+  color: var(--samaria-burgundy) !important;
+  border-bottom-color: var(--samaria-burgundy) !important;
+}
+
+body.is-essay-page .article-box h1.is-h-s {
+  font-family: var(--samaria-font-serif) !important;
+  font-size: clamp(2.2rem, 4vw, 3.6rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.025em !important;
+  color: var(--samaria-ink) !important;
+  text-wrap: balance !important;
+  margin: 0 !important;
+}
+
+body.is-essay-page .section.post-article {
+  background-color: var(--samaria-canvas) !important;
+  padding: 0 !important;
+  min-height: auto !important;
+}
+
+body.is-essay-page .rich-text.w-richtext p {
+  font-family: var(--samaria-font-sans) !important;
+  font-size: 1.05rem !important;
+  line-height: 1.72 !important;
+  color: var(--samaria-ink-secondary) !important;
+  margin: 0 0 18px 0 !important;
+  max-width: 64ch !important;
+}
+
+body.is-essay-page .rich-text.w-richtext p strong {
+  color: var(--samaria-ink) !important;
+  font-weight: 600 !important;
+}
+
+body.is-essay-page .rich-text.w-richtext figure {
+  margin: 28px 0 !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+body.is-essay-page .rich-text.w-richtext figure img {
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 6px !important;
+  border: 1px solid var(--samaria-hairline) !important;
+  display: block !important;
+}
+
+body.is-essay-page .navi-blog.is-related {
+  margin-top: 48px !important;
+  padding-top: 24px !important;
+}
+
+body.is-essay-page .footer-mobile {
+  padding: 32px clamp(24px, 4.5vw, 64px) !important;
+  box-sizing: border-box !important;
+}
+
+/* ============================================================================
+ * 11. MOBILE & TABLET RESPONSIVE FLOW (<= 991px)
+ * ============================================================================ */
+@media screen and (max-width: 991px) {
+  /* Strictly hide desktop fixed nav & desktop CTA on mobile (mobile uses 60px top bar + drawer) */
+  body > .page-wrapper > .navigation,
+  body.bg-blog > .page-wrapper > .navigation,
+  .page-wrapper > .navigation,
+  [data-wf--fixed-cta-button--variant="desktop"].action-wrap {
+    display: none !important;
+  }
+
+  /* Clean Mobile Sticky Header Bar (60px, brand left, 44px hamburger right) */
+  .bold-nav-full__bar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: 60px !important;
+    padding: 0 var(--samaria-gutter-mobile) !important;
+    background: var(--samaria-nav-bg-mobile) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border-bottom: 1px solid var(--samaria-hairline) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    z-index: 1005 !important;
+  }
+
+  body.bg-blog .bold-nav-full__bar,
+  body.is-essay-page .bold-nav-full__bar {
+    background: rgba(250, 249, 246, 0.94) !important;
+  }
+
+  .bold-nav-full__bar .navbar-bottom,
+  .bold-nav-full__bar .hamb-icon {
+    display: none !important;
+  }
+
+  .mobile-bar-brand {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 9px !important;
+    text-decoration: none !important;
+    color: var(--samaria-ink) !important;
+    min-height: 44px !important;
+    z-index: 10 !important;
+  }
+
+  .bold-nav-full__hamburger {
+    position: relative !important;
+    inset: auto !important;
+    width: 44px !important;
+    height: 44px !important;
+    padding: 0 !important;
+    margin: 0 -8px 0 0 !important;
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: none !important;
+    z-index: 12 !important;
+  }
+
+  .bold-nav-full__hamburger-bar {
+    width: 22px !important;
+    height: 1.5px !important;
+    background-color: var(--samaria-ink) !important;
+  }
+
+  .close-burger {
+    position: absolute !important;
+    right: var(--samaria-gutter-mobile) !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    min-height: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    padding: 0 4px !important;
+    z-index: 14 !important;
+    pointer-events: none !important;
+  }
+
+  [data-navigation-status="active"] .close-burger {
+    pointer-events: auto !important;
+  }
+
+  [data-navigation-status="active"] .bold-nav-full__hamburger {
+    pointer-events: none !important;
+  }
+
+  /* Refined Mobile Navigation Drawer */
+  .bold-nav-full__tile {
+    background-color: var(--samaria-canvas) !important;
+    padding: 76px var(--samaria-gutter-mobile) 32px var(--samaria-gutter-mobile) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: space-between !important;
+    box-sizing: border-box !important;
+    overflow-y: auto !important;
+  }
+
+  .bold-nav-full__ul {
+    display: flex !important;
+    flex-direction: column !important;
+    grid-template-columns: none !important;
+    gap: 0 !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    list-style: none !important;
+    border-top: 1px solid var(--samaria-hairline) !important;
+  }
+
+  .bold-nav-full__li,
+  .bold-nav-full__li.is-odd {
+    width: 100% !important;
+    border: none !important;
+    border-bottom: 1px solid var(--samaria-hairline) !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    height: auto !important;
+    min-height: 58px !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .bold-nav-full__li#w-node-dee1ee25-dc07-8a72-6e10-576b67d8a5da-67d8a5c0 {
+    border-bottom: none !important;
+    padding-top: 24px !important;
+  }
+
+  .bold-nav-full__link {
+    width: 100% !important;
+    padding: 14px 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    text-decoration: none !important;
+    color: var(--samaria-ink) !important;
+    overflow: hidden !important;
+  }
+
+  .bold-nav-full__link-text {
+    font-family: var(--samaria-font-serif) !important;
+    font-size: 1.75rem !important;
+    font-weight: 400 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.01em !important;
+    color: var(--samaria-ink) !important;
+    text-transform: none !important;
+  }
+
+  .bold-nav-full__tile [data-wf--fixed-cta-button--variant="mobile"].action-wrap {
+    width: 100% !important;
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .bold-nav-full__tile .action-button.is-g {
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 52px !important;
+    padding: 0 20px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    background-color: var(--samaria-burgundy) !important;
+    color: #FFFFFF !important;
+    border-radius: 3px !important;
+    text-decoration: none !important;
+  }
+
+  .bold-nav-full__tile .action-button.is-g .is-b-l {
+    color: #FFFFFF !important;
+    font-size: 0.82rem !important;
+    font-weight: 500 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    margin: 0 !important;
+  }
+
+  .bold-nav-full__tile .action-button.is-g .is-button-icon {
+    position: relative !important;
+    inset: auto !important;
+    width: 12px !important;
+    height: 12px !important;
+    margin: 0 !important;
+  }
+
+  .bold-nav-full__tile .action-button.is-g .action-line {
+    background-color: #FFFFFF !important;
+  }
+
+  .mobile-nav-seal {
+    padding: 20px 0 8px 0 !important;
+  }
+
+  .mobile-nav-seal img {
+    width: 72px !important;
+    height: 72px !important;
+  }
+
+  /* Mobile Main Wrapper & Hero Alignment */
+  .main-body {
+    width: 100% !important;
+    margin-left: 0 !important;
+  }
+
+  .section.is-hero:not(.is-blog) {
+    min-height: auto !important;
+  }
+
+  .section.is-hero:not(.is-blog) .container.hero-container {
+    padding: 88px var(--samaria-gutter-mobile) 36px var(--samaria-gutter-mobile) !important;
+    gap: 20px !important;
+  }
+
+  .section.is-hero:not(.is-blog) h1.hero-name,
+  .section.is-hero:not(.is-blog) h1.is-h-m {
+    font-size: clamp(1.9rem, 7.6vw, 2.5rem) !important;
+    line-height: 1.09 !important;
+    letter-spacing: -0.02em !important;
+    text-wrap: balance !important;
+  }
+
+  /* Dead-center 3D Gold Coin on Mobile */
+  .mobile-render {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 8px 0 4px 0 !important;
+    margin: 0 !important;
+  }
+
+  .mobile-three,
+  #m-mobile-mecha-container {
+    position: relative !important;
+    inset: auto !important;
+    left: auto !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    max-width: 350px !important;
+    height: 290px !important;
+    min-height: 270px !important;
+    margin: 0 auto !important;
+    display: block !important;
+  }
+
+  #m-mobile-mecha-container canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+  }
+
+  /* Mobile Projects Section */
+  .navigation-section.is-1 {
+    padding: 0 var(--samaria-gutter-mobile) 32px var(--samaria-gutter-mobile) !important;
+  }
+
+  .samaria-project-row,
+  .samaria-project-row.is-reversed {
+    grid-template-columns: 1fr !important;
+    gap: 22px !important;
+    padding: 36px 0 !important;
+  }
+
+  .samaria-project-row.is-reversed .samaria-project-media {
+    order: 1 !important;
+  }
+
+  .samaria-project-row.is-reversed .samaria-project-info {
+    order: 2 !important;
+  }
+
+  .samaria-project-meta {
+    gap: 6px !important;
+    margin-bottom: 10px !important;
+  }
+
+  .samaria-project-order {
+    font-size: 0.7rem !important;
+    margin-right: 2px !important;
+  }
+
+  .samaria-project-tag {
+    font-size: 0.67rem !important;
+    letter-spacing: 0.06em !important;
+  }
+
+  .samaria-project-tag::before {
+    margin-right: 6px;
+  }
+
+  .samaria-project-title {
+    font-size: clamp(1.75rem, 6.8vw, 2.2rem) !important;
+    margin-bottom: 12px !important;
+  }
+
+  .samaria-project-desc {
+    font-size: 0.94rem !important;
+    margin-bottom: 20px !important;
+  }
+
+  .samaria-project-link {
+    min-height: 44px !important;
+  }
+
+  /* Mobile Team Section & Accordion Alignment Fix */
+  .section.is-team {
+    padding: 48px 0 !important;
+  }
+
+  .section.is-team > .container {
+    padding: 0 var(--samaria-gutter-mobile) !important;
+  }
+
+  .section.is-team .section-heading h2 {
+    font-size: clamp(1.85rem, 7.2vw, 2.35rem) !important;
+  }
+
+  .ci_team {
+    display: block !important;
+    padding: 0 !important;
+    border-bottom: 1px solid var(--samaria-hairline) !important;
+  }
+
+  .ci_team .author-tags,
+  .ci_team .author-bio {
+    display: none !important;
+  }
+
+  .ci_team .is-drop {
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .ci_team .is-toggle {
+    display: flex !important;
+    align-items: center !important;
+    gap: 14px !important;
+    width: 100% !important;
+    min-height: 84px !important;
+    padding: 16px 0 !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+  }
+
+  .ci_team .is-toggle .line.is-top {
+    display: none !important;
+  }
+
+  .ci_team .is-toggle .author-photo.is-mobile {
+    width: 56px !important;
+    height: 56px !important;
+    border-radius: 4px !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  .ci_team .is-toggle .is-place {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    padding-right: 40px !important;
+    position: relative !important;
+    width: auto !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .ci_team .is-toggle .is-place > .is-caption:first-child {
+    font-family: var(--samaria-font-serif) !important;
+    font-size: 1.18rem !important;
+    text-transform: none !important;
+    color: var(--samaria-ink) !important;
+    letter-spacing: -0.01em !important;
+    line-height: 1.2 !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+  }
+
+  .ci_team .is-toggle .is-place > .is-caption.is-op-50 {
+    font-family: var(--samaria-font-sans) !important;
+    font-size: 0.78rem !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    color: var(--samaria-ink-secondary) !important;
+    opacity: 1 !important;
+    line-height: 1.35 !important;
+    white-space: normal !important;
+  }
+
+  /* Keep the + toggle icon strictly inside container bounds */
+  .ci_team .is-toggle .drop-plus {
+    position: absolute !important;
+    right: 0 !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 28px !important;
+    height: 28px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+  }
+
+  .ci_team .is-toggle .drop-plus .wing {
+    background-color: var(--samaria-ink) !important;
+  }
+
+  /* Fix expanded mobile accordion positioning & clickable links */
+  .ci_team .nav-team.w-dropdown-list {
+    position: relative !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    background: transparent !important;
+    pointer-events: auto !important;
+    padding: 0 !important;
+  }
+
+  .ci_team .nav-team.w-dropdown-list.w--open {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    position: relative !important;
+    top: 0 !important;
+    padding: 0 0 24px 0 !important;
+    pointer-events: auto !important;
+  }
+
+  /* Header avatar remains visible above; omit redundant cropped duplicate photo in expanded mobile panel */
+  .ci_team .nav-team .ext-img {
+    display: none !important;
+  }
+
+  .ci_team .nav-team .team-bio-m {
+    width: 100% !important;
+    padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+  }
+
+  .ci_team .nav-team .team-bio-m > .is-caption {
+    display: none !important;
+  }
+
+  .ci_team .nav-team .team-b {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    margin-top: 0 !important;
+  }
+
+  .ci_team .nav-team .team-b .is-b-s {
+    font-size: 0.92rem !important;
+    line-height: 1.6 !important;
+    color: var(--samaria-ink-secondary) !important;
+    opacity: 1 !important;
+  }
+
+  .ci_team .nav-team .mobile-link {
+    list-style: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+  }
+
+  .ci_team .nav-team .mobile-nav {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    width: auto !important;
+    min-height: 40px !important;
+    padding: 6px 0 !important;
+    border: none !important;
+    border-bottom: 1.5px solid var(--samaria-ink) !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase !important;
+    color: var(--samaria-ink) !important;
+    text-decoration: none !important;
+  }
+
+  .ci_team .table-mobile {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .ci_team .table-mobile .item-numbers.is-mobile-x {
+    display: grid !important;
+    grid-template-columns: minmax(108px, 130px) minmax(0, 1fr) !important;
+    gap: 12px !important;
+    padding: 10px 0 !important;
+    align-items: baseline !important;
+  }
+
+  .ci_team .table-mobile .item-numbers.is-mobile-x p.is-caption {
+    margin: 0 !important;
+    font-size: 0.76rem !important;
+    opacity: 1 !important;
+  }
+
+  .ci_team .table-mobile .item-numbers.is-mobile-x p.is-caption:first-of-type {
+    text-transform: uppercase !important;
+    color: var(--samaria-ink-muted) !important;
+  }
+
+  .ci_team .table-mobile .item-numbers.is-mobile-x p.is-caption:last-of-type {
+    text-transform: none !important;
+    color: var(--samaria-ink) !important;
+    font-weight: 500 !important;
+    text-align: left !important;
+  }
+
+  /* Mobile Contact Section & Form */
+  .section.is-contact {
+    padding: 48px 0 0 0 !important;
+  }
+
+  .section.is-contact .container.is-full {
+    padding: 0 var(--samaria-gutter-mobile) 28px var(--samaria-gutter-mobile) !important;
+    gap: 28px !important;
+  }
+
+  .section.is-contact .contact-title h2 {
+    font-size: clamp(1.75rem, 6.8vw, 2.25rem) !important;
+  }
+
+  .contact-form-block.is-c .contact-form {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 22px !important;
+    width: 100% !important;
+  }
+
+  .contact-form-block.is-c .form-field-group {
+    width: 100% !important;
+    grid-area: auto !important;
+  }
+
+  .contact-form-block.is-c .action-button.is-s {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    grid-area: auto !important;
+  }
+
+  .footer-menu {
+    position: relative !important;
+    inset: auto !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+
+  /* Enable Mobile Bottom SAMARIATECH Curtain Plate */
+  .footer-logo {
+    display: flex !important;
+    min-height: 112px !important;
+    padding: 32px 18px 34px 18px !important;
+  }
+
+  /* Mobile Contact Modal — Clean Full-Width Form Without Clipped Top 3D Model */
+  .contact-modal .modal-wrap {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    overflow-y: auto !important;
+    padding: 0 !important;
+  }
+
+  .contact-modal .form-model {
+    display: none !important;
+    height: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .contact-modal .form-popup {
+    flex: 1 0 auto !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    padding: 76px var(--samaria-gutter-mobile) 40px var(--samaria-gutter-mobile) !important;
+    box-sizing: border-box !important;
+  }
+
+  .contact-modal .close-popup {
+    position: fixed !important;
+    top: 14px !important;
+    right: var(--samaria-gutter-mobile) !important;
+    width: auto !important;
+    min-height: 44px !important;
+    gap: 10px !important;
+    margin: 0 !important;
+    z-index: 99999 !important;
+  }
+
+  .contact-modal .modal-form {
+    gap: 28px !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .contact-modal .contact-form {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+    width: 100% !important;
+  }
+
+  .contact-modal .overflow-clip,
+  .contact-modal .form-field-group {
+    width: 100% !important;
+    grid-area: auto !important;
+  }
+
+  .contact-modal .action-button.is-s.is-modal {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Mobile Case Study Modal */
+  .projects-detail-modal .container.is-c-active {
+    padding: 0.5rem var(--samaria-gutter-mobile) 3rem !important;
+  }
+
+  .projects-detail-modal .bottom-navi {
+    padding: 0 var(--samaria-gutter-mobile) !important;
+  }
+
+  .projects-detail-modal .details-bg .close-project {
+    margin: 1rem var(--samaria-gutter-mobile) 0 auto !important;
+  }
+
+  .cs-cta-box {
+    padding: 28px 22px !important;
+  }
+
+  /* Mobile Blog & Essay Pages */
+  body.bg-blog .section.is-hero.is-blog,
+  body.is-essay-page .section.is-hero.is-post {
+    padding-top: 80px !important;
+    padding-bottom: 16px !important;
+  }
+
+  body.bg-blog .container.is-blog-container,
+  body.is-essay-page .container.is-blog-container {
+    padding: 0 var(--samaria-gutter-mobile) !important;
+  }
+
+  body.is-essay-page .post-intro {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 18px !important;
+    padding: 20px 0 !important;
+  }
+
+  body.is-essay-page .article-box h1.is-h-s {
+    font-size: clamp(1.85rem, 7.2vw, 2.4rem) !important;
+  }
+
+  body.is-essay-page .rich-text.w-richtext p {
+    font-size: 0.98rem !important;
+    line-height: 1.68 !important;
+  }
+
+  body.bg-blog .footer-mobile,
+  body.is-essay-page .footer-mobile {
+    padding: 24px var(--samaria-gutter-mobile) 28px var(--samaria-gutter-mobile) !important;
+  }
+
+  /* Silky Mobile Team Accordion Motion */
+  .ci_team .is-toggle .drop-plus .wing {
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease !important;
+  }
+
+  .ci_team .is-toggle.samaria-acc-open .drop-plus .wing.is-v {
+    transform: scaleY(0) !important;
+    opacity: 0 !important;
+  }
+
+  .ci_team .nav-team.w-dropdown-list.samaria-acc-enhanced {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    height: auto !important;
+    gap: 16px !important;
+    overflow: hidden !important;
+    max-height: 0 !important;
+    opacity: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    pointer-events: none !important;
+    transition: max-height 0.48s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.34s ease, padding-bottom 0.38s ease !important;
+  }
+
+  .ci_team .nav-team.w-dropdown-list.samaria-acc-enhanced.samaria-acc-open {
+    flex-wrap: nowrap !important;
+    opacity: 1 !important;
+    padding-bottom: 24px !important;
+    pointer-events: auto !important;
+  }
+}
+
+/* ============================================================================
+ * 12. PASS B — EDITORIAL MASKED TYPOGRAPHY, HAIRLINE DRAFTING & FORM SWEEPS
+ * ============================================================================ */
+
+/* Contact Modal Sovereign Gold Hairline Focus Sweep */
+.contact-modal .form-field-group {
+  position: relative !important;
+}
+
+.contact-modal .form-field-group::after {
+  content: "" !important;
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: 1.5px !important;
+  background-color: #E8C670 !important;
+  transform: scaleX(0) !important;
+  transform-origin: left center !important;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  pointer-events: none !important;
+  z-index: 3 !important;
+}
+
+.contact-modal .form-field-group:focus-within::after {
+  transform: scaleX(1) !important;
+}
+
+.contact-modal .form-field-group:focus-within label.is-caption {
+  color: #E8C670 !important;
+  transition: color 0.24s ease !important;
+}
+
+/* Composed Form Success Reveal */
+@keyframes samariaRevealUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.contact-form-block .success-message.w-form-done {
+  animation: samariaRevealUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Line-Masked Editorial Headlines */
+.samaria-mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.samaria-mask-inner {
+  display: block;
+  transform: translate3d(0, 108%, 0);
+  opacity: 0.01;
+  will-change: transform, opacity;
+  transition: transform 0.92s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.6s ease;
+}
+
+.samaria-editorial-heading.is-revealed .samaria-mask-inner {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+}
+
+/* Architectural Hairline Rule Drafting (Left -> Right) */
+.samaria-draft-rule {
+  transform-origin: left center !important;
+  transform: scaleX(0) !important;
+  will-change: transform;
+  transition: transform 0.88s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.samaria-draft-rule.is-revealed {
+  transform: scaleX(1) !important;
+}
+
+/* Team Portrait Soft Uncrop & Scale Settle */
+.ci_team .author-photo.samaria-portrait-reveal {
+  clip-path: inset(12% 0 0 0);
+  opacity: 0.01;
+  transition: clip-path 0.88s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.62s ease !important;
+}
+
+.ci_team .author-photo.samaria-portrait-reveal img.full-img {
+  scale: 1.075;
+  transition: scale 0.95s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease !important;
+}
+
+.ci_team .author-photo.samaria-portrait-reveal.is-revealed {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+}
+
+.ci_team .author-photo.samaria-portrait-reveal.is-revealed img.full-img {
+  scale: 1;
+}
+
+.ci_team .author-photo.samaria-portrait-reveal.is-revealed:hover img.full-img {
+  scale: 1.032;
+}
+
+/* Team Credential Ledger & Blog Archive Staggered Rows */
+.samaria-ledger-row,
+.samaria-archive-row {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  will-change: opacity, transform;
+  transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1), transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.samaria-ledger-row.is-revealed,
+.samaria-archive-row.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Strict Accessibility: Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  .samaria-mask-inner,
+  .samaria-draft-rule,
+  .ci_team .author-photo.samaria-portrait-reveal,
+  .ci_team .author-photo.samaria-portrait-reveal img.full-img,
+  .samaria-ledger-row,
+  .samaria-archive-row {
+    opacity: 1 !important;
+    transform: none !important;
+    scale: 1 !important;
+    clip-path: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .samaria-project-media img {
+    transform: none !important;
+    scale: 1 !important;
+  }
+}
+
+/* ============================================================================
+ * 13. PASS C — NATIVE VIEW TRANSITIONS & CASE STUDY DRAWER CHOREOGRAPHY
+ * ============================================================================ */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.32s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Warm Alabaster Case Study Drawer & Subtle Backdrop Recession */
+body.cs-drawer-open .page-wrapper > :not(.projects-detail-modal):not(.contact-modal) {
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+}
+
+.projects-detail-modal .details-fader {
+  background: rgba(16, 18, 22, 0.68) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+}
+
+.projects-detail-modal .details-bg {
+  background: var(--samaria-bg, #FAF9F6) !important;
+  color: var(--samaria-ink, #161920) !important;
+  border-top: 1px solid rgba(22, 25, 32, 0.08) !important;
+  border-top-left-radius: 14px !important;
+  border-top-right-radius: 14px !important;
+}
+
+/* Pinned 2px Burgundy Reading Progress Hairline */
+.projects-detail-modal .cs-reading-progress-track {
+  position: sticky !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 2px !important;
+  flex: none !important;
+  background: rgba(22, 25, 32, 0.06) !important;
+  z-index: 140 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+
+.projects-detail-modal .cs-reading-progress-bar {
+  width: 100% !important;
+  height: 100% !important;
+  background: linear-gradient(90deg, var(--samaria-burgundy, #6B0F26) 0%, #9E1842 72%, #C5A059 100%) !important;
+  transform-origin: left center !important;
+  transform: scaleX(var(--cs-read-progress, 0)) !important;
+  will-change: transform;
+}
+
+/* Crisp Architectural Close Control (Zero-Pill) */
+.projects-detail-modal .close-project {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  border-radius: 2px !important;
+  background: rgba(250, 249, 246, 0.94) !important;
+  border: 1px solid rgba(22, 25, 32, 0.16) !important;
+  box-shadow: 0 4px 18px rgba(16, 18, 22, 0.07) !important;
+  padding: 9px 16px !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: var(--samaria-ink, #161920) !important;
+}
+
+.projects-detail-modal .close-project:hover {
+  background: var(--samaria-burgundy, #6B0F26) !important;
+  border-color: var(--samaria-burgundy, #6B0F26) !important;
+  color: #FAF9F6 !important;
+}
+
+.projects-detail-modal .details-bg:focus {
+  outline: none !important;
+}
+
+.projects-detail-modal .close-project .is-button-icon {
+  position: relative !important;
+  inset: auto !important;
+  margin: 0 !important;
+  flex: none !important;
+  width: 11px !important;
+  height: 11px !important;
+  transform: rotate(45deg) !important;
+}
+
+.projects-detail-modal .close-project .action-line.is-h {
+  position: absolute !important;
+  top: 50% !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 1.5px !important;
+  transform: translateY(-50%) !important;
+  background: currentColor !important;
+}
+
+.projects-detail-modal .close-project .action-line.is-v {
+  position: absolute !important;
+  left: 50% !important;
+  top: 0 !important;
+  width: 1.5px !important;
+  height: 100% !important;
+  transform: translateX(-50%) !important;
+  background: currentColor !important;
+}
+
+.projects-detail-modal .close-project:focus-visible {
+  outline: 2px solid var(--samaria-burgundy, #6B0F26) !important;
+  outline-offset: 2px !important;
+}
+
+/* Case Study Interior Scroll-Choreographed Acts & Hairlines */
+.projects-detail-modal .cs-hairline {
+  transform-origin: left center;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.projects-detail-modal .cs-hairline.cs-anim-pending {
+  transform: scaleX(0);
+}
+
+.projects-detail-modal .cs-hairline.cs-anim-visible {
+  transform: scaleX(1);
+}
+
+.projects-detail-modal .cs-media-frame.cs-anim-pending,
+.projects-detail-modal .cs-tech-card.cs-anim-pending,
+.projects-detail-modal .cs-outcome-card.cs-anim-pending {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+}
+
+.projects-detail-modal .cs-media-frame.cs-anim-visible,
+.projects-detail-modal .cs-tech-card.cs-anim-visible,
+.projects-detail-modal .cs-outcome-card.cs-anim-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.projects-detail-modal .pri-link:hover {
+  color: var(--samaria-burgundy, #6B0F26) !important;
+  background: rgba(107, 15, 38, 0.04) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+
+  .projects-detail-modal .cs-hairline.cs-anim-pending,
+  .projects-detail-modal .cs-media-frame.cs-anim-pending,
+  .projects-detail-modal .cs-tech-card.cs-anim-pending,
+  .projects-detail-modal .cs-outcome-card.cs-anim-pending {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================================================
+ * 14. ENRICHMENTS: LEAD REF, CASE STUDY PRESET CTA, COIN GROUND SHADOW & PRIVACY DRAWER
+ * ============================================================================ */
+
+/* Lead Capture Reference Stamp inside .w-form-done */
+.w-form-done .samaria-lead-ref {
+  margin-top: 10px;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.78;
+}
+
+/* Case Study CTA Action Pair (Zero-Pill Architectural Precision) */
+.projects-detail-modal .cs-cta-box {
+  border-radius: 4px !important;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.projects-detail-modal .cs-cta-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.projects-detail-modal .cs-cta-btn {
+  border-radius: 2px !important;
+  text-transform: uppercase;
+  letter-spacing: 0.1em !important;
+  font-size: 0.76rem !important;
+  padding: 14px 22px !important;
+}
+
+.projects-detail-modal .cs-cta-secondary {
+  background: transparent;
+  color: #FAF9F6;
+  border: 1px solid rgba(250, 249, 246, 0.28);
+  border-radius: 2px;
+  padding: 13px 20px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  flex-shrink: 0;
+}
+
+.projects-detail-modal .cs-cta-secondary:hover {
+  background: rgba(250, 249, 246, 0.08);
+  border-color: #DEB34A;
+  color: #DEB34A;
+  transform: translateY(-1px);
+}
+
+.projects-detail-modal .cs-cta-secondary:focus-visible,
+.projects-detail-modal .cs-cta-btn:focus-visible {
+  outline: 2px solid #DEB34A;
+  outline-offset: 2px;
+}
+
+/* 3D Sovereign Coin Grounded Contact Shadow */
+#m-mecha-container,
+#m-mobile-mecha-container {
+  position: relative !important;
+  outline: none;
+}
+
+#m-mecha-container:focus-visible,
+#m-mobile-mecha-container:focus-visible {
+  outline: 1px solid rgba(107, 15, 38, 0.35);
+  outline-offset: 4px;
+}
+
+#m-mecha-container canvas,
+#m-mobile-mecha-container canvas {
+  position: relative;
+  z-index: 2;
+}
+
+.samaria-coin-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 10%;
+  width: 54%;
+  height: 22px;
+  margin-left: -27%;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(22, 25, 32, 0.42) 0%,
+    rgba(22, 25, 32, 0.16) 46%,
+    rgba(22, 25, 32, 0) 76%
+  );
+  filter: blur(6px);
+  opacity: 0.22;
+  transform: translate3d(0, 0, 0) scale(1, 1);
+  will-change: transform, opacity;
+}
+
+#m-mobile-mecha-container .samaria-coin-shadow {
+  bottom: 8%;
+  width: 50%;
+  margin-left: -25%;
+  height: 18px;
+}
+
+/* Working Privacy Policy Architectural Drawer (Home, Blog, Essays) */
+.samaria-privacy-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 99980;
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.samaria-privacy-modal.is-open {
+  display: flex;
+  pointer-events: auto;
+}
+
+.samaria-privacy-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 18, 22, 0.66);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.samaria-privacy-modal.is-visible .samaria-privacy-backdrop {
+  opacity: 1;
+}
+
+.samaria-privacy-drawer {
+  position: relative;
+  z-index: 2;
+  width: min(820px, 100%);
+  max-height: 88dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--samaria-bg, #FAF9F6);
+  color: var(--samaria-ink, #161920);
+  border-top: 1px solid rgba(22, 25, 32, 0.1);
+  border-left: 1px solid rgba(22, 25, 32, 0.08);
+  border-right: 1px solid rgba(22, 25, 32, 0.08);
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+  box-shadow: 0 -20px 60px rgba(10, 12, 16, 0.24);
+  transform: translate3d(0, 100%, 0);
+  transition: transform 0.56s cubic-bezier(0.16, 1, 0.3, 1);
+  outline: none;
+}
+
+.samaria-privacy-modal.is-visible .samaria-privacy-drawer {
+  transform: translate3d(0, 0, 0);
+}
+
+.samaria-privacy-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 36px;
+  background: rgba(250, 249, 246, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(22, 25, 32, 0.09);
+}
+
+.samaria-privacy-kicker {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--samaria-burgundy, #6B0F26);
+  font-weight: 600;
+}
+
+.samaria-privacy-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 2px;
+  background: rgba(250, 249, 246, 0.96);
+  border: 1px solid rgba(22, 25, 32, 0.18);
+  padding: 9px 16px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--samaria-ink, #161920);
+  cursor: pointer;
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+.samaria-privacy-close:hover {
+  background: var(--samaria-burgundy, #6B0F26);
+  border-color: var(--samaria-burgundy, #6B0F26);
+  color: #FAF9F6;
+}
+
+.samaria-privacy-close:focus-visible {
+  outline: 2px solid var(--samaria-burgundy, #6B0F26);
+  outline-offset: 2px;
+}
+
+.samaria-privacy-body {
+  padding: 36px 36px 48px;
+}
+
+.samaria-privacy-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  color: var(--samaria-ink, #161920);
+}
+
+.samaria-privacy-effective {
+  margin: 0 0 28px;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(22, 25, 32, 0.56);
+}
+
+.samaria-privacy-section {
+  padding: 22px 0;
+  border-top: 1px solid rgba(22, 25, 32, 0.1);
+}
+
+.samaria-privacy-section h3 {
+  margin: 0 0 8px;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--samaria-ink, #161920);
+}
+
+.samaria-privacy-section p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: rgba(22, 25, 32, 0.78);
+}
+
+.samaria-privacy-section a {
+  color: var(--samaria-burgundy, #6B0F26);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media screen and (max-width: 767px) {
+  .samaria-privacy-topbar {
+    padding: 16px 20px;
+  }
+
+  .samaria-privacy-body {
+    padding: 24px 20px 36px;
+  }
+
+  .projects-detail-modal .cs-cta-actions {
+    width: 100%;
+  }
+
+  .projects-detail-modal .cs-cta-btn,
+  .projects-detail-modal .cs-cta-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .samaria-privacy-backdrop,
+  .samaria-privacy-drawer {
+    transition: none !important;
+  }
+}
+
+

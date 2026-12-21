@@ -1,0 +1,225 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ------------------------------------------------------------------------
+    // Primitive Helpers
+    // ------------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerifiedUser() && request.auth.token.email == 'edwardmagejo@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin()
+        || (isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidEmail(val) {
+      return val is string
+        && val.size() >= 5
+        && val.size() <= 160
+        && val.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    // ------------------------------------------------------------------------
+    // Validation Blueprints (synced verbatim with firebase-blueprint.json)
+    // ------------------------------------------------------------------------
+    function isValidContactInquiry(data) {
+      return data.keys().hasAll([
+          'referenceCode', 'name', 'email', 'message',
+          'source', 'pagePath', 'status', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'referenceCode', 'name', 'email', 'message',
+          'source', 'pagePath', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.referenceCode is string
+        && data.referenceCode.size() >= 16
+        && data.referenceCode.size() <= 32
+        && data.referenceCode.matches('^SAMARIA-INQ-[A-Z0-9]{6,10}$')
+        && data.name is string
+        && data.name.size() >= 2
+        && data.name.size() <= 120
+        && isValidEmail(data.email)
+        && data.message is string
+        && data.message.size() <= 4000
+        && data.source is string
+        && data.source in ['home-inline', 'home-modal', 'blog-modal', 'essay-modal']
+        && data.pagePath is string
+        && data.pagePath.size() >= 1
+        && data.pagePath.size() <= 200
+        && data.status is string
+        && data.status in ['new', 'reviewed', 'archived']
+        && data.createdAt is timestamp
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidScopeBrief(data) {
+      return data.keys().hasAll([
+          'referenceCode', 'name', 'email', 'company', 'kickoff', 'notes',
+          'platformKey', 'platformLabel', 'capabilities',
+          'velocityKey', 'velocityLabel',
+          'estimatedSprints', 'estimatedWeeks', 'complexity', 'estimatedBudget',
+          'presetOrigin', 'status', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'referenceCode', 'name', 'email', 'company', 'kickoff', 'notes',
+          'platformKey', 'platformLabel', 'capabilities',
+          'velocityKey', 'velocityLabel',
+          'estimatedSprints', 'estimatedWeeks', 'complexity', 'estimatedBudget',
+          'presetOrigin', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.referenceCode is string
+        && data.referenceCode.size() >= 17
+        && data.referenceCode.size() <= 32
+        && data.referenceCode.matches('^SAMARIA-SPEC-[A-Z0-9]{6,10}$')
+        && data.name is string
+        && data.name.size() >= 2
+        && data.name.size() <= 120
+        && isValidEmail(data.email)
+        && data.company is string
+        && data.company.size() <= 140
+        && data.kickoff is string
+        && data.kickoff.size() <= 80
+        && data.notes is string
+        && data.notes.size() <= 4000
+        && data.platformKey is string
+        && data.platformKey in ['web-flagship', 'fullstack-saas', 'automation-erp', 'spatial-iot']
+        && data.platformLabel is string
+        && data.platformLabel.size() >= 2
+        && data.platformLabel.size() <= 80
+        && data.capabilities is list
+        && data.capabilities.size() <= 6
+        && data.capabilities.hasOnly(['webgl-3d', 'websockets', 'billing', 'auth-rbac', 'ai-pipeline', 'audit-sec'])
+        && (data.capabilities.size() == 0 || data.capabilities[0] is string)
+        && data.velocityKey is string
+        && data.velocityKey in ['mvp', 'production', 'enterprise']
+        && data.velocityLabel is string
+        && data.velocityLabel.size() >= 2
+        && data.velocityLabel.size() <= 80
+        && data.estimatedSprints is int
+        && data.estimatedSprints >= 1
+        && data.estimatedSprints <= 40
+        && data.estimatedWeeks is int
+        && data.estimatedWeeks >= 2
+        && data.estimatedWeeks <= 80
+        && data.complexity is string
+        && data.complexity in ['Standard', 'Vanguard', 'Enterprise']
+        && data.estimatedBudget is string
+        && data.estimatedBudget.size() >= 4
+        && data.estimatedBudget.size() <= 40
+        && data.presetOrigin is string
+        && data.presetOrigin.size() <= 40
+        && data.status is string
+        && data.status in ['new', 'reviewed', 'archived']
+        && data.createdAt is timestamp
+        && (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['email', 'role', 'createdAt'])
+        && isValidEmail(data.email)
+        && data.role is string
+        && data.role == 'admin'
+        && data.createdAt is timestamp;
+    }
+
+    // ------------------------------------------------------------------------
+    // /contact_inquiries/{inquiryId}
+    // Public write-only lead dropbox; PII strictly readable/triageable by verified admins
+    // ------------------------------------------------------------------------
+    match /contact_inquiries/{inquiryId} {
+      allow get: if isSignedIn() && isValidId(inquiryId) && isAdmin();
+      allow list: if isSignedIn() && isAdmin() && existing().status in ['new', 'reviewed', 'archived'];
+
+      allow create: if isValidId(inquiryId)
+        && isValidContactInquiry(incoming())
+        && incoming().status == 'new'
+        && !('updatedAt' in incoming())
+        && incoming().createdAt == request.time;
+
+      allow update: if isSignedIn()
+        && isValidId(inquiryId)
+        && isValidContactInquiry(incoming())
+        && isAdmin()
+        && incoming().createdAt == existing().createdAt
+        && incoming().referenceCode == existing().referenceCode
+        && incoming().email == existing().email
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && incoming().updatedAt == request.time;
+
+      allow delete: if isSignedIn() && isValidId(inquiryId) && isAdmin();
+    }
+
+    // ------------------------------------------------------------------------
+    // /scope_briefs/{briefId}
+    // Public write-only Scope Architect RFP dropbox; PII strictly readable/triageable by verified admins
+    // ------------------------------------------------------------------------
+    match /scope_briefs/{briefId} {
+      allow get: if isSignedIn() && isValidId(briefId) && isAdmin();
+      allow list: if isSignedIn() && isAdmin() && existing().status in ['new', 'reviewed', 'archived'];
+
+      allow create: if isValidId(briefId)
+        && isValidScopeBrief(incoming())
+        && incoming().status == 'new'
+        && !('updatedAt' in incoming())
+        && incoming().createdAt == request.time;
+
+      allow update: if isSignedIn()
+        && isValidId(briefId)
+        && isValidScopeBrief(incoming())
+        && isAdmin()
+        && incoming().createdAt == existing().createdAt
+        && incoming().referenceCode == existing().referenceCode
+        && incoming().email == existing().email
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && incoming().updatedAt == request.time;
+
+      allow delete: if isSignedIn() && isValidId(briefId) && isAdmin();
+    }
+
+    // ------------------------------------------------------------------------
+    // /admins/{adminId}
+    // Strictly verified admin-managed allowlist (prevents self-assigned roles)
+    // ------------------------------------------------------------------------
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && isValidId(adminId) && isAdmin();
+      allow list: if isSignedIn() && isAdmin() && existing().role == 'admin';
+
+      allow create: if isSignedIn()
+        && isValidId(adminId)
+        && isValidAdminUser(incoming())
+        && isAdmin()
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+      allow delete: if isSignedIn() && isValidId(adminId) && isAdmin();
+    }
+  }
+}
