@@ -3019,4 +3019,398 @@ body.cs-drawer-open .page-wrapper > :not(.projects-detail-modal):not(.contact-mo
   }
 }
 
+/* ============================================================================
+ * 15. AESTHETIC POLISH: MONOGRAPH PORTRAITS, SIDEBAR CHAPTER RAIL & ESSAYS
+ * ============================================================================ */
+
+/* 15A. Cohesive Monograph Team Portraits (warm silver-slate -> natural color + gold corner hairlines) */
+#teams .ci_team .author-photo {
+  position: relative !important;
+  background-color: #d2dce6 !important;
+  border: 1px solid rgba(22, 25, 32, 0.14) !important;
+  transition: border-color 0.36s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.36s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+#teams .ci_team .author-photo::before,
+#teams .ci_team .author-photo::after {
+  content: '' !important;
+  position: absolute !important;
+  inset: 7px !important;
+  pointer-events: none !important;
+  z-index: 3 !important;
+  opacity: 0;
+  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Top-left & bottom-right delicate 1px sovereign-gold architectural brackets */
+#teams .ci_team .author-photo::before {
+  background:
+    linear-gradient(to right, rgba(197, 160, 89, 0.92), rgba(197, 160, 89, 0.92)) top left / 12px 1px no-repeat,
+    linear-gradient(to bottom, rgba(197, 160, 89, 0.92), rgba(197, 160, 89, 0.92)) top left / 1px 12px no-repeat,
+    linear-gradient(to left, rgba(197, 160, 89, 0.92), rgba(197, 160, 89, 0.92)) bottom right / 12px 1px no-repeat,
+    linear-gradient(to top, rgba(197, 160, 89, 0.92), rgba(197, 160, 89, 0.92)) bottom right / 1px 12px no-repeat;
+  transform: scale(0.96);
+}
+
+/* Top-right & bottom-left delicate 1px sovereign-gold architectural brackets */
+#teams .ci_team .author-photo::after {
+  background:
+    linear-gradient(to left, rgba(197, 160, 89, 0.92), rgba(197, 160, 89, 0.92)) top right / 12px 1px no-repeat,
+    linear-gradient(to bottom, rgba(197, 160, 89, 0.92), rgba(197, 160, 89, 0.92)) top right / 1px 12px no-repeat,
+    linear-gradient(to right, rgba(197, 160, 89, 0.92), rgba(197, 160, 89, 0.92)) bottom left / 12px 1px no-repeat,
+    linear-gradient(to top, rgba(197, 160, 89, 0.92), rgba(197, 160, 89, 0.92)) bottom left / 1px 12px no-repeat;
+  transform: scale(0.96);
+}
+
+#teams .ci_team .author-photo img.full-img {
+  mix-blend-mode: multiply !important;
+  filter: grayscale(0.76) contrast(1.06) brightness(1.01) sepia(0.05) !important;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), filter 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+#teams .ci_team:hover .author-photo,
+#teams .ci_team:focus-within .author-photo,
+#teams .ci_team .samaria-acc-open .author-photo {
+  border-color: rgba(197, 160, 89, 0.52) !important;
+  box-shadow: 0 12px 28px rgba(22, 25, 32, 0.09) !important;
+}
+
+#teams .ci_team:hover .author-photo::before,
+#teams .ci_team:hover .author-photo::after,
+#teams .ci_team:focus-within .author-photo::before,
+#teams .ci_team:focus-within .author-photo::after,
+#teams .ci_team .samaria-acc-open .author-photo::before,
+#teams .ci_team .samaria-acc-open .author-photo::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+#teams .ci_team:hover .author-photo img.full-img,
+#teams .ci_team:focus-within .author-photo img.full-img,
+#teams .ci_team .samaria-acc-open .author-photo img.full-img {
+  filter: grayscale(0) contrast(1.04) saturate(1.05) !important;
+  transform: scale(1.03) !important;
+}
+
+#teams .ci_team .author-photo:focus-visible {
+  outline: 2px solid var(--samaria-burgundy, #6B0F26) !important;
+  outline-offset: 3px !important;
+}
+
+/* 15B. Desktop Sidebar Chapter Index Rail */
+@media screen and (min-width: 992px) {
+  .sidebar .navi-list {
+    display: none !important;
+  }
+
+  .samaria-chapter-rail {
+    position: relative;
+    margin-top: auto;
+    padding: 18px 0 4px 16px;
+    border-top: 1px solid var(--samaria-hairline, rgba(22, 25, 32, 0.1));
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .samaria-chapter-track {
+    position: absolute;
+    left: 0;
+    top: 18px;
+    bottom: 4px;
+    width: 1px;
+    background: rgba(22, 25, 32, 0.12);
+    pointer-events: none;
+  }
+
+  .samaria-chapter-marker {
+    position: absolute;
+    left: -0.5px;
+    top: 0;
+    width: 2px;
+    height: 20px;
+    background: var(--samaria-burgundy, #6B0F26);
+    transform: translate3d(0, 6px, 0);
+    transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  .samaria-chapter-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .samaria-chapter-list li {
+    margin: 0;
+    padding: 0;
+  }
+
+  .samaria-chapter-item {
+    appearance: none;
+    border: none;
+    background: transparent;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 6px;
+    min-height: 32px;
+    text-align: left;
+    cursor: pointer;
+    border-radius: 2px;
+    color: rgba(22, 25, 32, 0.5);
+    transition: color 0.22s ease, background-color 0.22s ease;
+  }
+
+  .samaria-chapter-item:hover {
+    color: var(--samaria-ink, #161920);
+    background: rgba(22, 25, 32, 0.03);
+  }
+
+  .samaria-chapter-item:focus-visible {
+    outline: 2px solid var(--samaria-burgundy, #6B0F26);
+    outline-offset: 2px;
+  }
+
+  .samaria-chapter-num {
+    font-family: var(--samaria-font-mono, ui-monospace, 'SFMono-Regular', Menlo, monospace);
+    font-size: 0.68rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.06em;
+    color: rgba(154, 118, 48, 0.72);
+    transition: color 0.22s ease;
+    flex: none;
+  }
+
+  .samaria-chapter-label {
+    font-family: var(--samaria-font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    line-height: 1;
+  }
+
+  .samaria-chapter-item.is-active {
+    color: var(--samaria-ink, #161920);
+  }
+
+  .samaria-chapter-item.is-active .samaria-chapter-num {
+    color: var(--samaria-burgundy, #6B0F26);
+    font-weight: 600;
+  }
+
+  .samaria-chapter-item.is-active .samaria-chapter-label {
+    color: var(--samaria-burgundy, #6B0F26);
+    font-weight: 600;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .samaria-chapter-rail {
+    display: none !important;
+  }
+}
+
+/* 15C. Monograph Essay Polish (/blog & /blog-posts/*) */
+.samaria-essay-progress-track {
+  position: fixed;
+  top: 68px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(22, 25, 32, 0.06);
+  z-index: 950;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.samaria-essay-progress-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--samaria-burgundy, #6B0F26) 0%, #9E1842 72%, #C5A059 100%);
+  transform-origin: left center;
+  transform: scaleX(var(--essay-read-progress, 0));
+  will-change: transform;
+}
+
+@media screen and (max-width: 991px) {
+  .samaria-essay-progress-track {
+    top: 60px;
+  }
+}
+
+/* Unboxed Monograph Masthead Metadata Stamp (Zero-Pill) */
+body.is-essay-page .samaria-essay-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--samaria-hairline, rgba(22, 25, 32, 0.1));
+  font-family: var(--samaria-font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(22, 25, 32, 0.56);
+  font-variant-numeric: tabular-nums;
+}
+
+body.is-essay-page .samaria-essay-meta .samaria-read-time {
+  color: var(--samaria-burgundy, #6B0F26);
+  font-weight: 600;
+}
+
+body.is-essay-page .samaria-essay-meta .samaria-meta-sep {
+  opacity: 0.42;
+}
+
+/* Classical Editorial Serif Drop Cap on Opening Paragraph */
+body.is-essay-page .rich-text.w-richtext p.samaria-dropcap-p::first-letter {
+  font-family: var(--samaria-font-serif, 'Cormorant Garamond', Georgia, serif) !important;
+  font-size: 3.55rem !important;
+  font-weight: 500 !important;
+  line-height: 0.82 !important;
+  float: left !important;
+  margin: 5px 12px 2px 0 !important;
+  color: var(--samaria-burgundy, #6B0F26) !important;
+  letter-spacing: -0.02em !important;
+}
+
+/* Gold-Ruled Architectural Pull Quote (Zero Thick Left Border) */
+body.is-essay-page .rich-text.w-richtext p.samaria-pullquote {
+  margin: 34px 0 !important;
+  padding: 24px 0 !important;
+  border-top: 1px solid rgba(197, 160, 89, 0.58) !important;
+  border-bottom: 1px solid rgba(197, 160, 89, 0.58) !important;
+  border-left: none !important;
+  font-family: var(--samaria-font-serif, 'Cormorant Garamond', Georgia, serif) !important;
+  font-size: clamp(1.38rem, 2.25vw, 1.82rem) !important;
+  font-style: italic !important;
+  font-weight: 400 !important;
+  line-height: 1.38 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--samaria-ink, #161920) !important;
+  max-width: 34ch !important;
+}
+
+body.is-essay-page .rich-text.w-richtext p.samaria-pullquote strong {
+  font-weight: 400 !important;
+  color: inherit !important;
+}
+
+/* Blog Archive Index: Quiet Monograph Numbers & Unboxed Reading-Time Stamps */
+body.bg-blog:not(.is-essay-page) .blog-item .blog-clip {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  width: 100% !important;
+}
+
+body.bg-blog:not(.is-essay-page) .blog-item .samaria-blog-num {
+  font-family: var(--samaria-font-mono, ui-monospace, 'SFMono-Regular', Menlo, monospace);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  color: var(--samaria-gold, #9A7630);
+  flex: none;
+  min-width: 22px;
+}
+
+body.bg-blog:not(.is-essay-page) .blog-item .samaria-blog-readtime {
+  margin-left: auto !important;
+  margin-right: 18px;
+  font-family: var(--samaria-font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: rgba(22, 25, 32, 0.48);
+  white-space: nowrap;
+  flex: none;
+  transition: color 0.22s ease;
+}
+
+body.bg-blog:not(.is-essay-page) .blog-item .pull-right {
+  margin-left: 0 !important;
+  flex: none !important;
+}
+
+body.bg-blog:not(.is-essay-page) .blog-item:hover .samaria-blog-num,
+body.bg-blog:not(.is-essay-page) .blog-item:hover .samaria-blog-readtime {
+  color: var(--samaria-burgundy, #6B0F26);
+}
+
+@media screen and (max-width: 767px) {
+  body.bg-blog:not(.is-essay-page) .blog-item .samaria-blog-readtime {
+    margin-right: 10px;
+    font-size: 0.66rem;
+  }
+
+  body.is-essay-page .rich-text.w-richtext p.samaria-dropcap-p::first-letter {
+    font-size: 3rem !important;
+    margin: 4px 10px 2px 0 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #teams .ci_team .author-photo,
+  #teams .ci_team .author-photo::before,
+  #teams .ci_team .author-photo::after,
+  #teams .ci_team .author-photo img.full-img,
+  .samaria-chapter-marker,
+  .samaria-chapter-item {
+    transition: none !important;
+  }
+
+  #teams .ci_team:hover .author-photo img.full-img,
+  #teams .ci_team:focus-within .author-photo img.full-img {
+    transform: none !important;
+  }
+}
+
+/* ============================================================================
+ * 16. LIVING CALACATTA GOLD MARBLE BACKGROUND LAYER
+ * ============================================================================ */
+.samaria-marble-canvas {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100lvh !important;
+  z-index: 1 !important;
+  pointer-events: none !important;
+  display: block !important;
+}
+
+/* Keep primary content & sidebar strictly above the living marble layer */
+main.main-wrapper.side-wrapper > .main-body {
+  position: relative !important;
+  z-index: 2 !important;
+  background-color: transparent !important;
+}
+
+main.main-wrapper.side-wrapper > .sidebar {
+  z-index: 10 !important;
+  background-color: transparent !important;
+}
+
+/* Let the honed Calacatta stone breathe behind Blog & Essay pages as well */
+body.bg-blog .section.is-hero.is-blog,
+body.is-essay-page .section.is-hero.is-post,
+body.is-essay-page .section.post-article,
+body.is-essay-page .main-body.is-full.no-p.is-white,
+body.is-essay-page .main-body.is-full.no-p.is-white.on-p,
+body.bg-blog .main-body.is-full.is-bg-sand.is-essay {
+  background-color: transparent !important;
+}
+
+
+
 

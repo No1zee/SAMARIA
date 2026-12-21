@@ -504,6 +504,259 @@
   }
 
   /* --------------------------------------------------------------------------
+   * 8. SIDEBAR CHAPTER INDEX RAIL (DESKTOP)
+   * -------------------------------------------------------------------------- */
+  function setupSidebarChapterRail() {
+    var rail = document.querySelector('.samaria-chapter-rail');
+    if (!rail) return;
+
+    var buttons = Array.prototype.slice.call(rail.querySelectorAll('.samaria-chapter-item'));
+    var marker = rail.querySelector('.samaria-chapter-marker');
+    if (!buttons.length) return;
+
+    var chapters = buttons.map(function (btn) {
+      var id = btn.getAttribute('data-chapter-target') || '';
+      var el = id === 'top'
+        ? (document.querySelector('.section.is-hero') || document.getElementById('top'))
+        : document.getElementById(id);
+      return { id: id, btn: btn, el: el };
+    }).filter(function (item) { return Boolean(item.el); });
+
+    if (!chapters.length) return;
+
+    var activeIdx = -1;
+    var rafId = null;
+
+    function positionMarker(idx) {
+      if (!marker || !chapters[idx]) return;
+      var btn = chapters[idx].btn;
+      var listEl = rail.querySelector('.samaria-chapter-list');
+      if (!listEl) return;
+      var offsetTop = btn.offsetTop + Math.max(0, (btn.offsetHeight - 20) * 0.5);
+      marker.style.transform = 'translate3d(0, ' + Math.round(offsetTop) + 'px, 0)';
+    }
+
+    function applyActive(idx) {
+      if (idx === activeIdx) {
+        positionMarker(idx);
+        return;
+      }
+      activeIdx = idx;
+      chapters.forEach(function (ch, i) {
+        var isCurrent = i === idx;
+        ch.btn.classList.toggle('is-active', isCurrent);
+        if (isCurrent) {
+          ch.btn.setAttribute('aria-current', 'location');
+        } else {
+          ch.btn.removeAttribute('aria-current');
+        }
+      });
+      rail.dataset.activeChapter = chapters[idx].id;
+      root.dataset.activeChapter = chapters[idx].id;
+      positionMarker(idx);
+    }
+
+    function syncActiveChapter() {
+      rafId = null;
+      var vh = window.innerHeight || document.documentElement.clientHeight || 900;
+      var docHeight = Math.max(
+        document.body.scrollHeight || 0,
+        document.documentElement.scrollHeight || 0
+      );
+      var scrollY = window.scrollY || window.pageYOffset || 0;
+      var nearBottom = docHeight > vh + 40 && (scrollY + vh) >= (docHeight - 72);
+
+      if (nearBottom) {
+        applyActive(chapters.length - 1);
+        return;
+      }
+
+      var anchorY = Math.max(120, vh * 0.36);
+      var found = 0;
+      for (var i = 0; i < chapters.length; i += 1) {
+        var rect = chapters[i].el.getBoundingClientRect();
+        if (rect.top <= anchorY) {
+          found = i;
+        }
+      }
+      applyActive(found);
+    }
+
+    function scheduleSync() {
+      if (!rafId) {
+        rafId = requestAnimationFrame(syncActiveChapter);
+      }
+    }
+
+    chapters.forEach(function (ch) {
+      ch.btn.addEventListener('click', function () {
+        var reduced = isReducedMotion();
+        if (ch.id === 'top') {
+          if (window.lenis && typeof window.lenis.scrollTo === 'function') {
+            window.lenis.scrollTo(0, { immediate: reduced, duration: reduced ? 0 : 1.15 });
+          } else {
+            window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+          }
+          return;
+        }
+
+        if (window.lenis && typeof window.lenis.scrollTo === 'function') {
+          window.lenis.scrollTo(ch.el, { offset: -72, immediate: reduced, duration: reduced ? 0 : 1.25 });
+        } else {
+          var targetY = Math.max(0, ch.el.getBoundingClientRect().top + (window.scrollY || 0) - 72);
+          window.scrollTo({ top: targetY, behavior: reduced ? 'auto' : 'smooth' });
+        }
+      });
+    });
+
+    syncActiveChapter();
+    window.addEventListener('scroll', scheduleSync, { passive: true });
+    window.addEventListener('resize', scheduleSync, { passive: true });
+
+    function hookLenis() {
+      if (window.lenis && typeof window.lenis.on === 'function') {
+        window.lenis.on('scroll', scheduleSync);
+      }
+    }
+    hookLenis();
+    window.addEventListener('load', function () {
+      hookLenis();
+      scheduleSync();
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+   * 9. MONOGRAPH ESSAY & BLOG ARCHIVE POLISH (/blog & /blog-posts/*)
+   * -------------------------------------------------------------------------- */
+  function setupMonographEssays() {
+    var isEssay = document.body.classList.contains('is-essay-page');
+    var isBlogIndex = document.body.classList.contains('bg-blog') && !isEssay;
+
+    if (isEssay) {
+      // 1. Pinned 2px burgundy-to-gold reading progress hairline
+      var track = document.querySelector('.samaria-essay-progress-track');
+      if (!track) {
+        track = document.createElement('div');
+        track.className = 'samaria-essay-progress-track';
+        track.setAttribute('aria-hidden', 'true');
+        track.innerHTML = '<div class="samaria-essay-progress-bar"></div>';
+        document.body.appendChild(track);
+      }
+      var bar = track.querySelector('.samaria-essay-progress-bar');
+
+      var progressRaf = null;
+      function updateEssayProgress() {
+        progressRaf = null;
+        if (!bar) return;
+        var vh = window.innerHeight || document.documentElement.clientHeight || 900;
+        var docH = Math.max(
+          document.body.scrollHeight || 0,
+          document.documentElement.scrollHeight || 0
+        );
+        var maxScroll = Math.max(0, docH - vh);
+        var y = window.scrollY || window.pageYOffset || 0;
+        var ratio = maxScroll > 1 ? clamp(y / maxScroll, 0, 1) : 0;
+        bar.style.setProperty('--essay-read-progress', ratio.toFixed(4));
+        root.dataset.essayReadProgress = ratio.toFixed(3);
+      }
+
+      function scheduleEssayProgress() {
+        if (!progressRaf) {
+          progressRaf = requestAnimationFrame(updateEssayProgress);
+        }
+      }
+
+      updateEssayProgress();
+      window.addEventListener('scroll', scheduleEssayProgress, { passive: true });
+      window.addEventListener('resize', scheduleEssayProgress, { passive: true });
+      window.addEventListener('load', function () {
+        if (window.lenis && typeof window.lenis.on === 'function') {
+          window.lenis.on('scroll', scheduleEssayProgress);
+        }
+        updateEssayProgress();
+      });
+
+      // 2. Compute honest reading time & insert unboxed monograph masthead metadata
+      var proseBlocks = Array.prototype.slice.call(
+        document.querySelectorAll('.section.post-article .rich-text.w-richtext')
+      );
+      var combinedText = proseBlocks.map(function (b) { return b.textContent || ''; }).join(' ').trim();
+      var wordCount = combinedText ? combinedText.split(/\s+/).filter(Boolean).length : 0;
+      var readMinutes = Math.max(2, Math.round(wordCount / 195));
+      root.dataset.essayReadMinutes = String(readMinutes);
+
+      var headline = document.querySelector('.section.is-hero.is-post .article-box h1.is-h-s');
+      if (headline && !headline.parentNode.querySelector('.samaria-essay-meta')) {
+        var metaEl = document.createElement('div');
+        metaEl.className = 'samaria-essay-meta';
+        metaEl.innerHTML =
+          '<span>Samaria Tech Monograph</span>' +
+          '<span class="samaria-meta-sep" aria-hidden="true">&middot;</span>' +
+          '<span class="samaria-read-time">' + readMinutes + ' min read</span>' +
+          '<span class="samaria-meta-sep" aria-hidden="true">&middot;</span>' +
+          '<span>Engineering Perspectives</span>';
+        headline.insertAdjacentElement('afterend', metaEl);
+      }
+
+      // 3. Classical serif drop cap on the opening narrative paragraph
+      if (proseBlocks.length) {
+        var firstParagraph = proseBlocks[0].querySelector('p');
+        if (firstParagraph && (firstParagraph.textContent || '').trim().length > 40) {
+          firstParagraph.classList.add('samaria-dropcap-p');
+        }
+      }
+
+      // 4. Promote standalone thesis <strong> paragraphs into gold-ruled editorial pull quotes
+      proseBlocks.forEach(function (block) {
+        var paragraphs = block.querySelectorAll('p');
+        paragraphs.forEach(function (p) {
+          if (p.classList.contains('samaria-dropcap-p')) return;
+          var strong = p.querySelector('strong');
+          if (!strong) return;
+          var fullText = (p.textContent || '').replace(/\s+/g, ' ').trim();
+          var strongText = (strong.textContent || '').replace(/\s+/g, ' ').trim();
+          if (fullText.length >= 28 && strongText.length >= fullText.length * 0.88) {
+            p.classList.add('samaria-pullquote');
+          }
+        });
+      });
+    }
+
+    if (isBlogIndex) {
+      var readTimeMap = {
+        'we-engineer-the-future-economy-in-the-real-world-not-in-theory': '3 min read',
+        'a-new-economy-is-knocking': '3 min read',
+        'turning-sci-fi-into-economic-fact': '3 min read',
+        'engineering-the-systems-of-abundance': '3 min read'
+      };
+      var items = document.querySelectorAll('.blog-section .blog-item');
+      items.forEach(function (item, idx) {
+        var clip = item.querySelector('.blog-clip');
+        if (!clip || clip.querySelector('.samaria-blog-readtime')) return;
+
+        var href = item.getAttribute('href') || '';
+        var slug = href.split('/').pop() || '';
+        var label = readTimeMap[slug] || '3 min read';
+
+        var numEl = document.createElement('span');
+        numEl.className = 'samaria-blog-num';
+        numEl.textContent = String(idx + 1).padStart(2, '0');
+        clip.insertBefore(numEl, clip.firstChild);
+
+        var metaSpan = document.createElement('span');
+        metaSpan.className = 'samaria-blog-readtime';
+        metaSpan.textContent = label;
+        var pullRight = clip.querySelector('.pull-right');
+        if (pullRight) {
+          clip.insertBefore(metaSpan, pullRight);
+        } else {
+          clip.appendChild(metaSpan);
+        }
+      });
+    }
+  }
+
+  /* --------------------------------------------------------------------------
    * SAFETY SWEEP: Ensure nothing currently in/above viewport can ever stay hidden
    * -------------------------------------------------------------------------- */
   function runVisibilitySafetySweep() {
@@ -525,6 +778,8 @@
     setupProjectFrameParallax();
     setupBlogArchiveStagger();
     setupPrivacyPolicyDrawer();
+    setupSidebarChapterRail();
+    setupMonographEssays();
 
     root.dataset.editorialMotion = 'ready';
 

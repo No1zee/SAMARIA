@@ -1969,20 +1969,35 @@ transition: height 0.6s cubic-bezier(0.86, 0, 0.27, 0.98);
     envTexture.mapping = THREE.EquirectangularReflectionMapping;
     scene.environment = envTexture;
 
-    // 4. Balanced Studio Lighting (reacts subtly to Team steel-mist ambient wash)
+    // 4. Balanced 3-Act Studio Lighting (Hero Champagne -> Team Steel-Silver -> Contact Burgundy-Gold)
     const warmHemiSky = new THREE.Color(0xfff8ea);
-    const coolHemiSky = new THREE.Color(0xe1ebf6);
-    const warmKeyColor = new THREE.Color(0xfffae8);
-    const coolKeyColor = new THREE.Color(0xeef5fc);
-    const warmFillColor = new THREE.Color(0xffe8aa);
-    const coolFillColor = new THREE.Color(0xcfdceb);
-    const warmRimColor = new THREE.Color(0xffffff);
-    const coolRimColor = new THREE.Color(0xdce8f7);
+    const coolHemiSky = new THREE.Color(0xddeaf7);
+    const burgHemiSky = new THREE.Color(0xf7eae6);
 
-    const hemiLight = new THREE.HemisphereLight(warmHemiSky.getHex(), 0x44331b, 1.8);
+    const warmHemiGround = new THREE.Color(0x44331b);
+    const coolHemiGround = new THREE.Color(0x2b3644);
+    const burgHemiGround = new THREE.Color(0x3a1320);
+
+    const warmKeyColor = new THREE.Color(0xfffae8);
+    const coolKeyColor = new THREE.Color(0xedf4fc);
+    const burgKeyColor = new THREE.Color(0xfff2dc);
+
+    const warmFillColor = new THREE.Color(0xffe8aa);
+    const coolFillColor = new THREE.Color(0xc6d8eb);
+    const burgFillColor = new THREE.Color(0xd49b6a);
+
+    const warmRimColor = new THREE.Color(0xffffff);
+    const coolRimColor = new THREE.Color(0xd4e6fa);
+    const burgRimColor = new THREE.Color(0xc95172);
+
+    const warmGleamColor = new THREE.Color(0xfff5d8);
+    const coolGleamColor = new THREE.Color(0xebf4ff);
+    const burgGleamColor = new THREE.Color(0xf6cf77);
+
+    const hemiLight = new THREE.HemisphereLight(warmHemiSky.getHex(), warmHemiGround.getHex(), 1.8);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(warmKeyColor.getHex(), 3.0);
+    const keyLight = new THREE.DirectionalLight(warmKeyColor.getHex(), 3.05);
     keyLight.position.set(3.5, 4.5, 4.0);
     scene.add(keyLight);
 
@@ -1990,11 +2005,11 @@ transition: height 0.6s cubic-bezier(0.86, 0, 0.27, 0.98);
     fillLight.position.set(-4.0, -1.5, 3.5);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight(warmRimColor.getHex(), 2.5);
+    const rimLight = new THREE.DirectionalLight(warmRimColor.getHex(), 2.45);
     rimLight.position.set(-2.0, 4.0, -4.5);
     scene.add(rimLight);
 
-    const gleamLight = new THREE.PointLight(0xfff5d8, 2.0, 15);
+    const gleamLight = new THREE.PointLight(warmGleamColor.getHex(), 2.0, 15);
     gleamLight.position.set(0, 2.5, 3.5);
     scene.add(gleamLight);
 
@@ -2395,27 +2410,43 @@ transition: height 0.6s cubic-bezier(0.86, 0, 0.27, 0.98);
       const bobY = reducedMotion ? 0 : Math.sin(elapsedTime * 1.5) * 0.036;
       coin.position.y = bobY;
 
-      // Dynamic studio specular sweep + pointer-guided relief highlight + ceremonial gleam flare
+      // Dynamic studio specular sweep + pointer-guided relief highlight + 3-act lighting choreography
       const pointerLightX = pointerEnabled ? pointerNormX * 2.2 : 0;
       const pointerLightY = pointerEnabled ? -pointerNormY * 1.6 : 0;
       gleamLight.position.x = (reducedMotion ? 0 : Math.sin(elapsedTime * 0.8) * 2.4) + pointerLightX;
       gleamLight.position.y = (reducedMotion ? 1.4 : Math.cos(elapsedTime * 0.6) * 1.8) + pointerLightY;
-      gleamLight.intensity = 2.0 + choreography.gleamBoost;
 
       const washAmt = typeof window.__samariaTeamWashProgress === 'number'
         ? Math.max(0, Math.min(1, window.__samariaTeamWashProgress))
         : 0;
-      hemiLight.color.copy(warmHemiSky).lerp(coolHemiSky, washAmt);
-      keyLight.color.copy(warmKeyColor).lerp(coolKeyColor, washAmt);
-      fillLight.color.copy(warmFillColor).lerp(coolFillColor, washAmt);
-      rimLight.color.copy(warmRimColor).lerp(coolRimColor, washAmt);
+      const contactAmt = typeof window.__samariaContactProgress === 'number'
+        ? Math.max(0, Math.min(1, window.__samariaContactProgress))
+        : 0;
+
+      hemiLight.color.copy(warmHemiSky).lerp(coolHemiSky, washAmt).lerp(burgHemiSky, contactAmt);
+      hemiLight.groundColor.copy(warmHemiGround).lerp(coolHemiGround, washAmt).lerp(burgHemiGround, contactAmt);
+      keyLight.color.copy(warmKeyColor).lerp(coolKeyColor, washAmt).lerp(burgKeyColor, contactAmt);
+      fillLight.color.copy(warmFillColor).lerp(coolFillColor, washAmt).lerp(burgFillColor, contactAmt);
+      rimLight.color.copy(warmRimColor).lerp(coolRimColor, washAmt).lerp(burgRimColor, contactAmt);
+      gleamLight.color.copy(warmGleamColor).lerp(coolGleamColor, washAmt).lerp(burgGleamColor, contactAmt);
+
+      keyLight.intensity = (3.05 + (2.95 - 3.05) * washAmt) * (1 - contactAmt) + 3.15 * contactAmt;
+      fillLight.intensity = (1.8 + (1.95 - 1.8) * washAmt) * (1 - contactAmt) + 1.9 * contactAmt;
+      rimLight.intensity = (2.45 + (2.85 - 2.45) * washAmt) * (1 - contactAmt) + 3.1 * contactAmt;
+      const baseGleamIntensity = (2.0 + (2.15 - 2.0) * washAmt) * (1 - contactAmt) + 2.45 * contactAmt;
+      gleamLight.intensity = baseGleamIntensity + choreography.gleamBoost;
+
+      const lightingMode = contactAmt >= 0.45
+        ? 'burgundy-gold'
+        : (washAmt >= 0.45 ? 'steel-silver' : 'champagne');
+      container.dataset.coinLighting = lightingMode;
 
       // Physics-linked contact shadow underneath coin
       const heightNorm = Math.max(-1, Math.min(1, bobY / 0.04));
       const faceProj = Math.abs(Math.cos(totalRotY));
       const shadowScaleX = (0.56 + 0.44 * faceProj) * (1 + heightNorm * 0.05);
       const shadowScaleY = 0.94 + 0.06 * faceProj + heightNorm * 0.04;
-      const shadowOpacity = Math.max(0.1, Math.min(0.34, 0.24 - heightNorm * 0.045 - (1 - faceProj) * 0.065 + washAmt * 0.03));
+      const shadowOpacity = Math.max(0.1, Math.min(0.34, 0.24 - heightNorm * 0.045 - (1 - faceProj) * 0.065 + washAmt * 0.03 + contactAmt * 0.02));
       const shadowOffsetX = Math.max(-0.3, Math.min(0.3, choreography.tiltY)) * 18;
       shadowEl.style.opacity = shadowOpacity.toFixed(3);
       shadowEl.style.transform = `translate3d(${shadowOffsetX.toFixed(1)}px, 0, 0) scale(${shadowScaleX.toFixed(3)}, ${shadowScaleY.toFixed(3)})`;
@@ -2433,6 +2464,9 @@ transition: height 0.6s cubic-bezier(0.86, 0, 0.27, 0.98);
         flipCount: flipState.flipCount,
         shadowOpacity: Number(shadowOpacity.toFixed(3)),
         shadowScaleX: Number(shadowScaleX.toFixed(3)),
+        lightingMode,
+        contactProgress: Number(contactAmt.toFixed(3)),
+        rimHex: '#' + rimLight.color.getHexString(),
       };
 
       renderer.render(scene, camera);
@@ -2468,7 +2502,7 @@ transition: height 0.6s cubic-bezier(0.86, 0, 0.27, 0.98);
   }
 })();
 </script>
-</div></div></div><div class="navi-list"><div class="line s" preloader-line-h=""></div><div class="overflow-clip" data-nav-container="" preloader-height=""><div class="navi-section hoverable" section-navi="wrapper"><div class="navi-li hoverable is-main" section-navi="main-menu-item"><div class="is-svg is-list-divider w-embed"><svg fill="none" height="100%" viewbox="0 0 13 15" width="100%" xmlns="http://www.w3.org/2000/svg">
+</div></div></div><nav class="samaria-chapter-rail" aria-label="Page chapters" data-active-chapter="top"><div class="samaria-chapter-track" aria-hidden="true"><div class="samaria-chapter-marker"></div></div><ul class="samaria-chapter-list"><li><button type="button" class="samaria-chapter-item is-active" data-chapter-target="top" aria-current="location"><span class="samaria-chapter-num">01</span><span class="samaria-chapter-label">Overview</span></button></li><li><button type="button" class="samaria-chapter-item" data-chapter-target="what-we-do"><span class="samaria-chapter-num">02</span><span class="samaria-chapter-label">Work</span></button></li><li><button type="button" class="samaria-chapter-item" data-chapter-target="teams"><span class="samaria-chapter-num">03</span><span class="samaria-chapter-label">Team</span></button></li><li><button type="button" class="samaria-chapter-item" data-chapter-target="contact"><span class="samaria-chapter-num">04</span><span class="samaria-chapter-label">Contact</span></button></li></ul></nav><div class="navi-list"><div class="line s" preloader-line-h=""></div><div class="overflow-clip" data-nav-container="" preloader-height=""><div class="navi-section hoverable" section-navi="wrapper"><div class="navi-li hoverable is-main" section-navi="main-menu-item"><div class="is-svg is-list-divider w-embed"><svg fill="none" height="100%" viewbox="0 0 13 15" width="100%" xmlns="http://www.w3.org/2000/svg">
 <line stroke="currentColor" x1="10" y1="7.5" y2="7.5"></line>
 <line stroke="currentColor" x1="0.5" x2="0.5" y1="2" y2="13"></line>
 </svg></div><div class="overflow-clip link-clip"><div class="is-caption no-break" section-navi="main-section-title">What We Do</div></div><div class="line is-bottom" preloader-line-h=""></div><div class="line is-bottom scroll-loader" section-navi="progress"></div></div><div class="navi-li hoverable" section-navi="menu-item"><div class="overflow-clip link-clip"><div class="is-caption is-mono" section-navi="order-number">01</div></div><div class="overflow-clip link-clip"><div class="is-caption no-break" section-navi="section-title">HEMS</div></div><div class="line is-bottom" preloader-line-h=""></div><div class="line is-bottom scroll-loader" section-navi="progress"></div></div></div></div></div></div></div></div><div class="main-body" id="main-body"><section class="section is-hero" scroll="intro"><div class="w-layout-blockcontainer container hero-container w-container"><div class="hero-title"><div class="overflow-clip" preloader-clip=""><div class="is-svg is-manifesto is-desktop w-embed" preloader-fade=""><svg fill="none" height="100%" viewbox="0 0 96 25" width="100%" xmlns="http://www.w3.org/2000/svg">
@@ -5970,8 +6004,16 @@ if (success) {
     return clamp01(Math.min(enterProgress, exitProgress));
   }
 
+  function computeContactProgress(contactEl) {
+    if (!contactEl) return 0;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 900;
+    var rect = contactEl.getBoundingClientRect();
+    return smoothstep(vh * 0.85, vh * 0.28, rect.top);
+  }
+
   function mount() {
     var teamEl = document.getElementById('teams');
+    var contactEl = document.getElementById('contact');
     var washEl = document.querySelector('.samaria-team-wash');
     if (!teamEl || !washEl) return;
 
@@ -5979,12 +6021,16 @@ if (success) {
     var reducedMotionQuery = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
     var currentWash = 0;
     var targetWash = computeTargetWash(teamEl);
+    var currentContact = 0;
+    var targetContact = computeContactProgress(contactEl);
     var rafId = null;
     var lastTime = 0;
 
-    function applyWash(value) {
+    function applyWash(value, contactVal) {
       var p = clamp01(value);
+      var c = clamp01(contactVal);
       window.__samariaTeamWashProgress = p;
+      window.__samariaContactProgress = c;
 
       var r = Math.round(ALABASTER.r + (STEEL.r - ALABASTER.r) * p);
       var g = Math.round(ALABASTER.g + (STEEL.g - ALABASTER.g) * p);
@@ -5996,27 +6042,30 @@ if (success) {
       root.style.setProperty('--samaria-nav-bg-mobile', 'rgba(' + r + ', ' + g + ', ' + b + ', 0.94)');
       root.dataset.teamWash = p.toFixed(2);
       root.dataset.teamWashState = p <= 0.04 ? 'alabaster' : (p >= 0.92 ? 'team' : 'transitioning');
+      root.dataset.contactLighting = c.toFixed(2);
     }
 
     function tick(now) {
       targetWash = computeTargetWash(teamEl);
+      targetContact = computeContactProgress(contactEl);
       var reduced = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
       var dt = lastTime ? Math.max(0.004, Math.min(0.12, (now - lastTime) * 0.001)) : 1 / 60;
       lastTime = now;
 
       if (reduced) {
         currentWash = targetWash;
+        currentContact = targetContact;
       } else {
         var alpha = 1 - Math.exp(-dt * 12);
         currentWash += (targetWash - currentWash) * alpha;
-        if (Math.abs(targetWash - currentWash) < 0.0015) {
-          currentWash = targetWash;
-        }
+        currentContact += (targetContact - currentContact) * alpha;
+        if (Math.abs(targetWash - currentWash) < 0.0015) currentWash = targetWash;
+        if (Math.abs(targetContact - currentContact) < 0.0015) currentContact = targetContact;
       }
 
-      applyWash(currentWash);
+      applyWash(currentWash, currentContact);
 
-      if (Math.abs(targetWash - currentWash) >= 0.0015) {
+      if (Math.abs(targetWash - currentWash) >= 0.0015 || Math.abs(targetContact - currentContact) >= 0.0015) {
         rafId = requestAnimationFrame(tick);
       } else {
         rafId = null;
@@ -6026,9 +6075,11 @@ if (success) {
 
     function schedule() {
       targetWash = computeTargetWash(teamEl);
+      targetContact = computeContactProgress(contactEl);
       if (reducedMotionQuery && reducedMotionQuery.matches) {
         currentWash = targetWash;
-        applyWash(currentWash);
+        currentContact = targetContact;
+        applyWash(currentWash, currentContact);
         return;
       }
       if (!rafId) {
@@ -6039,7 +6090,8 @@ if (success) {
 
     // Immediate initial sync
     currentWash = targetWash;
-    applyWash(currentWash);
+    currentContact = targetContact;
+    applyWash(currentWash, currentContact);
 
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
@@ -6066,5 +6118,6 @@ if (success) {
 </script>
 
 <script defer src="/assets/samaria-editorial-motion.js"></script>
+<script defer src="/assets/samaria-marble.js"></script>
 <script type="module" src="/assets/samaria-leads.js"></script>
 </body></html>
