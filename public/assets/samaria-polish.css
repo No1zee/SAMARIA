@@ -3411,6 +3411,303 @@ body.bg-blog .main-body.is-full.is-bg-sand.is-essay {
   background-color: transparent !important;
 }
 
+/* ============================================================================
+ * 17. COMPANY PROFILE DOSSIER, CAPABILITIES, DELIVERY FRAMEWORK & CLIENT ROSTER
+ * ============================================================================ */
 
+/* Sovereign Gold Diamond Midpoint Rule (harmonized with official print proposals) */
+.samaria-diamond-rule {
+  position: relative;
+  width: 100%;
+  height: 1px;
+  margin: 28px 0 36px 0;
+  background: linear-gradient(
+    90deg,
+    rgba(197, 160, 89, 0.08) 0%,
+    rgba(197, 160, 89, 0.56) 50%,
+    rgba(197, 160, 89, 0.08) 100%
+  );
+}
 
+.samaria-diamond-rule::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--samaria-gold, #C5A059);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
 
+/* Sidebar Official Company Profile Dossier Trigger */
+.samaria-profile-rail-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px 6px 4px 6px;
+  border-top: 1px solid rgba(197, 160, 89, 0.3);
+  text-decoration: none !important;
+  color: var(--samaria-ink, #161920) !important;
+  font-family: var(--samaria-font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.samaria-profile-rail-link:hover {
+  color: var(--samaria-burgundy, #6B0F26) !important;
+  border-top-color: var(--samaria-burgundy, #6B0F26);
+}
+
+.samaria-profile-rail-arrow {
+  color: var(--samaria-gold, #9A7630);
+  font-size: 0.85rem;
+  line-height: 1;
+  transition: transform 0.22s ease, color 0.22s ease;
+}
+
+.samaria-profile-rail-link:hover .samaria-profile-rail-arrow {
+  color: var(--samaria-burgundy, #6B0F26);
+  transform: translate(2px, -2px);
+}
+
+/* Hero Profile Link */
+.samaria-hero-ledger {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.samaria-hero-dossier-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--samaria-font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--samaria-burgundy, #6B0F26) !important;
+  text-decoration: none !important;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(107, 15, 38, 0.35);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.samaria-hero-dossier-link:hover {
+  color: var(--samaria-ink, #161920) !important;
+  border-bottom-color: var(--samaria-gold, #C5A059);
+}
+
+/* Quiet Discipline Index (airy hairline rows, zero boxes) */
+.samaria-practice-section {
+  padding: 44px 0 28px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.samaria-practice-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 24px;
+  margin-bottom: 24px;
+}
+
+.samaria-practice-title {
+  font-family: var(--samaria-font-serif, 'Cormorant Garamond', Georgia, serif) !important;
+  font-size: clamp(1.85rem, 2.8vw, 2.5rem) !important;
+  font-weight: 400 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--samaria-ink, #161920) !important;
+  margin: 0 !important;
+}
+
+.samaria-cap-ledger {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(22, 25, 32, 0.12);
+}
+
+.samaria-cap-item {
+  display: grid;
+  grid-template-columns: 44px minmax(200px, 0.95fr) minmax(0, 1.25fr);
+  gap: 10px 24px;
+  align-items: baseline;
+  padding: 16px 2px;
+  border-bottom: 1px solid rgba(22, 25, 32, 0.09);
+}
+
+.samaria-cap-num {
+  font-family: var(--samaria-font-mono, ui-monospace, 'SFMono-Regular', Menlo, monospace);
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--samaria-gold, #9A7630);
+  font-variant-numeric: tabular-nums;
+}
+
+.samaria-cap-title {
+  font-family: var(--samaria-font-serif, 'Cormorant Garamond', Georgia, serif) !important;
+  font-size: clamp(1.24rem, 1.65vw, 1.48rem) !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  color: var(--samaria-ink, #161920) !important;
+  margin: 0 !important;
+}
+
+.samaria-cap-desc {
+  font-family: var(--samaria-font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgba(22, 25, 32, 0.64);
+  margin: 0;
+}
+
+.samaria-delivery-heading {
+  font-family: var(--samaria-font-serif, 'Cormorant Garamond', Georgia, serif) !important;
+  font-size: clamp(1.65rem, 2.4vw, 2.15rem) !important;
+  font-weight: 400 !important;
+  color: var(--samaria-ink, #161920) !important;
+  margin: 0 !important;
+}
+
+/* Selected Clients Editorial Ledger (below Flagship Work) */
+.samaria-clients-section {
+  padding: 48px 0 24px 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.samaria-clients-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px 24px;
+  margin-bottom: 20px;
+}
+
+.samaria-clients-list {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(22, 25, 32, 0.12);
+}
+
+.samaria-client-row {
+  display: grid;
+  grid-template-columns: minmax(200px, 1.3fr) minmax(140px, 0.85fr) minmax(185px, 0.85fr);
+  gap: 10px 24px;
+  align-items: baseline;
+  padding: 15px 4px;
+  border-bottom: 1px solid rgba(22, 25, 32, 0.09);
+  text-decoration: none !important;
+  color: var(--samaria-ink, #161920) !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease, padding-left 0.22s ease;
+}
+
+.samaria-client-row:hover {
+  background-color: rgba(197, 160, 89, 0.05);
+  border-bottom-color: rgba(197, 160, 89, 0.52);
+  padding-left: 10px;
+}
+
+.samaria-client-name {
+  font-family: var(--samaria-font-serif, 'Cormorant Garamond', Georgia, serif);
+  font-size: 1.22rem;
+  font-weight: 500;
+  color: var(--samaria-ink, #161920);
+}
+
+.samaria-client-sector {
+  font-family: var(--samaria-font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.86rem;
+  color: rgba(22, 25, 32, 0.6);
+}
+
+.samaria-client-domain {
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: 5px;
+  font-family: var(--samaria-font-mono, ui-monospace, 'SFMono-Regular', Menlo, monospace);
+  font-size: 0.74rem;
+  color: var(--samaria-burgundy, #6B0F26);
+  white-space: nowrap;
+}
+
+/* Gold Double-Hairline Architectural Framing on Dark Contrast Accent Surfaces */
+.cs-cta-box {
+  position: relative !important;
+  border: 1px solid rgba(197, 160, 89, 0.38) !important;
+}
+
+.cs-cta-box::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(197, 160, 89, 0.16);
+  pointer-events: none;
+  border-radius: 4px;
+}
+
+/* Contact Profile Link */
+.samaria-contact-audit-line {
+  font-family: var(--samaria-font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: rgba(22, 25, 32, 0.66);
+  margin: 12px 0 0 0;
+}
+
+.samaria-contact-audit-line a {
+  color: var(--samaria-burgundy, #6B0F26);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(107, 15, 38, 0.35);
+  padding-bottom: 1px;
+  transition: border-color 0.2s ease;
+}
+
+.samaria-contact-audit-line a:hover {
+  border-bottom-color: var(--samaria-gold, #C5A059);
+}
+
+.samaria-footer-meta {
+  font-family: var(--samaria-font-sans, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.78rem;
+  color: rgba(22, 25, 32, 0.5);
+}
+
+@media screen and (max-width: 991px) {
+  .samaria-cap-item {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 4px 12px;
+    padding: 14px 0;
+  }
+
+  .samaria-cap-desc {
+    grid-column: 2;
+  }
+
+  .samaria-client-row {
+    grid-template-columns: 1fr;
+    gap: 3px;
+    padding: 14px 2px;
+  }
+
+  .samaria-client-domain {
+    justify-self: start;
+  }
+
+  .samaria-client-row:hover {
+    padding-left: 2px;
+  }
+}

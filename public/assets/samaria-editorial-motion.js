@@ -361,7 +361,7 @@
         '<div class="samaria-privacy-backdrop" data-privacy-close="1"></div>' +
         '<div class="samaria-privacy-drawer" tabindex="-1">' +
           '<div class="samaria-privacy-topbar">' +
-            '<span class="samaria-privacy-kicker">Samaria Tech &middot; Legal Ledger</span>' +
+            '<span class="samaria-privacy-kicker">Samaria Tech (Pvt) Ltd &middot; Legal Ledger</span>' +
             '<button type="button" class="samaria-privacy-close" data-privacy-close="1" aria-label="Close privacy policy">' +
               '<span>Close</span>' +
               '<span aria-hidden="true">&times;</span>' +
@@ -369,26 +369,26 @@
           '</div>' +
           '<div class="samaria-privacy-body">' +
             '<h2 class="samaria-privacy-title" id="samaria-privacy-heading">Privacy Policy</h2>' +
-            '<p class="samaria-privacy-effective">Effective Date: January 2026 &middot; Samaria Tech</p>' +
+            '<p class="samaria-privacy-effective">Effective Date: January 2026 &middot; Samaria Tech (Pvt) Ltd &middot; Harare, Zimbabwe</p>' +
             '<div class="samaria-privacy-section">' +
               '<h3>1. Information You Provide</h3>' +
               '<p>When you submit an inquiry through our Contact forms or dispatch an architectural brief through Scope Architect, we collect only the details you enter: your name, email address, optional organization, kickoff timing, project notes, and selected system parameters.</p>' +
             '</div>' +
             '<div class="samaria-privacy-section">' +
               '<h3>2. How We Use Inquiries</h3>' +
-              '<p>We use your submission solely to evaluate your technical requirements, prepare an engineering proposal, and communicate directly with you. Samaria Tech never sells, rents, or brokers client contact data to third parties.</p>' +
+              '<p>We use your submission solely to evaluate your technical requirements, conduct a complimentary IT Infrastructure &amp; Compliance Audit if requested, prepare an engineering proposal, and communicate directly with you. Samaria Tech never sells, rents, or brokers client contact data to third parties.</p>' +
             '</div>' +
             '<div class="samaria-privacy-section">' +
-              '<h3>3. Storage &amp; Security</h3>' +
-              '<p>Submitted inquiries and scope specifications are transmitted over encrypted HTTPS connections and stored in access-restricted Google Cloud Firestore infrastructure readable exclusively by authorized Samaria Tech administrators.</p>' +
+              '<h3>3. Statutory Compliance &amp; Security</h3>' +
+              '<p>Submitted inquiries and scope specifications are transmitted over encrypted HTTPS connections and stored in access-restricted Google Cloud Firestore infrastructure governed in alignment with Zimbabwe&rsquo;s Cyber and Data Protection Act [Chapter 12:07].</p>' +
             '</div>' +
             '<div class="samaria-privacy-section">' +
               '<h3>4. Retention &amp; Tracking</h3>' +
-              '<p>We do not deploy invasive cross-site advertising trackers. Inquiry records are retained only for as long as needed to respond to your request, manage an active engagement, or fulfill legal obligations.</p>' +
+              '<p>We do not deploy invasive cross-site advertising trackers. Inquiry records are retained only for as long as needed to respond to your request, manage an active engagement, or fulfill statutory obligations.</p>' +
             '</div>' +
             '<div class="samaria-privacy-section">' +
               '<h3>5. Access, Correction &amp; Deletion</h3>' +
-              '<p>You may request a copy, correction, or complete deletion of any inquiry or project brief you have submitted by emailing <a href="mailto:contact@samariatech.com">contact@samariatech.com</a> with your reference code or email address.</p>' +
+              '<p>You may request a copy, correction, or complete deletion of any inquiry or project brief you have submitted by emailing our Data Protection Officer desk at <a href="mailto:info@samariatech.co.zw">info@samariatech.co.zw</a> with your reference code or email address.</p>' +
             '</div>' +
           '</div>' +
         '</div>';

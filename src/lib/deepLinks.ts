@@ -1,7 +1,22 @@
 // Pure URL deep-linking & Scope Architect preset serialization logic.
 
-export const CASE_STUDY_IDS = ['hems', 'kinetic', 'bambino'] as const;
+export const CASE_STUDY_IDS = ['hems', 'kinetic', 'bambino', 'national-sports'] as const;
 export type CaseStudyId = (typeof CASE_STUDY_IDS)[number];
+
+export const ENGAGEMENT_PRESET_IDS = [
+  'turnkey-build',
+  'managed-it',
+  'sprint-capacity',
+  'dpo-compliance',
+  'hardware-office',
+] as const;
+export type EngagementPresetId = (typeof ENGAGEMENT_PRESET_IDS)[number];
+
+export type ScopePresetId = CaseStudyId | EngagementPresetId;
+export const ALL_SCOPE_PRESET_IDS: readonly ScopePresetId[] = [
+  ...CASE_STUDY_IDS,
+  ...ENGAGEMENT_PRESET_IDS,
+];
 
 export const VALID_PLATFORMS = ['web-flagship', 'fullstack-saas', 'automation-erp', 'spatial-iot'] as const;
 export type ScopePlatformKey = (typeof VALID_PLATFORMS)[number];
@@ -20,7 +35,7 @@ export const VALID_VELOCITIES = ['mvp', 'production', 'enterprise'] as const;
 export type ScopeVelocityKey = (typeof VALID_VELOCITIES)[number];
 
 export interface ScopePresetDefinition {
-  preset: CaseStudyId;
+  preset: ScopePresetId;
   label: string;
   platform: ScopePlatformKey;
   caps: ScopeCapabilityKey[];
@@ -32,7 +47,7 @@ export const CASE_STUDY_SCOPE_PRESETS: Record<CaseStudyId, ScopePresetDefinition
     preset: 'hems',
     label: 'HEMS Architecture',
     platform: 'spatial-iot',
-    caps: ['websockets', 'audit-sec'],
+    caps: ['websockets', 'auth-rbac', 'audit-sec'],
     vel: 'enterprise',
   },
   kinetic: {
@@ -49,6 +64,52 @@ export const CASE_STUDY_SCOPE_PRESETS: Record<CaseStudyId, ScopePresetDefinition
     caps: ['webgl-3d', 'billing'],
     vel: 'production',
   },
+  'national-sports': {
+    preset: 'national-sports',
+    label: 'National Sports Ecosystem',
+    platform: 'fullstack-saas',
+    caps: ['billing', 'auth-rbac', 'audit-sec'],
+    vel: 'enterprise',
+  },
+};
+
+export const ALL_SCOPE_PRESETS: Record<ScopePresetId, ScopePresetDefinition> = {
+  ...CASE_STUDY_SCOPE_PRESETS,
+  'turnkey-build': {
+    preset: 'turnkey-build',
+    label: 'Turnkey Project Build',
+    platform: 'fullstack-saas',
+    caps: ['auth-rbac', 'billing'],
+    vel: 'production',
+  },
+  'managed-it': {
+    preset: 'managed-it',
+    label: 'Managed IT Retainer',
+    platform: 'automation-erp',
+    caps: ['audit-sec', 'auth-rbac'],
+    vel: 'enterprise',
+  },
+  'sprint-capacity': {
+    preset: 'sprint-capacity',
+    label: 'Dedicated Sprint Capacity',
+    platform: 'fullstack-saas',
+    caps: ['ai-pipeline', 'websockets'],
+    vel: 'production',
+  },
+  'dpo-compliance': {
+    preset: 'dpo-compliance',
+    label: 'Statutory DPO Retainer',
+    platform: 'automation-erp',
+    caps: ['audit-sec'],
+    vel: 'mvp',
+  },
+  'hardware-office': {
+    preset: 'hardware-office',
+    label: 'Hardware & Office Deployment',
+    platform: 'web-flagship',
+    caps: ['audit-sec'],
+    vel: 'mvp',
+  },
 };
 
 export interface ParsedScopeQuery {
@@ -57,7 +118,7 @@ export interface ParsedScopeQuery {
   capabilities: ScopeCapabilityKey[];
   velocityKey: ScopeVelocityKey;
   step: number;
-  preset: CaseStudyId | '';
+  preset: ScopePresetId | '';
 }
 
 export function parseCaseStudyHash(hash: string): CaseStudyId | null {
@@ -73,8 +134,8 @@ export function buildCaseStudyHash(id: CaseStudyId): string {
   return `#case-study=${id}`;
 }
 
-export function buildScopePresetUrl(id: CaseStudyId): string {
-  const def = CASE_STUDY_SCOPE_PRESETS[id];
+export function buildScopePresetUrl(id: ScopePresetId): string {
+  const def = ALL_SCOPE_PRESETS[id];
   const params = new URLSearchParams();
   params.set('platform', def.platform);
   if (def.caps.length > 0) {
@@ -89,11 +150,11 @@ export function parseScopeQuery(search: string): ParsedScopeQuery {
   const params = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search);
 
   const rawPreset = (params.get('preset') || '').trim().toLowerCase();
-  const preset: CaseStudyId | '' = (CASE_STUDY_IDS as readonly string[]).includes(rawPreset)
-    ? (rawPreset as CaseStudyId)
+  const preset: ScopePresetId | '' = (ALL_SCOPE_PRESET_IDS as readonly string[]).includes(rawPreset)
+    ? (rawPreset as ScopePresetId)
     : '';
 
-  const presetDef = preset ? CASE_STUDY_SCOPE_PRESETS[preset] : null;
+  const presetDef = preset ? ALL_SCOPE_PRESETS[preset] : null;
 
   const rawPlatform = (params.get('platform') || '').trim().toLowerCase();
   const platformKey: ScopePlatformKey = (VALID_PLATFORMS as readonly string[]).includes(rawPlatform)
@@ -176,7 +237,7 @@ export function serializeScopeQuery(input: {
     params.set('step', String(Math.round(input.step)));
   }
 
-  if (input.preset && (CASE_STUDY_IDS as readonly string[]).includes(input.preset)) {
+  if (input.preset && (ALL_SCOPE_PRESET_IDS as readonly string[]).includes(input.preset)) {
     params.set('preset', input.preset);
   }
 

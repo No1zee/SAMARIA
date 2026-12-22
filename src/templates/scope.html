@@ -2,21 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
-  <title>Scope Architect | Samaria Tech</title>
-  <meta content="Configure and architect your custom software, web platform, or automation system with Samaria Tech." name="description"/>
-  <meta content="Scope Architect | Samaria Tech" property="og:title"/>
-  <meta content="Configure and architect your custom software, web platform, or automation system with Samaria Tech." property="og:description"/>
-  <meta content="https://samariatech.com/og-image.png" property="og:image"/>
+  <title>Scope Architect | Samaria Tech (Pvt) Ltd</title>
+  <meta content="Configure and architect your custom software, AI automation, statutory DPO compliance, or enterprise IT system with Samaria Tech (Pvt) Ltd." name="description"/>
+  <meta content="Scope Architect | Samaria Tech (Pvt) Ltd" property="og:title"/>
+  <meta content="Configure and architect your custom software, AI automation, statutory DPO compliance, or enterprise IT system with Samaria Tech (Pvt) Ltd." property="og:description"/>
+  <meta content="https://samariatech.co.zw/og-image.png" property="og:image"/>
   <meta content="1200" property="og:image:width"/>
   <meta content="630" property="og:image:height"/>
   <meta content="image/png" property="og:image:type"/>
-  <meta content="Samaria Tech" property="og:site_name"/>
-  <meta content="https://samariatech.com/scope" property="og:url"/>
+  <meta content="Samaria Tech (Pvt) Ltd" property="og:site_name"/>
+  <meta content="https://samariatech.co.zw/scope" property="og:url"/>
   <meta content="website" property="og:type"/>
   <meta content="summary_large_image" name="twitter:card"/>
-  <meta content="Scope Architect | Samaria Tech" name="twitter:title"/>
-  <meta content="Configure and architect your custom software, web platform, or automation system with Samaria Tech." name="twitter:description"/>
-  <meta content="https://samariatech.com/og-image.png" name="twitter:image"/>
+  <meta content="Scope Architect | Samaria Tech (Pvt) Ltd" name="twitter:title"/>
+  <meta content="Configure and architect your custom software, AI automation, statutory DPO compliance, or enterprise IT system with Samaria Tech (Pvt) Ltd." name="twitter:description"/>
+  <meta content="https://samariatech.co.zw/og-image.png" property="twitter:image"/>
   <meta content="width=device-width, initial-scale=1" name="viewport"/>
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"/>
@@ -331,10 +331,10 @@
 
     /* Right Column: Active Canvas Stage */
     .scope-canvas {
-      padding: 4rem 4.5rem;
+      padding: 2.25rem 4.5rem 2.75rem;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
       position: relative;
     }
 
@@ -353,7 +353,7 @@
     }
 
     .stage-header {
-      margin-bottom: 2.75rem;
+      margin-bottom: 1.6rem;
     }
 
     .stage-step-eyebrow {
@@ -362,14 +362,14 @@
       color: var(--gold-accent);
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.55rem;
       display: block;
     }
 
     .stage-title {
       font-family: 'Flecha M', Georgia, serif;
-      font-size: 2.75rem;
-      line-height: 1.15;
+      font-size: 2.45rem;
+      line-height: 1.12;
       color: var(--text-heading);
       letter-spacing: -0.02em;
       font-weight: 400;
@@ -379,21 +379,21 @@
     .plates-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-      margin-bottom: 3.5rem;
+      gap: 1.1rem;
+      margin-bottom: 1.85rem;
     }
 
     .tactile-plate {
       background-color: var(--panel-plate);
       border: 1px solid var(--border-zinc);
-      padding: 1.75rem;
+      padding: 1.35rem 1.5rem;
       cursor: pointer;
       transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       position: relative;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 160px;
+      min-height: 136px;
     }
 
     .tactile-plate:hover {
@@ -993,6 +993,129 @@
       display: block;
     }
 
+    /* Engagement Model Quick-Select Strip (Company Profile Page 15) */
+    .engagement-models-block {
+      margin-bottom: 1.4rem;
+      padding: 1rem 1.15rem;
+      background: rgba(18, 21, 28, 0.72);
+      border: 1px solid var(--border-zinc);
+      border-top: 1px solid rgba(197, 160, 89, 0.35);
+    }
+
+    .engagement-models-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .engagement-models-kicker {
+      font-family: 'Fragment Mono', monospace;
+      font-size: 0.6875rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-accent);
+    }
+
+    .engagement-models-hint {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .engagement-models-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .engagement-model-btn {
+      appearance: none;
+      background: var(--panel-plate);
+      border: 1px solid var(--border-zinc);
+      color: #d1d5db;
+      padding: 0.55rem 0.9rem;
+      font-family: 'Fragment Mono', monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+      text-align: left;
+    }
+
+    .engagement-model-btn:hover {
+      border-color: rgba(197, 160, 89, 0.55);
+      background: var(--plate-hover);
+      color: var(--text-heading);
+    }
+
+    .engagement-model-btn.is-active {
+      border-color: var(--gold-accent);
+      background: rgba(197, 160, 89, 0.14);
+      color: var(--gold-accent);
+      box-shadow: inset 0 0 0 1px rgba(197, 160, 89, 0.22);
+    }
+
+    .engagement-model-caption {
+      margin-top: 0.75rem;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--text-body);
+      min-height: 1.15rem;
+    }
+
+    .spine-profile-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 1rem;
+      padding: 0.72rem 0.9rem;
+      border: 1px solid rgba(197, 160, 89, 0.28);
+      background: rgba(197, 160, 89, 0.05);
+      color: #e5c17b;
+      text-decoration: none;
+      font-family: 'Fragment Mono', monospace;
+      font-size: 0.6875rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .spine-profile-link:hover {
+      border-color: var(--gold-accent);
+      background: rgba(197, 160, 89, 0.12);
+      color: #fff;
+    }
+
+    .dispatch-audit-note {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.85rem 1rem;
+      background: rgba(197, 160, 89, 0.07);
+      border: 1px solid rgba(197, 160, 89, 0.26);
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      color: #e2d5b7;
+    }
+
+    .dispatch-audit-diamond {
+      width: 6px;
+      height: 6px;
+      flex: 0 0 6px;
+      background: var(--gold-accent);
+      transform: rotate(45deg);
+    }
+
+    .scope-nav-link.is-profile {
+      color: var(--gold-accent);
+    }
+
+    .scope-nav-link.is-profile:hover {
+      color: #f3f4f6;
+    }
+
     /* Mobile Responsive */
     @media screen and (max-width: 991px) {
       .scope-nav {
@@ -1051,13 +1174,23 @@
 
       .sovereign-spec-card {
         order: 3;
-        margin: 0 1.25rem 2.5rem 1.25rem;
+        margin: 0 1.25rem 1.25rem 1.25rem;
         padding: 1.35rem;
       }
 
-      .spine-footer {
+      .spine-profile-link {
         order: 4;
+        margin: 0 1.25rem 1.75rem 1.25rem;
+      }
+
+      .spine-footer {
+        order: 5;
         padding: 0 1.25rem 2.5rem 1.25rem;
+      }
+
+      .engagement-models-header {
+        flex-direction: column;
+        gap: 0.25rem;
       }
 
       .plates-grid,
@@ -1112,6 +1245,7 @@
       <a href="/scope" class="scope-nav-link is-active">Scope</a>
       <a href="/#contact" class="scope-nav-link">Contact</a>
       <a href="/blog" class="scope-nav-link">Blog</a>
+      <a href="/assets/aistudio/content_3A_2F_2Fcom.whatsapp.provider_d5fc19ea.pdf" download="Samaria-Tech-Company-Profile.pdf" class="scope-nav-link is-profile">Company Profile &#8599;</a>
       <a href="/#contact" class="scope-cta-btn">Start a Project</a>
     </div>
   </nav>
@@ -1123,12 +1257,12 @@
     <aside class="scope-spine">
       <div class="print-brief-header" aria-hidden="true">
         <div>
-          <div class="print-brief-brand">Samaria Tech</div>
-          <div style="font-size: 9pt; color: #525866; margin-top: 3pt;">Architectural Scope Specification Brief</div>
+          <div class="print-brief-brand">Samaria Tech (Pvt) Ltd</div>
+          <div style="font-size: 9pt; color: #525866; margin-top: 3pt;">Architectural Scope Specification Brief · Harare, Zimbabwe</div>
         </div>
         <div class="print-brief-meta">
           <div id="print-brief-ref">SAMARIA-SPEC-DRAFT</div>
-          <div>contact@samariatech.com</div>
+          <div>info@samariatech.co.zw · samariatech.co.zw</div>
         </div>
       </div>
       <div class="scope-spine-main">
@@ -1196,11 +1330,16 @@
             <span class="budget-tier" id="spec-budget-display">$8k – $14k</span>
           </div>
         </div>
+
+        <a href="/assets/aistudio/content_3A_2F_2Fcom.whatsapp.provider_d5fc19ea.pdf" download="Samaria-Tech-Company-Profile.pdf" class="spine-profile-link">
+          <span>Download Company Profile (PDF)</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
       </div>
 
-      <div class="spine-footer" style="padding-top: 2rem; border-top: 1px solid var(--border-zinc); font-size: 0.6875rem; color: var(--text-muted); display: flex; justify-content: space-between;">
-        <span>Samaria Physical Intelligence Systems</span>
-        <span style="font-family: 'Fragment Mono', monospace;">MMXXVI</span>
+      <div class="spine-footer" style="padding-top: 1.5rem; margin-top: 1.25rem; border-top: 1px solid var(--border-zinc); font-size: 0.6875rem; color: var(--text-muted); display: flex; justify-content: space-between; gap: 0.75rem;">
+        <span>Samaria Tech</span>
+        <span style="font-family: 'Fragment Mono', monospace;">info@samariatech.co.zw</span>
       </div>
     </aside>
 
@@ -1210,9 +1349,19 @@
       <!-- STEP 01: Platform Selection -->
       <div class="wizard-stage is-active" id="stage-1">
         <header class="stage-header">
-          <span class="stage-step-eyebrow">Phase 01 / 04</span>
-          <h1 class="stage-title">Select the system you need engineered.</h1>
+          <h1 class="stage-title">What are we building?</h1>
         </header>
+
+        <div class="engagement-models-block" aria-label="Engagement Models">
+          <div class="engagement-models-bar">
+            <button type="button" class="engagement-model-btn" data-engagement-preset="turnkey-build" aria-pressed="false">Turnkey Build</button>
+            <button type="button" class="engagement-model-btn" data-engagement-preset="managed-it" aria-pressed="false">Managed IT Retainer</button>
+            <button type="button" class="engagement-model-btn" data-engagement-preset="sprint-capacity" aria-pressed="false">Sprint Capacity</button>
+            <button type="button" class="engagement-model-btn" data-engagement-preset="dpo-compliance" aria-pressed="false">Statutory DPO</button>
+            <button type="button" class="engagement-model-btn" data-engagement-preset="hardware-office" aria-pressed="false">Hardware &amp; Office</button>
+          </div>
+          <div class="engagement-model-caption" id="engagement-model-caption" style="display:none;"></div>
+        </div>
 
         <div class="plates-grid">
           <div class="tactile-plate is-selected" data-platform="web-flagship" data-sprints="2" data-weeks="4" data-budget="$8k – $14k" data-title="Web Flagship">
@@ -1272,8 +1421,7 @@
       <!-- STEP 02: Core Capabilities -->
       <div class="wizard-stage" id="stage-2">
         <header class="stage-header">
-          <span class="stage-step-eyebrow">Phase 02 / 04</span>
-          <h2 class="stage-title">Configure architectural requirements.</h2>
+          <h2 class="stage-title">Choose capabilities.</h2>
         </header>
 
         <div class="capabilities-grid">
@@ -1297,10 +1445,10 @@
             </div>
           </div>
 
-          <div class="cap-plate" data-capability="billing" data-stack="Stripe Billing Engine">
+          <div class="cap-plate" data-capability="billing" data-stack="Multi-Currency Payments">
             <div class="cap-info">
-              <span class="cap-title">Payment & Billing Engine</span>
-              <span class="cap-detail">Subscriptions, checkout flows, and automated invoicing</span>
+              <span class="cap-title">Payment &amp; Billing Engine</span>
+              <span class="cap-detail">Paynow, EcoCash, InnBucks, international cards &amp; automated invoicing</span>
             </div>
             <div class="cap-toggle">
               <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#000" stroke-width="1.5"/></svg>
@@ -1309,28 +1457,28 @@
 
           <div class="cap-plate" data-capability="auth-rbac" data-stack="Multi-Tenant RBAC">
             <div class="cap-info">
-              <span class="cap-title">Role-Based Auth & RBAC</span>
-              <span class="cap-detail">Enterprise session security, OAuth, and team isolation</span>
+              <span class="cap-title">Role-Based Auth &amp; RBAC</span>
+              <span class="cap-detail">Multi-tier access control, 2FA, session security &amp; team isolation</span>
             </div>
             <div class="cap-toggle">
               <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#000" stroke-width="1.5"/></svg>
             </div>
           </div>
 
-          <div class="cap-plate" data-capability="ai-pipeline" data-stack="AI Vector Engine">
+          <div class="cap-plate" data-capability="ai-pipeline" data-stack="AI Automation Suite">
             <div class="cap-info">
-              <span class="cap-title">AI Pipeline & Vector Search</span>
-              <span class="cap-detail">Domain-specific RAG, embeddings, and structured inference</span>
+              <span class="cap-title">AI Pipeline &amp; Process Automation</span>
+              <span class="cap-detail">WhatsApp/Web assistants, document OCR extraction &amp; vector search</span>
             </div>
             <div class="cap-toggle">
               <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#000" stroke-width="1.5"/></svg>
             </div>
           </div>
 
-          <div class="cap-plate" data-capability="audit-sec" data-stack="Audit Security Suite">
+          <div class="cap-plate" data-capability="audit-sec" data-stack="Chapter 12:07 DPO &amp; Audit">
             <div class="cap-info">
-              <span class="cap-title">Audit Logging & Security</span>
-              <span class="cap-detail">Tamper-evident logs and end-to-end encryption</span>
+              <span class="cap-title">Statutory DPO, Audit &amp; Security</span>
+              <span class="cap-detail">Chapter 12:07 compliance, POTRAZ alignment &amp; tamper-evident logs</span>
             </div>
             <div class="cap-toggle">
               <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#000" stroke-width="1.5"/></svg>
@@ -1350,8 +1498,7 @@
       <!-- STEP 03: Delivery Velocity -->
       <div class="wizard-stage" id="stage-3">
         <header class="stage-header">
-          <span class="stage-step-eyebrow">Phase 03 / 04</span>
-          <h2 class="stage-title">Define delivery velocity.</h2>
+          <h2 class="stage-title">Choose a pace.</h2>
         </header>
 
         <div class="velocity-grid">
@@ -1395,8 +1542,7 @@
       <!-- STEP 04: Specification Review & RFP Dispatch -->
       <div class="wizard-stage" id="stage-4">
         <header class="stage-header">
-          <span class="stage-step-eyebrow">Phase 04 / 04</span>
-          <h2 class="stage-title">Lock in your architectural specification.</h2>
+          <h2 class="stage-title">Review and send.</h2>
         </header>
 
         <!-- Dynamic Spec Summary -->
@@ -1455,6 +1601,11 @@
             <textarea id="client-notes" name="notes" class="form-textarea"></textarea>
           </div>
 
+          <div class="dispatch-audit-note">
+            <span class="dispatch-audit-diamond" aria-hidden="true"></span>
+            <span>Every dispatched specification includes a <strong>complimentary 30-minute IT Infrastructure &amp; Compliance Audit</strong> with Samaria Tech technical leadership (Mon–Fri, 08:00–17:00 CAT).</span>
+          </div>
+
           <div class="rfp-error-banner" id="rfp-error-banner" role="alert"></div>
 
           <div class="stage-actions">
@@ -1486,7 +1637,7 @@
   </main>
 
   <!-- Script: Wizard State & GSAP Transitions -->
-  <script src="https://cdn.prod.website-files.com/gsap/3.15.0/gsap.min.js"></script>
+  <script src="/assets/gsap.min.js"></script>
   <script>
     // State
     const state = {
@@ -1508,9 +1659,69 @@
     };
 
     const PRESET_META = {
-      hems: { label: 'HEMS Architecture', platform: 'spatial-iot', caps: ['websockets', 'audit-sec'], vel: 'enterprise' },
-      kinetic: { label: 'Kinetic Engine', platform: 'automation-erp', caps: ['ai-pipeline', 'websockets'], vel: 'production' },
-      bambino: { label: 'Bambino Spatial World', platform: 'spatial-iot', caps: ['webgl-3d', 'billing'], vel: 'production' },
+      hems: {
+        label: 'HEMS Architecture',
+        platform: 'spatial-iot',
+        caps: ['websockets', 'auth-rbac', 'audit-sec'],
+        vel: 'enterprise',
+        caption: 'Multi-base emergency roster, geofenced PWA attendance, and Chapter 12:07 compliant audit controls.',
+      },
+      kinetic: {
+        label: 'Kinetic Engine',
+        platform: 'automation-erp',
+        caps: ['ai-pipeline', 'websockets'],
+        vel: 'production',
+        caption: 'Automated workflow orchestration, live telemetry streams, and intelligent operations pipelines.',
+      },
+      bambino: {
+        label: 'Bambino Spatial World',
+        platform: 'spatial-iot',
+        caps: ['webgl-3d', 'billing'],
+        vel: 'production',
+        caption: 'Interactive 3D spatial experience paired with multi-currency digital commerce.',
+      },
+      'national-sports': {
+        label: 'National Sports Ecosystem',
+        platform: 'fullstack-saas',
+        caps: ['billing', 'auth-rbac', 'audit-sec'],
+        vel: 'enterprise',
+        caption: 'High-concurrency Next.js digital ecosystem with EcoCash & card rails, donor fundraising, and verified athlete records.',
+      },
+      'turnkey-build': {
+        label: 'Turnkey Project Build',
+        platform: 'fullstack-saas',
+        caps: ['auth-rbac', 'billing'],
+        vel: 'production',
+        caption: 'Fixed-scope software, portal, or automation build with milestone sign-off gates and 2-month post-launch warranty.',
+      },
+      'managed-it': {
+        label: 'Managed IT Retainer',
+        platform: 'automation-erp',
+        caps: ['audit-sec', 'auth-rbac'],
+        vel: 'enterprise',
+        caption: 'SLA-backed outsourced IT department covering helpdesk support, proactive cloud maintenance, and lifecycle management.',
+      },
+      'sprint-capacity': {
+        label: 'Dedicated Sprint Capacity',
+        platform: 'fullstack-saas',
+        caps: ['ai-pipeline', 'websockets'],
+        vel: 'production',
+        caption: 'Monthly dedicated senior engineering and AI-assisted sprint velocity to rapidly ship or modernize platforms.',
+      },
+      'dpo-compliance': {
+        label: 'Statutory DPO Retainer',
+        platform: 'automation-erp',
+        caps: ['audit-sec'],
+        vel: 'mvp',
+        caption: 'Designated Data Protection Officer under Chapter 12:07, corporate privacy audits, staff training, and POTRAZ liaison.',
+      },
+      'hardware-office': {
+        label: 'Hardware & Office Deployment',
+        platform: 'web-flagship',
+        caps: ['audit-sec'],
+        vel: 'mvp',
+        caption: 'Commercial laptop & server procurement, secure office networking/VPNs, and Google Workspace or Microsoft 365 setup.',
+      },
     };
 
     let suppressUrlSync = false;
@@ -1854,6 +2065,81 @@
       syncScopeUrl();
     }
 
+    function applyPreset(presetKey) {
+      const key = String(presetKey || '').trim().toLowerCase();
+      const presetDef = PRESET_META[key];
+      if (!presetDef) return;
+
+      suppressUrlSync = true;
+      state.presetOrigin = key;
+
+      const badge = document.getElementById('scope-preset-badge');
+      if (badge) {
+        badge.textContent = `Preset · ${presetDef.label}`;
+        badge.classList.add('is-visible');
+      }
+
+      const captionEl = document.getElementById('engagement-model-caption');
+      if (captionEl && presetDef.caption) {
+        captionEl.textContent = presetDef.caption;
+      }
+
+      document.querySelectorAll('.engagement-model-btn').forEach(btn => {
+        const active = btn.dataset.engagementPreset === key;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const plate = document.querySelector(`.tactile-plate[data-platform="${presetDef.platform}"]`);
+      if (plate) {
+        document.querySelectorAll('.tactile-plate').forEach(p => {
+          p.classList.remove('is-selected');
+          p.setAttribute('aria-pressed', 'false');
+        });
+        plate.classList.add('is-selected');
+        plate.setAttribute('aria-pressed', 'true');
+        state.platform = plate.dataset.title;
+        state.platformKey = plate.dataset.platform;
+        state.baseSprints = parseInt(plate.dataset.sprints, 10);
+        state.baseWeeks = parseInt(plate.dataset.weeks, 10);
+        state.baseBudget = plate.dataset.budget;
+      }
+
+      state.capabilities = [];
+      document.querySelectorAll('.cap-plate').forEach(cap => {
+        const k = cap.dataset.capability;
+        const active = presetDef.caps.includes(k);
+        cap.classList.toggle('is-selected', active);
+        cap.setAttribute('aria-pressed', active ? 'true' : 'false');
+        if (active) {
+          state.capabilities.push({ key: k, stack: cap.dataset.stack });
+        }
+      });
+
+      const vPlate = document.querySelector(`.velocity-plate[data-velocity="${presetDef.vel}"]`);
+      if (vPlate) {
+        document.querySelectorAll('.velocity-plate').forEach(p => {
+          p.classList.remove('is-selected');
+          p.setAttribute('aria-pressed', 'false');
+        });
+        vPlate.classList.add('is-selected');
+        vPlate.setAttribute('aria-pressed', 'true');
+        state.velocityKey = vPlate.dataset.velocity;
+        state.velocity = vPlate.dataset.velLabel;
+        state.velocityMultiplier = parseFloat(vPlate.dataset.multiplier);
+      }
+
+      updateLedger();
+      suppressUrlSync = false;
+      syncScopeUrl();
+    }
+
+    document.querySelectorAll('.engagement-model-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyPreset(btn.dataset.engagementPreset);
+      });
+    });
+
     function hydrateScopeFromUrl() {
       const params = new URLSearchParams(window.location.search);
       if (!params.toString()) return;
@@ -1869,6 +2155,15 @@
           badge.textContent = `Preset · ${presetDef.label}`;
           badge.classList.add('is-visible');
         }
+        const captionEl = document.getElementById('engagement-model-caption');
+        if (captionEl && presetDef.caption) {
+          captionEl.textContent = presetDef.caption;
+        }
+        document.querySelectorAll('.engagement-model-btn').forEach(btn => {
+          const active = btn.dataset.engagementPreset === rawPreset;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
       }
 
       const targetPlatform = (params.get('platform') || (presetDef ? presetDef.platform : '')).trim().toLowerCase();
@@ -2021,7 +2316,7 @@
         submitBtn.disabled = false;
         if (labelSpan) labelSpan.textContent = originalBtnLabel;
         if (errorBanner) {
-          errorBanner.textContent = 'Unable to dispatch specification right now. Please try again or email contact@samariatech.com.';
+          errorBanner.textContent = 'Unable to dispatch specification right now. Please try again or email info@samariatech.co.zw.';
           errorBanner.classList.add('is-visible');
         }
       }

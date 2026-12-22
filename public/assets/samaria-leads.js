@@ -339,7 +339,7 @@ function wireContactForms() {
         if (failEl) {
           failEl.style.display = 'block';
           const failText = failEl.querySelector('div') || failEl;
-          failText.textContent = 'Unable to send your message right now. Please try again or email contact@samariatech.com.';
+          failText.textContent = 'Unable to send your message right now. Please try again or email info@samariatech.co.zw.';
         }
       } finally {
         form.dataset.submitting = '0';
