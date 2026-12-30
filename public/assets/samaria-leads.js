@@ -170,11 +170,21 @@ export async function submitContactInquiry(input) {
     createdAt: serverTimestamp(),
   };
 
+  let timeoutId;
   try {
-    const docRef = await addDoc(collection(db, collectionPath), payload);
+    const docRef = await Promise.race([
+      addDoc(collection(db, collectionPath), payload),
+      new Promise((_, reject) => {
+        timeoutId = window.setTimeout(() => {
+          reject(new Error('Request timed out. Please try again.'));
+        }, 12000);
+      }),
+    ]);
     return { id: docRef.id, referenceCode };
   } catch (error) {
     handleFirestoreError(error, OperationType.CREATE, collectionPath);
+  } finally {
+    if (timeoutId !== undefined) window.clearTimeout(timeoutId);
   }
 }
 
@@ -265,6 +275,11 @@ function setFieldGroupError(input, hasError) {
   if (wrapper) {
     wrapper.classList.toggle('is-error', hasError);
   }
+  if (hasError) {
+    input.setAttribute('aria-invalid', 'true');
+  } else {
+    input.removeAttribute('aria-invalid');
+  }
 }
 
 function wireContactForms() {
@@ -308,11 +323,19 @@ function wireContactForms() {
       const submitBtn = form.querySelector('input[type="submit"], button[type="submit"]');
       const labelEl = form.querySelector('.action-button .is-b-l');
       const originalLabel = labelEl ? labelEl.textContent : null;
+      const isVortexStage = Boolean(form.closest('[data-contact-vortex-stage]'));
 
       form.dataset.submitting = '1';
       if (submitBtn) submitBtn.disabled = true;
       if (labelEl) labelEl.textContent = 'Sending...';
       if (failEl) failEl.style.display = 'none';
+      if (
+        isVortexStage &&
+        window.__samariaContactVortex &&
+        typeof window.__samariaContactVortex.setSubmitting === 'function'
+      ) {
+        window.__samariaContactVortex.setSubmitting(true);
+      }
 
       try {
         const result = await submitContactInquiry({
@@ -323,19 +346,45 @@ function wireContactForms() {
           pagePath: window.location.pathname || '/',
         });
 
-        if (doneEl) {
-          let refBadge = doneEl.querySelector('.samaria-lead-ref');
-          if (!refBadge) {
-            refBadge = document.createElement('div');
-            refBadge.className = 'samaria-lead-ref';
-            doneEl.appendChild(refBadge);
+        if (
+          isVortexStage &&
+          window.__samariaContactVortex &&
+          typeof window.__samariaContactVortex.trigger === 'function'
+        ) {
+          if (doneEl) doneEl.dataset.leadRef = result.referenceCode;
+          window.__samariaContactVortex.trigger({
+            referenceCode: result.referenceCode,
+            form,
+          });
+        } else {
+          form.reset();
+          form.querySelectorAll('.form-field-group.is-error').forEach((grp) => {
+            grp.classList.remove('is-error');
+          });
+          form.querySelectorAll('input, textarea').forEach((el) => {
+            el.removeAttribute('aria-invalid');
+          });
+          form.hidden = true;
+          if (doneEl) {
+            let refBadge = doneEl.querySelector('.samaria-lead-ref');
+            if (!refBadge) {
+              refBadge = document.createElement('div');
+              refBadge.className = 'samaria-lead-ref';
+              doneEl.appendChild(refBadge);
+            }
+            refBadge.textContent = `Reference: ${result.referenceCode}`;
+            doneEl.style.display = 'block';
+            doneEl.dataset.leadRef = result.referenceCode;
           }
-          refBadge.textContent = `Reference: ${result.referenceCode}`;
-          form.style.display = 'none';
-          doneEl.style.display = 'block';
-          doneEl.dataset.leadRef = result.referenceCode;
         }
       } catch {
+        if (
+          isVortexStage &&
+          window.__samariaContactVortex &&
+          typeof window.__samariaContactVortex.setSubmitting === 'function'
+        ) {
+          window.__samariaContactVortex.setSubmitting(false);
+        }
         if (failEl) {
           failEl.style.display = 'block';
           const failText = failEl.querySelector('div') || failEl;

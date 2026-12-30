@@ -978,6 +978,11 @@ main.main-wrapper.side-wrapper {
   width: 100% !important;
 }
 
+.contact-form-block .contact-form[hidden],
+.contact-form-block.is-c .contact-form[hidden] {
+  display: none !important;
+}
+
 .contact-form-block.is-c .form-field-group {
   display: flex !important;
   flex-direction: column !important;
@@ -3940,6 +3945,278 @@ body.bg-blog .main-body.is-full.is-bg-sand.is-essay {
     transition-duration: 0.15s;
   }
 }
+
+/* ============================================================================
+ * Start a Conversation — Foreground Vortex Metamorphosis & Confirmation Overlay
+ * Keeps SAMARIA's living Calacatta Gold marble background undisturbed underneath.
+ * ============================================================================ */
+.samaria-contact-stage {
+  position: relative !important;
+  width: 100% !important;
+  overflow: visible !important;
+  min-height: 320px;
+}
+
+.samaria-contact-foreground {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: clamp(32px, 4vw, 48px) !important;
+  width: 100% !important;
+  position: relative !important;
+  z-index: 2 !important;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.samaria-contact-stage[data-vortex-state="vortex"] .samaria-contact-foreground {
+  pointer-events: none !important;
+}
+
+.samaria-contact-stage[data-vortex-state="vortex"] .contact-title h2,
+.samaria-contact-stage[data-vortex-state="vortex"] .samaria-contact-audit-line,
+.samaria-contact-stage[data-vortex-state="vortex"] .form-field-group,
+.samaria-contact-stage[data-vortex-state="vortex"] .action-button.is-s {
+  transition: none !important;
+  will-change: transform, opacity, filter;
+}
+
+.samaria-contact-foreground.is-swallowed {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.samaria-contact-foreground.is-reduced-fading {
+  opacity: 0 !important;
+  transition: opacity 0.18s ease-out !important;
+  pointer-events: none !important;
+}
+
+.samaria-contact-foreground.is-restoring {
+  animation: samariaRevealUp 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.samaria-vortex-canvas {
+  position: absolute !important;
+  inset: -32px -16px !important;
+  width: calc(100% + 32px) !important;
+  height: calc(100% + 64px) !important;
+  pointer-events: none !important;
+  z-index: 4 !important;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.samaria-vortex-canvas.is-active {
+  opacity: 1;
+}
+
+.samaria-contact-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 6 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: clamp(16px, 3vw, 32px) !important;
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+  filter: blur(0px);
+  transition:
+    display 0.48s,
+    opacity 0.48s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.54s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.45s ease-out;
+  transition-behavior: allow-discrete;
+  outline: none !important;
+}
+
+@starting-style {
+  .samaria-contact-overlay {
+    opacity: 0;
+    transform: scale(0.9) translate3d(0, 12px, 0);
+    filter: blur(6px);
+  }
+}
+
+.samaria-contact-overlay:where([hidden], [data-closing]) {
+  opacity: 0;
+  transform: scale(0.94) translate3d(0, 8px, 0);
+  filter: blur(4px);
+}
+
+.samaria-contact-overlay[hidden] {
+  display: none !important;
+}
+
+.samaria-contact-overlay-card {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 40px);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(125, 21, 56, 0.2);
+  box-shadow:
+    0 24px 64px -28px rgba(22, 25, 32, 0.16),
+    0 1px 0 rgba(255, 255, 255, 0.85) inset;
+  text-align: center;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.samaria-contact-overlay-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(125, 21, 56, 0.12),
+    #7D1538 35%,
+    #B0872B 70%,
+    rgba(176, 135, 43, 0.12)
+  );
+  pointer-events: none;
+}
+
+.samaria-contact-overlay-seal {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: rgba(125, 21, 56, 0.07);
+  color: var(--samaria-burgundy, #7D1538);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2px;
+}
+
+.samaria-contact-overlay-eyebrow {
+  font-family: var(--samaria-font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--samaria-burgundy, #7D1538);
+  margin: 0;
+}
+
+.samaria-contact-overlay-title {
+  font-family: var(--samaria-font-serif);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--samaria-ink, #161920);
+  margin: 0;
+}
+
+.samaria-contact-overlay-body {
+  font-family: var(--samaria-font-sans);
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: var(--samaria-ink-secondary, rgba(22, 25, 32, 0.72));
+  margin: 0;
+  max-width: 34ch;
+}
+
+.samaria-contact-overlay-ref {
+  font-family: var(--samaria-font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
+  color: var(--samaria-ink, #161920);
+  background: rgba(22, 25, 32, 0.05);
+  border: 1px solid rgba(22, 25, 32, 0.1);
+  border-radius: 4px;
+  padding: 6px 12px;
+  margin-top: 2px;
+}
+
+.samaria-contact-overlay-ref[hidden] {
+  display: none !important;
+}
+
+.samaria-contact-overlay-reset {
+  margin-top: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 3px;
+  border: 1px solid rgba(125, 21, 56, 0.36);
+  background: transparent;
+  color: var(--samaria-ink, #161920);
+  font-family: var(--samaria-font-sans);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.samaria-contact-overlay-reset:hover {
+  background: rgba(125, 21, 56, 0.08);
+  border-color: var(--samaria-burgundy, #7D1538);
+  color: var(--samaria-burgundy, #7D1538);
+}
+
+.samaria-contact-overlay-reset:focus-visible {
+  outline: 2px solid var(--samaria-burgundy, #7D1538) !important;
+  outline-offset: 2px !important;
+}
+
+@media screen and (max-width: 991px) {
+  .samaria-vortex-canvas {
+    inset: -24px 0 !important;
+    width: 100% !important;
+    height: calc(100% + 48px) !important;
+  }
+
+  .samaria-contact-overlay {
+    padding: 12px 0 !important;
+  }
+
+  .samaria-contact-overlay-card {
+    padding: 28px 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .samaria-vortex-canvas {
+    display: none !important;
+  }
+
+  .samaria-contact-overlay,
+  .samaria-contact-overlay:where([hidden], [data-closing]) {
+    transform: none !important;
+    filter: none !important;
+    transition-duration: 0.18s !important;
+  }
+
+  .samaria-contact-foreground.is-restoring {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @starting-style {
+    .samaria-contact-overlay {
+      transform: none;
+      filter: none;
+    }
+  }
+}
+
 
 
 
