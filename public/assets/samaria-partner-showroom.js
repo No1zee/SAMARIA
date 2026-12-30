@@ -106,6 +106,112 @@
     accentGlowOpacity: 0.13,
   };
 
+  var AFTERGLOW_HOLD_SECONDS = 0.75;
+  var AFTERGLOW_FADE_SECONDS = 1.65;
+  var AFTERGLOW_ATTACK_SECONDS = 0.09;
+  var TWINKLE_MIN_DURATION = 1.35;
+  var TWINKLE_MAX_DURATION = 1.85;
+  var TWINKLE_MIN_INTERVAL = 1.05;
+  var TWINKLE_MAX_INTERVAL = 2.1;
+  var TWINKLE_COOLDOWN_SECONDS = 4.2;
+  var MAX_CONCURRENT_TWINKLES = 2;
+
+  var REST_INK_RGB = { r: 52, g: 56, b: 68 };
+  var REST_STROKE_RGBA = { r: 22, g: 25, b: 32, a: 0.11 };
+
+  function parseHexRgb(hex) {
+    if (typeof hex === 'string') {
+      var clean = hex.replace('#', '');
+      if (clean.length === 6) {
+        var r = parseInt(clean.slice(0, 2), 16);
+        var g = parseInt(clean.slice(2, 4), 16);
+        var b = parseInt(clean.slice(4, 6), 16);
+        if (isFinite(r) && isFinite(g) && isFinite(b)) {
+          return { r: r, g: g, b: b };
+        }
+      }
+    }
+    return { r: 125, g: 21, b: 56 };
+  }
+
+  function lerpRgbString(a, b, t) {
+    var u = Math.max(0, Math.min(1, t));
+    var r = Math.round(a.r + (b.r - a.r) * u);
+    var g = Math.round(a.g + (b.g - a.g) * u);
+    var bl = Math.round(a.b + (b.b - a.b) * u);
+    return 'rgb(' + r + ', ' + g + ', ' + bl + ')';
+  }
+
+  function lerpRgbaString(a, b, t) {
+    var u = Math.max(0, Math.min(1, t));
+    var r = Math.round(a.r + (b.r - a.r) * u);
+    var g = Math.round(a.g + (b.g - a.g) * u);
+    var bl = Math.round(a.b + (b.b - a.b) * u);
+    var alpha = a.a + (b.a - a.a) * u;
+    return 'rgba(' + r + ', ' + g + ', ' + bl + ', ' + alpha.toFixed(3) + ')';
+  }
+
+  function computeAfterglowLevel(elapsedSinceRelease, holdDuration, fadeDuration) {
+    if (!isFinite(elapsedSinceRelease) || elapsedSinceRelease <= 0) return 1;
+    var safeHold = Math.max(0, isFinite(holdDuration) ? holdDuration : 0);
+    if (elapsedSinceRelease <= safeHold) return 1;
+    if (!isFinite(fadeDuration) || fadeDuration <= 0) return 0;
+    var u = (elapsedSinceRelease - safeHold) / fadeDuration;
+    if (u >= 1) return 0;
+    var rem = 1 - u;
+    return rem * rem * (3 - 2 * rem);
+  }
+
+  function computeTwinkleEnvelope(elapsed, duration) {
+    if (
+      !isFinite(elapsed) ||
+      !isFinite(duration) ||
+      duration <= 0 ||
+      elapsed <= 0 ||
+      elapsed >= duration
+    ) {
+      return { colorBoost: 0, glint: 0 };
+    }
+    var t = elapsed / duration;
+    var wave;
+    if (t < 0.34) {
+      var r = t / 0.34;
+      wave = r * r * (3 - 2 * r);
+    } else {
+      var f = (t - 0.34) / 0.66;
+      var inv = 1 - f;
+      wave = inv * inv * (3 - 2 * inv);
+    }
+    return {
+      colorBoost: Math.pow(wave, 0.75),
+      glint: Math.pow(wave, 1.8),
+    };
+  }
+
+  function computeLogoColorReveal(isActive, afterglowLevel, twinkleColorBoost) {
+    var safeAfterglow = isFinite(afterglowLevel) ? afterglowLevel : 0;
+    var safeTwinkle = isFinite(twinkleColorBoost) ? twinkleColorBoost : 0;
+    var raw = isActive ? 1 : Math.max(safeAfterglow, safeTwinkle);
+    return Math.max(0, Math.min(1, raw));
+  }
+
+  function selectNextTwinkleIndex(count, eligibleMask, lastIndex, randomValue) {
+    var eligible = [];
+    for (var i = 0; i < count; i++) {
+      if (eligibleMask[i]) eligible.push(i);
+    }
+    if (eligible.length === 0) return -1;
+    var pool = eligible;
+    if (eligible.length > 1) {
+      pool = [];
+      for (var j = 0; j < eligible.length; j++) {
+        if (eligible[j] !== lastIndex) pool.push(eligible[j]);
+      }
+    }
+    var r = isFinite(randomValue) ? Math.max(0, Math.min(0.999999, randomValue)) : 0;
+    return pool[Math.floor(r * pool.length)];
+  }
+
   /* ------------------------------------------------------------------------
    * Bounded Weighted Power Voronoi Geometry Engine
    * (Mirrors src/lib/voronoiShowroom.ts)
@@ -478,11 +584,39 @@
     var width = 1120;
     var height = 500;
     var activeIndex = null;
+    var activeTouchIndex = null;
+    var lastTouchTime = 0;
     var pointer = { x: 560, y: 250, inside: false };
     var shockwave = null;
     var rafId = 0;
     var prevTime = 0;
     var simElapsed = 0;
+    var nextTwinkleTimer = 0.55;
+    var lastTwinkleIndex = -1;
+    var supportsPointerEvents = typeof window.PointerEvent !== 'undefined';
+
+    var clientRgb = CLIENTS.map(function (c) {
+      return parseHexRgb(c.accentColor);
+    });
+    var colorStates = CLIENTS.map(function () {
+      return {
+        held: false,
+        afterglow: 0,
+        releasePeak: 0,
+        releaseElapsed: 0,
+        twinkleActive: false,
+        twinkleElapsed: 0,
+        twinkleDuration: 1.5,
+        twinkleCooldown: 0,
+        logoOpacity: 1,
+        lastColorReveal: -1,
+        lastGlint: -1,
+        lastFillAlpha: -1,
+        lastGlowOpacity: -1,
+        lastStrokeT: -1,
+        lastLogoOpacity: -1,
+      };
+    });
 
     var svg = createSvgEl('svg', {
       class: 'samaria-voronoi-svg',
@@ -525,6 +659,7 @@
     logoOverlay.setAttribute('aria-hidden', 'true');
 
     CLIENTS.forEach(function (client, i) {
+      var rgb = clientRgb[i];
       var link = createSvgEl('a', {
         href: client.url,
         target: '_blank',
@@ -573,10 +708,45 @@
       });
       link.appendChild(strokePath);
 
-      link.addEventListener('mouseenter', function () { setActive(i); });
-      link.addEventListener('focus', function () { setActive(i); });
+      if (supportsPointerEvents) {
+        link.addEventListener('pointerenter', function (e) {
+          if (e.pointerType && e.pointerType !== 'mouse') return;
+          if (performance.now() - lastTouchTime < 500) return;
+          setActive(i, false);
+        });
+        link.addEventListener('pointerleave', function (e) {
+          if (e.pointerType && e.pointerType !== 'mouse') return;
+          if (activeIndex === i) setActive(null, false);
+          else releaseColor(i);
+        });
+        link.addEventListener('pointerdown', function (e) {
+          if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+            lastTouchTime = performance.now();
+            activeTouchIndex = i;
+            setActive(i, true);
+          } else {
+            engageColor(i, true);
+          }
+        });
+      } else {
+        link.addEventListener('mouseenter', function () {
+          if (performance.now() - lastTouchTime < 500) return;
+          setActive(i, false);
+        });
+        link.addEventListener('mouseleave', function () {
+          if (activeIndex === i) setActive(null, false);
+          else releaseColor(i);
+        });
+        link.addEventListener('touchstart', function () {
+          lastTouchTime = performance.now();
+          activeTouchIndex = i;
+          setActive(i, true);
+        }, { passive: true });
+      }
+      link.addEventListener('focus', function () { setActive(i, false); });
       link.addEventListener('blur', function () {
-        if (activeIndex === i) setActive(null);
+        if (activeIndex === i) setActive(null, false);
+        else releaseColor(i);
       });
       link.addEventListener('click', function () {
         triggerShockwave(i);
@@ -591,8 +761,13 @@
       var logoNode = document.createElement('div');
       logoNode.className = 'samaria-voronoi-logo';
       logoNode.setAttribute('data-client-id', client.id);
+      logoNode.setAttribute('data-color-reveal', '0.00');
       if (client.logoMode) logoNode.setAttribute('data-logo-mode', client.logoMode);
       logoNode.style.setProperty('--facet-accent', client.accentColor);
+      logoNode.style.setProperty('--facet-accent-rgb', rgb.r + ', ' + rgb.g + ', ' + rgb.b);
+      logoNode.style.setProperty('--color-reveal', '0');
+      logoNode.style.setProperty('--twinkle-glint', '0');
+      logoNode.style.setProperty('--emblem-accent-fill', lerpRgbString(REST_INK_RGB, rgb, 0));
 
       if (client.logoSrc) {
         var img = document.createElement('img');
@@ -677,35 +852,92 @@
       });
     }
 
+    function allowAmbientMotion() {
+      return isVisible && !tabHidden && !prefersReduced && !userPaused;
+    }
+
+    function hasPendingVisualTransitions() {
+      if (shockwave !== null) return true;
+      for (var i = 0; i < colorStates.length; i++) {
+        var st = colorStates[i];
+        var isActive = activeIndex === i;
+        var isDimmed = activeIndex !== null && !isActive;
+        var targetOpacity = isActive ? 1 : isDimmed ? (0.34 + 0.66 * st.afterglow) : 1;
+        if (!st.held && st.afterglow > 0.001) return true;
+        if (st.held && st.afterglow < 0.999) return true;
+        if (Math.abs(st.logoOpacity - targetOpacity) > 0.005) return true;
+      }
+      return false;
+    }
+
+    function shouldRunLoop() {
+      return isVisible && !tabHidden && (allowAmbientMotion() || hasPendingVisualTransitions());
+    }
+
+    function ensureLoopRunning() {
+      if (!rafId && shouldRunLoop()) {
+        startLoop();
+      }
+    }
+
+    function clearAmbientTwinkles() {
+      for (var i = 0; i < colorStates.length; i++) {
+        colorStates[i].twinkleActive = false;
+        colorStates[i].twinkleElapsed = 0;
+      }
+    }
+
+    function engageColor(idx, immediate) {
+      if (idx === null || idx === undefined || !colorStates[idx]) return;
+      var st = colorStates[idx];
+      st.held = true;
+      st.releaseElapsed = 0;
+      if (immediate || prefersReduced) {
+        st.afterglow = 1;
+        st.releasePeak = 1;
+      }
+      ensureLoopRunning();
+    }
+
+    function releaseColor(idx) {
+      if (idx === null || idx === undefined || !colorStates[idx]) return;
+      var st = colorStates[idx];
+      if (!st.held) return;
+      st.held = false;
+      st.releasePeak = Math.max(st.afterglow, 0.78);
+      st.afterglow = st.releasePeak;
+      st.releaseElapsed = 0;
+      ensureLoopRunning();
+    }
+
     function applyVisualStates() {
       for (var i = 0; i < CLIENTS.length; i++) {
         var isActive = activeIndex === i;
         var isDimmed = activeIndex !== null && !isActive;
-        var accent = CLIENTS[i].accentColor;
-
-        fillPaths[i].setAttribute(
-          'fill',
-          isActive ? PALETTE.facetHoverFill : isDimmed ? PALETTE.facetDimFill : PALETTE.facetFill,
-        );
-        strokePaths[i].setAttribute('stroke', isActive ? accent : PALETTE.facetStroke);
-        strokePaths[i].setAttribute('stroke-opacity', isActive ? '0.62' : '1');
-        strokePaths[i].setAttribute('stroke-width', isActive ? '1.5' : '1');
-        glowCircles[i].setAttribute('opacity', isActive ? String(PALETTE.accentGlowOpacity) : '0');
-
         logoEls[i].classList.toggle('is-active', isActive);
         logoEls[i].classList.toggle('is-dimmed', isDimmed);
         linkEls[i].classList.toggle('is-active', isActive);
       }
     }
 
-    function setActive(idx) {
-      if (activeIndex === idx) return;
+    function setActive(idx, immediateColor) {
+      if (activeIndex === idx) {
+        if (idx !== null && immediateColor) engageColor(idx, true);
+        return;
+      }
+      var prev = activeIndex;
       activeIndex = idx;
+      if (prev !== null && prev !== idx) {
+        releaseColor(prev);
+      }
+      if (idx !== null) {
+        engageColor(idx, Boolean(immediateColor));
+      }
       applyVisualStates();
       if (!rafId) {
-        stepAndRender(0.016, false, true);
-        if (shouldRunLoop()) startLoop();
+        stepAndRender(0.016, false, !allowAmbientMotion());
       }
+      ensureLoopRunning();
     }
 
     function updateMotionButton() {
@@ -732,7 +964,10 @@
         elapsed: 0,
         color: CLIENTS[index].accentColor,
       };
-      if (prefersReduced || userPaused) return;
+      if (prefersReduced || userPaused) {
+        ensureLoopRunning();
+        return;
+      }
       for (var j = 0; j < sites.length; j++) {
         if (j === index) continue;
         var other = sites[j];
@@ -743,6 +978,7 @@
         other.vx += (dx / dist) * impulse;
         other.vy += (dy / dist) * impulse;
       }
+      ensureLoopRunning();
     }
 
     function stepAndRender(dt, advanceAmbient, snapToRest) {
@@ -759,7 +995,44 @@
       var targetActiveWeight = avgCellArea * 0.54;
       var targetPassiveWeight = -avgCellArea * 0.075;
 
-      if (allowMotion) simElapsed += dt;
+      if (allowMotion) {
+        simElapsed += dt;
+        if (activeIndex === null) {
+          nextTwinkleTimer -= dt;
+          if (nextTwinkleTimer <= 0) {
+            var activeTwinkles = 0;
+            var eligibleMask = new Array(count);
+            for (var ti = 0; ti < count; ti++) {
+              var candidate = colorStates[ti];
+              if (candidate.twinkleActive) activeTwinkles++;
+              eligibleMask[ti] =
+                !candidate.twinkleActive &&
+                !candidate.held &&
+                candidate.afterglow < 0.05 &&
+                candidate.twinkleCooldown <= 0;
+            }
+            if (activeTwinkles < MAX_CONCURRENT_TWINKLES) {
+              var nextIdx = selectNextTwinkleIndex(
+                count,
+                eligibleMask,
+                lastTwinkleIndex,
+                Math.random(),
+              );
+              if (nextIdx >= 0) {
+                colorStates[nextIdx].twinkleActive = true;
+                colorStates[nextIdx].twinkleElapsed = 0;
+                colorStates[nextIdx].twinkleDuration =
+                  TWINKLE_MIN_DURATION +
+                  Math.random() * (TWINKLE_MAX_DURATION - TWINKLE_MIN_DURATION);
+                lastTwinkleIndex = nextIdx;
+              }
+            }
+            nextTwinkleTimer =
+              TWINKLE_MIN_INTERVAL +
+              Math.random() * (TWINKLE_MAX_INTERVAL - TWINKLE_MIN_INTERVAL);
+          }
+        }
+      }
 
       for (var i = 0; i < count; i++) {
         var s = sites[i];
@@ -849,7 +1122,80 @@
       for (var k = 0; k < cells.length; k++) {
         var cell = cells[k];
         var site = sites[k];
+        var st = colorStates[k];
+        var rgb = clientRgb[k];
         var cellActive = activeIndex === k;
+        var isDimmed = activeIndex !== null && !cellActive;
+
+        st.twinkleCooldown = Math.max(0, st.twinkleCooldown - dt);
+        var twinkleSample = { colorBoost: 0, glint: 0 };
+        if (st.twinkleActive) {
+          if (!allowMotion) {
+            st.twinkleActive = false;
+            st.twinkleElapsed = 0;
+          } else {
+            st.twinkleElapsed += dt;
+            if (st.twinkleElapsed >= st.twinkleDuration) {
+              st.twinkleActive = false;
+              st.twinkleElapsed = 0;
+              st.twinkleCooldown = TWINKLE_COOLDOWN_SECONDS;
+            } else {
+              twinkleSample = computeTwinkleEnvelope(st.twinkleElapsed, st.twinkleDuration);
+            }
+          }
+        }
+
+        var effTwinkleColor = activeIndex === null ? twinkleSample.colorBoost : 0;
+        var effTwinkleGlint = activeIndex === null ? twinkleSample.glint : 0;
+
+        if (st.held) {
+          st.releaseElapsed = 0;
+          st.afterglow = (snapToRest || prefersReduced)
+            ? 1
+            : Math.min(1, st.afterglow + dt / AFTERGLOW_ATTACK_SECONDS);
+          st.releasePeak = st.afterglow;
+        } else if (st.afterglow > 0) {
+          st.releaseElapsed += dt;
+          var decayFactor = computeAfterglowLevel(
+            st.releaseElapsed,
+            AFTERGLOW_HOLD_SECONDS,
+            AFTERGLOW_FADE_SECONDS,
+          );
+          st.afterglow = st.releasePeak * decayFactor;
+          if (st.afterglow < 0.002) {
+            st.afterglow = 0;
+            st.releasePeak = 0;
+          }
+        }
+
+        var colorReveal = computeLogoColorReveal(cellActive, st.afterglow, effTwinkleColor);
+        if (colorReveal < 0.001) colorReveal = 0;
+        if (effTwinkleGlint < 0.001) effTwinkleGlint = 0;
+
+        var targetLogoOpacity = cellActive ? 1 : isDimmed ? (0.34 + 0.66 * st.afterglow) : 1;
+        st.logoOpacity = snapToRest
+          ? targetLogoOpacity
+          : st.logoOpacity + (targetLogoOpacity - st.logoOpacity) * Math.min(1, dt * 12);
+
+        if (Math.abs(colorReveal - st.lastColorReveal) > 0.002) {
+          logoEls[k].style.setProperty('--color-reveal', colorReveal.toFixed(3));
+          logoEls[k].style.setProperty('--emblem-accent-fill', lerpRgbString(REST_INK_RGB, rgb, colorReveal));
+          logoEls[k].setAttribute('data-color-reveal', colorReveal.toFixed(2));
+          st.lastColorReveal = colorReveal;
+        }
+
+        if (Math.abs(effTwinkleGlint - st.lastGlint) > 0.002) {
+          logoEls[k].style.setProperty('--twinkle-glint', effTwinkleGlint.toFixed(3));
+          st.lastGlint = effTwinkleGlint;
+        }
+
+        if (Math.abs(st.logoOpacity - st.lastLogoOpacity) > 0.002) {
+          logoEls[k].style.opacity = st.logoOpacity.toFixed(3);
+          st.lastLogoOpacity = st.logoOpacity;
+        }
+
+        logoEls[k].classList.toggle('is-twinkling', effTwinkleColor > 0.08);
+        logoEls[k].classList.toggle('is-afterglow', !cellActive && st.afterglow > 0.02);
 
         site.lastCentroidX = cell.centroid.x;
         site.lastCentroidY = cell.centroid.y;
@@ -865,6 +1211,38 @@
         clipPaths[k].setAttribute('d', cell.path);
         strokePaths[k].setAttribute('d', cell.path);
 
+        var fillAlpha = cellActive ? 0.86 : isDimmed ? 0.24 : 0.48;
+        if (!cellActive && st.afterglow > 0) {
+          fillAlpha += (0.78 - fillAlpha) * st.afterglow;
+        }
+        if (!cellActive && effTwinkleGlint > 0) {
+          var twinkleFill = fillAlpha + (0.66 - fillAlpha) * effTwinkleGlint;
+          if (twinkleFill > fillAlpha) fillAlpha = twinkleFill;
+        }
+        if (Math.abs(fillAlpha - st.lastFillAlpha) > 0.002) {
+          fillPaths[k].setAttribute('fill', 'rgba(255, 255, 255, ' + fillAlpha.toFixed(3) + ')');
+          st.lastFillAlpha = fillAlpha;
+        }
+
+        var glowOpacity = Math.max(
+          cellActive ? PALETTE.accentGlowOpacity : 0,
+          st.afterglow * (PALETTE.accentGlowOpacity * 0.88),
+          effTwinkleGlint * 0.14,
+        );
+        if (Math.abs(glowOpacity - st.lastGlowOpacity) > 0.002) {
+          glowCircles[k].setAttribute('opacity', glowOpacity.toFixed(3));
+          st.lastGlowOpacity = glowOpacity;
+        }
+
+        var strokeT = cellActive ? 1 : Math.max(st.afterglow * 0.82, effTwinkleGlint * 0.72);
+        if (Math.abs(strokeT - st.lastStrokeT) > 0.002) {
+          var targetStrokeRgba = { r: rgb.r, g: rgb.g, b: rgb.b, a: 0.62 };
+          strokePaths[k].setAttribute('stroke', lerpRgbaString(REST_STROKE_RGBA, targetStrokeRgba, strokeT));
+          strokePaths[k].setAttribute('stroke-opacity', '1');
+          strokePaths[k].setAttribute('stroke-width', (1 + 0.5 * strokeT).toFixed(2));
+          st.lastStrokeT = strokeT;
+        }
+
         glowCircles[k].setAttribute('cx', cell.centroid.x.toFixed(1));
         glowCircles[k].setAttribute('cy', cell.centroid.y.toFixed(1));
         glowCircles[k].setAttribute('r', Math.max(58, site.smoothedRadius * 1.45).toFixed(1));
@@ -878,7 +1256,19 @@
 
         var isWide = Boolean(CLIENTS[k].logoMode === 'transparent-wide');
         var basePx = Math.max(44, Math.min(isWide ? 108 : 88, site.smoothedRadius * (isWide ? 1.14 : 1.0)));
-        var scaleFactor = (basePx / 82) * (cellActive ? 1.14 : activeIndex !== null ? 0.94 : 1);
+        var scaleMult = 1;
+        if (prefersReduced) {
+          scaleMult = 1;
+        } else if (userPaused) {
+          scaleMult = cellActive ? 1.04 : 1;
+        } else if (cellActive) {
+          scaleMult = 1.14;
+        } else if (activeIndex !== null) {
+          scaleMult = 0.94 + 0.08 * st.afterglow;
+        } else {
+          scaleMult = 1 + Math.max(0.045 * effTwinkleGlint, 0.05 * st.afterglow);
+        }
+        var scaleFactor = (basePx / 82) * scaleMult;
 
         logoEls[k].style.transform =
           'translate3d(' +
@@ -924,11 +1314,7 @@
       }
 
       initOrRescaleSites(Boolean(reset));
-      stepAndRender(0.016, false, prefersReduced || userPaused);
-    }
-
-    function shouldRunLoop() {
-      return isVisible && !tabHidden && !prefersReduced && !userPaused;
+      stepAndRender(0.016, false, !allowAmbientMotion());
     }
 
     function stopLoop() {
@@ -945,14 +1331,39 @@
       }
       var dt = prevTime ? Math.min(0.032, Math.max(0.004, (now - prevTime) / 1000)) : 0.016;
       prevTime = now;
-      stepAndRender(dt, true, false);
-      rafId = requestAnimationFrame(tick);
+      var ambient = allowAmbientMotion();
+      stepAndRender(dt, ambient, !ambient);
+      if (shouldRunLoop()) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = 0;
+      }
     }
 
     function startLoop() {
       if (rafId || !shouldRunLoop()) return;
       prevTime = performance.now();
       rafId = requestAnimationFrame(tick);
+    }
+
+    function handleTouchRelease() {
+      if (activeTouchIndex === null) return;
+      var releasedIdx = activeTouchIndex;
+      activeTouchIndex = null;
+      lastTouchTime = performance.now();
+      if (activeIndex === releasedIdx) {
+        setActive(null, false);
+      } else {
+        releaseColor(releasedIdx);
+      }
+    }
+
+    if (supportsPointerEvents) {
+      window.addEventListener('pointerup', handleTouchRelease, { passive: true });
+      window.addEventListener('pointercancel', handleTouchRelease, { passive: true });
+    } else {
+      window.addEventListener('touchend', handleTouchRelease, { passive: true });
+      window.addEventListener('touchcancel', handleTouchRelease, { passive: true });
     }
 
     stage.addEventListener('pointermove', function (e) {
@@ -966,9 +1377,10 @@
       }
     }, { passive: true });
 
-    stage.addEventListener('pointerleave', function () {
+    stage.addEventListener('pointerleave', function (e) {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
       pointer.inside = false;
-      setActive(null);
+      setActive(null, false);
     }, { passive: true });
 
     if (motionBtn) {
@@ -977,9 +1389,12 @@
         userPaused = !userPaused;
         updateMotionButton();
         if (userPaused) {
-          stopLoop();
+          clearAmbientTwinkles();
           stepAndRender(0.016, false, true);
+          if (shouldRunLoop()) startLoop();
+          else stopLoop();
         } else {
+          nextTwinkleTimer = 0.55;
           startLoop();
         }
       });
@@ -990,10 +1405,13 @@
         prefersReduced = Boolean(e.matches);
         updateMotionButton();
         if (prefersReduced) {
-          stopLoop();
+          clearAmbientTwinkles();
           stepAndRender(0.016, false, true);
-        } else if (shouldRunLoop()) {
-          startLoop();
+          if (shouldRunLoop()) startLoop();
+          else stopLoop();
+        } else {
+          nextTwinkleTimer = 0.55;
+          if (shouldRunLoop()) startLoop();
         }
       });
     }

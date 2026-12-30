@@ -324,3 +324,120 @@ export function generateBalancedHomePositions(
 
   return positions;
 }
+
+export const AFTERGLOW_HOLD_SECONDS = 0.75;
+export const AFTERGLOW_FADE_SECONDS = 1.65;
+export const TWINKLE_MIN_DURATION = 1.35;
+export const TWINKLE_MAX_DURATION = 1.85;
+
+export interface TwinkleSample {
+  colorBoost: number;
+  glint: number;
+}
+
+/**
+ * Computes the delayed fade-out (afterglow) color level after a pointer leaves
+ * or a touch ends. Holds at full intensity for `holdDuration`, then smoothly
+ * decays to 0 over `fadeDuration` via a cubic smoothstep curve.
+ */
+export function computeAfterglowLevel(
+  elapsedSinceRelease: number,
+  holdDuration: number = AFTERGLOW_HOLD_SECONDS,
+  fadeDuration: number = AFTERGLOW_FADE_SECONDS,
+): number {
+  if (!Number.isFinite(elapsedSinceRelease) || elapsedSinceRelease <= 0) {
+    return 1;
+  }
+  const safeHold = Math.max(0, Number.isFinite(holdDuration) ? holdDuration : 0);
+  if (elapsedSinceRelease <= safeHold) {
+    return 1;
+  }
+  if (!Number.isFinite(fadeDuration) || fadeDuration <= 0) {
+    return 0;
+  }
+  const u = (elapsedSinceRelease - safeHold) / fadeDuration;
+  if (u >= 1) {
+    return 0;
+  }
+  const rem = 1 - u;
+  return rem * rem * (3 - 2 * rem);
+}
+
+/**
+ * Samples an asymmetric smoothstep twinkle pulse (quick luminous rise over
+ * the first 34%, gentle tail decay over the remaining 66%) returning color
+ * reveal boost and optical sparkle glint intensities in [0, 1].
+ */
+export function computeTwinkleEnvelope(
+  elapsed: number,
+  duration: number,
+): TwinkleSample {
+  if (
+    !Number.isFinite(elapsed) ||
+    !Number.isFinite(duration) ||
+    duration <= 0 ||
+    elapsed <= 0 ||
+    elapsed >= duration
+  ) {
+    return { colorBoost: 0, glint: 0 };
+  }
+  const t = elapsed / duration;
+  let wave: number;
+  if (t < 0.34) {
+    const r = t / 0.34;
+    wave = r * r * (3 - 2 * r);
+  } else {
+    const f = (t - 0.34) / 0.66;
+    const inv = 1 - f;
+    wave = inv * inv * (3 - 2 * inv);
+  }
+  return {
+    colorBoost: Math.pow(wave, 0.75),
+    glint: Math.pow(wave, 1.8),
+  };
+}
+
+/**
+ * Combines active hover/focus/touch state, delayed afterglow decay, and
+ * ambient twinkle color boost into a unified color reveal clamped to [0, 1].
+ */
+export function computeLogoColorReveal(
+  isActive: boolean,
+  afterglowLevel: number,
+  twinkleColorBoost: number,
+): number {
+  const safeAfterglow = Number.isFinite(afterglowLevel) ? afterglowLevel : 0;
+  const safeTwinkle = Number.isFinite(twinkleColorBoost) ? twinkleColorBoost : 0;
+  const raw = isActive ? 1 : Math.max(safeAfterglow, safeTwinkle);
+  return Math.max(0, Math.min(1, raw));
+}
+
+/**
+ * Selects the next eligible client index to twinkle, avoiding immediate
+ * repeats of `lastIndex` whenever another eligible candidate exists.
+ */
+export function selectNextTwinkleIndex(
+  count: number,
+  eligibleMask: boolean[],
+  lastIndex: number,
+  randomValue: number,
+): number {
+  const eligible: number[] = [];
+  for (let i = 0; i < count; i++) {
+    if (Boolean(eligibleMask[i])) {
+      eligible.push(i);
+    }
+  }
+  if (eligible.length === 0) {
+    return -1;
+  }
+  const pool =
+    eligible.length > 1
+      ? eligible.filter((idx) => idx !== lastIndex)
+      : eligible;
+  const r = Number.isFinite(randomValue)
+    ? Math.max(0, Math.min(0.999999, randomValue))
+    : 0;
+  return pool[Math.floor(r * pool.length)];
+}
+

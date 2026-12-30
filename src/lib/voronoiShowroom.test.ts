@@ -1,8 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  AFTERGLOW_FADE_SECONDS,
+  AFTERGLOW_HOLD_SECONDS,
+  TWINKLE_MAX_DURATION,
+  TWINKLE_MIN_DURATION,
+  computeAfterglowLevel,
+  computeLogoColorReveal,
   computePowerVoronoiCells,
+  computeTwinkleEnvelope,
   generateBalancedHomePositions,
+  selectNextTwinkleIndex,
 } from './voronoiShowroom';
 
 test('generateBalancedHomePositions produces 9 bounded separated seeds on desktop and mobile', () => {
@@ -91,3 +99,78 @@ test('computePowerVoronoiCells safely handles empty sites and tiny bounds', () =
   );
   assert.deepEqual(generateBalancedHomePositions(0, 800, 400, 16), []);
 });
+
+test('computeAfterglowLevel holds full color then smoothly fades to zero', () => {
+  const hold = AFTERGLOW_HOLD_SECONDS;
+  const fade = AFTERGLOW_FADE_SECONDS;
+
+  assert.equal(computeAfterglowLevel(-0.2, hold, fade), 1);
+  assert.equal(computeAfterglowLevel(0, hold, fade), 1);
+  assert.equal(computeAfterglowLevel(hold * 0.5, hold, fade), 1);
+  assert.equal(computeAfterglowLevel(hold, hold, fade), 1);
+
+  const q1 = computeAfterglowLevel(hold + fade * 0.25, hold, fade);
+  const mid = computeAfterglowLevel(hold + fade * 0.5, hold, fade);
+  const q3 = computeAfterglowLevel(hold + fade * 0.75, hold, fade);
+  assert.ok(q1 < 1 && q1 > mid);
+  assert.ok(Math.abs(mid - 0.5) < 1e-9, `expected midpoint smoothstep ~0.5, got ${mid}`);
+  assert.ok(q3 < mid && q3 > 0);
+
+  assert.equal(computeAfterglowLevel(hold + fade, hold, fade), 0);
+  assert.equal(computeAfterglowLevel(hold + fade + 1, hold, fade), 0);
+  assert.equal(computeAfterglowLevel(hold + 0.01, hold, 0), 0);
+});
+
+test('computeTwinkleEnvelope produces smooth bounded asymmetric flash well below strobing rates', () => {
+  assert.ok(TWINKLE_MIN_DURATION >= 1.0 && TWINKLE_MAX_DURATION >= TWINKLE_MIN_DURATION);
+
+  const dur = 1.6;
+  assert.deepEqual(computeTwinkleEnvelope(-0.1, dur), { colorBoost: 0, glint: 0 });
+  assert.deepEqual(computeTwinkleEnvelope(0, dur), { colorBoost: 0, glint: 0 });
+  assert.deepEqual(computeTwinkleEnvelope(dur, dur), { colorBoost: 0, glint: 0 });
+  assert.deepEqual(computeTwinkleEnvelope(dur + 0.5, dur), { colorBoost: 0, glint: 0 });
+  assert.deepEqual(computeTwinkleEnvelope(0.5, 0), { colorBoost: 0, glint: 0 });
+
+  const rise = computeTwinkleEnvelope(dur * 0.17, dur);
+  const peak = computeTwinkleEnvelope(dur * 0.34, dur);
+  const fallEarly = computeTwinkleEnvelope(dur * 0.55, dur);
+  const fallLate = computeTwinkleEnvelope(dur * 0.85, dur);
+
+  assert.ok(Math.abs(peak.colorBoost - 1) < 1e-9);
+  assert.ok(Math.abs(peak.glint - 1) < 1e-9);
+  assert.ok(rise.colorBoost > 0 && rise.colorBoost < peak.colorBoost);
+  assert.ok(fallEarly.colorBoost < peak.colorBoost && fallEarly.colorBoost > fallLate.colorBoost);
+  assert.ok(fallLate.colorBoost > 0);
+
+  for (let step = 1; step < 20; step++) {
+    const sample = computeTwinkleEnvelope((dur * step) / 20, dur);
+    assert.ok(sample.colorBoost >= 0 && sample.colorBoost <= 1);
+    assert.ok(sample.glint >= 0 && sample.glint <= 1);
+    assert.ok(sample.colorBoost >= sample.glint);
+  }
+});
+
+test('computeLogoColorReveal prioritizes active state, maxes afterglow/twinkle, and clamps to [0, 1]', () => {
+  assert.equal(computeLogoColorReveal(true, 0, 0), 1);
+  assert.equal(computeLogoColorReveal(true, -0.5, 0.2), 1);
+  assert.equal(computeLogoColorReveal(false, 0.65, 0.3), 0.65);
+  assert.equal(computeLogoColorReveal(false, 0.2, 0.82), 0.82);
+  assert.equal(computeLogoColorReveal(false, 1.5, 0.2), 1);
+  assert.equal(computeLogoColorReveal(false, -0.3, -0.1), 0);
+  assert.equal(computeLogoColorReveal(false, Number.NaN, 0.4), 0.4);
+});
+
+test('selectNextTwinkleIndex avoids repeating lastIndex when alternatives exist', () => {
+  assert.equal(selectNextTwinkleIndex(4, [false, false, false, false], 1, 0.5), -1);
+  assert.equal(selectNextTwinkleIndex(4, [false, true, false, false], 1, 0.5), 1);
+
+  for (let i = 0; i < 10; i++) {
+    const picked = selectNextTwinkleIndex(5, [true, true, true, true, true], 2, i / 10);
+    assert.notEqual(picked, 2);
+    assert.ok(picked >= 0 && picked < 5);
+  }
+
+  assert.equal(selectNextTwinkleIndex(3, [true, false, true], 0, 0.99), 2);
+  assert.equal(selectNextTwinkleIndex(3, [true, false, true], 0, 1.5), 2);
+});
+
