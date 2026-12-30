@@ -2685,44 +2685,21 @@ transition: height 0.6s cubic-bezier(0.86, 0, 0.27, 0.98);
     </div>
   </section>
 
-  <!-- Selected Clients -->
+  <!-- Selected Clients & Interactive Partner Showroom -->
   <section class="samaria-clients-section" id="selected-clients" aria-label="Selected clients">
     <div class="samaria-clients-header">
       <h3 class="samaria-delivery-heading">Selected clients.</h3>
       <a class="samaria-hero-dossier-link hoverable" href="/assets/aistudio/content_3A_2F_2Fcom.whatsapp.provider_d5fc19ea.pdf" download="Samaria-Tech-Company-Profile.pdf">More in Company Profile <span aria-hidden="true">&#8599;</span></a>
     </div>
 
-    <div class="samaria-clients-list" role="list">
-      <a class="samaria-client-row hoverable" role="listitem" href="https://www.gaberam.com" target="_blank" rel="noopener noreferrer">
-        <span class="samaria-client-name">Gabe Remote Asset Management</span>
-        <span class="samaria-client-sector">Fleet Telemetry</span>
-        <span class="samaria-client-domain">gaberam.com <span aria-hidden="true">&#8599;</span></span>
-      </a>
-      <a class="samaria-client-row hoverable" role="listitem" href="https://www.cggaszimbabwe.co.zw" target="_blank" rel="noopener noreferrer">
-        <span class="samaria-client-name">CG Gas</span>
-        <span class="samaria-client-sector">Energy &amp; Heating</span>
-        <span class="samaria-client-domain">cggaszimbabwe.co.zw <span aria-hidden="true">&#8599;</span></span>
-      </a>
-      <a class="samaria-client-row hoverable" role="listitem" href="https://www.connectlinkproperties.co.zw" target="_blank" rel="noopener noreferrer">
-        <span class="samaria-client-name">Connectlink Properties</span>
-        <span class="samaria-client-sector">Construction &amp; Interiors</span>
-        <span class="samaria-client-domain">connectlinkproperties.co.zw <span aria-hidden="true">&#8599;</span></span>
-      </a>
-      <a class="samaria-client-row hoverable" role="listitem" href="https://www.tepoindustrial.com" target="_blank" rel="noopener noreferrer">
-        <span class="samaria-client-name">Tepo Industrial</span>
-        <span class="samaria-client-sector">Industrial Inspection</span>
-        <span class="samaria-client-domain">tepoindustrial.com <span aria-hidden="true">&#8599;</span></span>
-      </a>
-      <a class="samaria-client-row hoverable" role="listitem" href="https://www.waynegrey.co.zw" target="_blank" rel="noopener noreferrer">
-        <span class="samaria-client-name">Wayne Grey</span>
-        <span class="samaria-client-sector">Construction</span>
-        <span class="samaria-client-domain">waynegrey.co.zw <span aria-hidden="true">&#8599;</span></span>
-      </a>
-      <a class="samaria-client-row hoverable" role="listitem" href="https://www.yakontent.com" target="_blank" rel="noopener noreferrer">
-        <span class="samaria-client-name">Yakontent</span>
-        <span class="samaria-client-sector">Creative Studio</span>
-        <span class="samaria-client-domain">yakontent.com <span aria-hidden="true">&#8599;</span></span>
-      </a>
+    <div class="samaria-showroom-frame">
+      <div class="samaria-showroom-stage" id="samaria-partner-showroom"></div>
+      <button type="button" class="samaria-showroom-icon-btn hoverable" data-showroom-motion-toggle aria-label="Pause showroom animation">
+        <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
+          <rect x="3.5" y="3" width="3" height="10" rx="0.75"></rect>
+          <rect x="9.5" y="3" width="3" height="10" rx="0.75"></rect>
+        </svg>
+      </button>
     </div>
   </section>
 </div>
@@ -6282,5 +6259,6 @@ if (success) {
 
 <script defer src="/assets/samaria-editorial-motion.js"></script>
 <script defer src="/assets/samaria-marble.js"></script>
+<script defer src="/assets/samaria-partner-showroom.js"></script>
 <script type="module" src="/assets/samaria-leads.js"></script>
 </body></html>

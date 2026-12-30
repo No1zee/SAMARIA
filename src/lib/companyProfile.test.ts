@@ -42,12 +42,36 @@ test('all 5 core capabilities and 5 delivery stages are uniquely numbered 01-05'
   assert.match(AGILE_DELIVERY_STAGES[4].title, /Sovereign Handover/i);
 });
 
-test('all 6 selected clients have valid https URLs and clean domains', () => {
-  assert.equal(SELECTED_CLIENTS.length, 6);
+test('all 9 selected clients have valid https URLs, unique ids, colors, and resolved domains', () => {
+  assert.equal(SELECTED_CLIENTS.length, 9);
+  const ids = new Set<string>();
   for (const client of SELECTED_CLIENTS) {
+    assert.ok(client.id.length > 0, `${client.name} must have an id`);
+    assert.ok(!ids.has(client.id), `duplicate client id: ${client.id}`);
+    ids.add(client.id);
     assert.ok(client.url.startsWith('https://'), `${client.name} must use https`);
     assert.ok(client.url.includes(client.domain), `${client.name} url should contain domain`);
+    assert.match(client.accentColor, /^#[0-9A-Fa-f]{6}$/, `${client.name} accentColor must be #RRGGBB`);
+    if (client.logoSrc) {
+      assert.ok(client.logoSrc.startsWith('/assets/clients/'), `${client.name} logoSrc must be local`);
+    }
   }
+
+  const domains = SELECTED_CLIENTS.map((c) => c.domain);
+  for (const expected of [
+    'hems.co.zw',
+    'shamwariyerwendo.org',
+    'cggaszimbabwe.com',
+    'connectlinkproperties.co.zw',
+    'waynegrey.co.zw',
+    'disabilitydigest.co.zw',
+  ]) {
+    assert.ok(domains.includes(expected), `expected domain ${expected}`);
+  }
+
+  const urls = SELECTED_CLIENTS.map((c) => c.url);
+  assert.ok(!urls.some((u) => u.includes('cggaszimbabwe.co.zw')), 'legacy broken cggaszimbabwe.co.zw must be absent');
+  assert.ok(!urls.includes('https://www.waynegrey.co.zw'), 'legacy broken www.waynegrey.co.zw must be absent');
 });
 
 test('all 5 engagement models map strictly to Firestore-validated Scope Architect enums', () => {

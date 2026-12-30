@@ -3711,3 +3711,215 @@ body.bg-blog .main-body.is-full.is-bg-sand.is-essay {
     padding-left: 2px;
   }
 }
+
+/* ============================================================================
+ * Zero-Text, Transparent-Ground Weighted Power Voronoi Partner Showroom
+ * (Ported from No1zee/Partner-section; respects SAMARIA overarching background)
+ * ============================================================================ */
+.samaria-showroom-frame {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  background: transparent !important;
+  border: none;
+  overflow: visible;
+}
+
+.samaria-showroom-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(400px, 48vw, 560px);
+  overflow: hidden;
+  background: transparent !important;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.samaria-voronoi-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.samaria-voronoi-link {
+  cursor: pointer;
+  outline: none !important;
+}
+
+.samaria-voronoi-link:focus-visible {
+  outline: none !important;
+}
+
+.samaria-voronoi-fill {
+  transition: fill 0.28s ease-out;
+}
+
+.samaria-voronoi-clipped,
+.samaria-voronoi-shockwave,
+.samaria-voronoi-stroke {
+  pointer-events: none;
+}
+
+.samaria-voronoi-glow {
+  filter: blur(34px);
+  transition: opacity 0.28s ease-out;
+}
+
+.samaria-voronoi-stroke {
+  transition: stroke 0.25s ease-out, stroke-opacity 0.25s ease-out, stroke-width 0.25s ease-out;
+}
+
+.samaria-voronoi-link:focus-visible .samaria-voronoi-stroke {
+  stroke: #7D1538 !important;
+  stroke-opacity: 1 !important;
+  stroke-width: 2.75 !important;
+}
+
+.samaria-voronoi-logo-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.samaria-voronoi-logo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 82px;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  color: #343844;
+  opacity: 1;
+  transition: opacity 0.28s ease-out, color 0.28s ease-out;
+}
+
+.samaria-voronoi-logo[data-logo-mode="transparent-wide"] {
+  width: 118px;
+  height: 68px;
+}
+
+.samaria-voronoi-logo.is-dimmed {
+  opacity: 0.3;
+}
+
+.samaria-voronoi-logo.is-active {
+  color: #161920;
+  opacity: 1;
+}
+
+.samaria-voronoi-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  filter: grayscale(1) contrast(1.05);
+  opacity: 0.82;
+  transition: filter 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+.samaria-voronoi-logo.is-active .samaria-voronoi-logo-img {
+  filter: grayscale(0) contrast(1);
+  opacity: 1;
+}
+
+.samaria-voronoi-emblem {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.samaria-emblem-accent {
+  fill: currentColor;
+  opacity: 0.48;
+  transition: fill 0.28s ease-out, opacity 0.28s ease-out;
+}
+
+.samaria-voronoi-logo.is-active .samaria-emblem-accent {
+  fill: var(--facet-accent, currentColor);
+  opacity: 1;
+}
+
+.samaria-voronoi-gleam {
+  position: absolute;
+  top: -10px;
+  right: -12px;
+  width: 14px;
+  height: 14px;
+  color: var(--facet-accent, currentColor);
+  opacity: 0;
+  transform: translate(-4px, 4px);
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+}
+
+.samaria-voronoi-logo.is-active .samaria-voronoi-gleam {
+  opacity: 0.9;
+  transform: translate(0, 0);
+}
+
+.samaria-showroom-icon-btn {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 4;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(22, 25, 32, 0.14);
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(22, 25, 32, 0.62);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.samaria-showroom-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: var(--samaria-burgundy, #7D1538);
+  color: var(--samaria-burgundy, #7D1538);
+}
+
+.samaria-showroom-icon-btn:focus-visible {
+  outline: 2px solid var(--samaria-burgundy, #7D1538) !important;
+  outline-offset: 2px !important;
+}
+
+.samaria-showroom-icon-btn[hidden] {
+  display: none !important;
+}
+
+@media screen and (max-width: 991px) {
+  .samaria-showroom-stage {
+    height: 560px;
+  }
+
+  .samaria-showroom-icon-btn {
+    right: 10px;
+    bottom: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .samaria-voronoi-fill,
+  .samaria-voronoi-glow,
+  .samaria-voronoi-stroke,
+  .samaria-voronoi-logo,
+  .samaria-voronoi-logo-img,
+  .samaria-voronoi-gleam {
+    transition-duration: 0.15s;
+  }
+}
+
+

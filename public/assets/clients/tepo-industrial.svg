@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <title>Tepo Industrial Services</title>
+  <!-- Outer precision teal inspection orbital arcs -->
+  <path d="M50 11A39 39 0 0 1 87.2 38.4" stroke="#148573" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M50 89A39 39 0 0 1 12.8 61.6" stroke="#148573" stroke-width="6.5" stroke-linecap="round"/>
+  <!-- Interlocking amber calibration orbital arcs -->
+  <path d="M87.2 61.6A39 39 0 0 1 58.2 88.1" stroke="#E88D2A" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M12.8 38.4A39 39 0 0 1 41.8 11.9" stroke="#E88D2A" stroke-width="6.5" stroke-linecap="round"/>
+  <!-- Inner concentric NDT gauge ring -->
+  <circle cx="50" cy="50" r="26" stroke="#148573" stroke-width="3.5" stroke-dasharray="62 18" transform="rotate(-35 50 50)"/>
+  <circle cx="50" cy="50" r="19" stroke="#E88D2A" stroke-width="2.75" stroke-dasharray="44 16" transform="rotate(40 50 50)"/>
+  <!-- Precision caliper crosshair ticks & focal core -->
+  <path d="M50 26V33M50 67V74M26 50H33M67 50H74" stroke="#0E4F46" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="50" cy="50" r="8" fill="#148573"/>
+  <circle cx="50" cy="50" r="3.5" fill="#E88D2A"/>
+</svg>
