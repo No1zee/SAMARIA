@@ -26,6 +26,15 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/assets/aistudio/content_3A_2F_2Fcom.whatsapp.provider_d5fc19ea.pdf",
+        destination: "/assets/samaria-company-profile.pdf",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default withBundleAnalyzer(nextConfig);

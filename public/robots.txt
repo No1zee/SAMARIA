@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.samariatech.co.zw/sitemap.xml
+Sitemap: https://samariatech.co.zw/sitemap.xml

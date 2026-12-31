@@ -13,7 +13,7 @@ export const OFFICIAL_COMPANY = {
   email: 'info@samariatech.co.zw',
   officeHours: 'Mon–Fri, 08:00–17:00 CAT',
   auditOffer: 'Complimentary 30-minute IT Infrastructure & Compliance Audit',
-  profilePdfPath: '/assets/aistudio/content_3A_2F_2Fcom.whatsapp.provider_d5fc19ea.pdf',
+  profilePdfPath: '/assets/samaria-company-profile.pdf',
   profileDownloadName: 'Samaria-Tech-Company-Profile.pdf',
 } as const;
 

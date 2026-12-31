@@ -137,6 +137,20 @@ function detectContactSource(form) {
   return 'home-inline';
 }
 
+function notifyLead(kind, data) {
+  try {
+    if (typeof fetch !== 'function') return;
+    fetch('/api/lead-notify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ kind, data }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    // Non-blocking notification must never interrupt user confirmation flow
+  }
+}
+
 export async function submitContactInquiry(input) {
   const name = cleanText(input.name, CONSTRAINTS.NAME_MAX);
   const email = cleanText(input.email, CONSTRAINTS.EMAIL_MAX).toLowerCase();
@@ -180,6 +194,7 @@ export async function submitContactInquiry(input) {
         }, 12000);
       }),
     ]);
+    notifyLead('contact', { referenceCode, name, email, message, source, pagePath });
     return { id: docRef.id, referenceCode };
   } catch (error) {
     handleFirestoreError(error, OperationType.CREATE, collectionPath);
@@ -263,6 +278,24 @@ export async function submitScopeBrief(input) {
 
   try {
     const docRef = await addDoc(collection(db, collectionPath), payload);
+    notifyLead('scope', {
+      referenceCode,
+      name,
+      email,
+      company,
+      kickoff,
+      notes,
+      platformKey,
+      platformLabel,
+      capabilities: uniqueCaps,
+      velocityKey,
+      velocityLabel,
+      estimatedSprints,
+      estimatedWeeks,
+      complexity,
+      estimatedBudget,
+      presetOrigin,
+    });
     return { id: docRef.id, referenceCode };
   } catch (error) {
     handleFirestoreError(error, OperationType.CREATE, collectionPath);

@@ -17,10 +17,14 @@ test('official company identity matches verified 17-page Company Profile', () =>
   assert.equal(OFFICIAL_COMPANY.websiteDisplay, 'samariatech.co.zw');
   assert.equal(OFFICIAL_COMPANY.headquarters, 'Harare, Zimbabwe');
   assert.equal(
-    isOfficialProfileAssetPath('/assets/aistudio/content_3A_2F_2Fcom.whatsapp.provider_d5fc19ea.pdf'),
+    isOfficialProfileAssetPath('/assets/samaria-company-profile.pdf'),
     true,
   );
-  // Confidential HEMS quote PDF must never be treated as the official Company Profile
+  // Legacy WhatsApp aistudio path and confidential HEMS quote PDF must never be treated as the official Company Profile
+  assert.equal(
+    isOfficialProfileAssetPath('/assets/aistudio/content_3A_2F_2Fcom.whatsapp.provider_d5fc19ea.pdf'),
+    false,
+  );
   assert.equal(
     isOfficialProfileAssetPath('/assets/aistudio/content_3A_2F_2Fcom.whatsapp.provider_0f8b7efe.pdf'),
     false,

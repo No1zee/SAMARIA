@@ -4437,6 +4437,13 @@ body.bg-blog .main-body.is-full.is-bg-sand.is-essay {
   }
 }
 
-
-
-
+/* Bypass blocking preloader overlay so hero content paints immediately (LCP).
+   DOM elements remain present so existing GSAP/Webflow selectors stay error-free. */
+#preloader,
+.preloader-wrap,
+.preloader-overlay-in {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
