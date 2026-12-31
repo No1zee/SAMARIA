@@ -282,6 +282,91 @@ function setFieldGroupError(input, hasError) {
   }
 }
 
+function renderModalConfirmation(doneEl, form, referenceCode) {
+  if (!doneEl) return;
+  const SVG_NS = 'http://www.w3.org/2000/svg';
+  const card = document.createElement('div');
+  card.className = 'samaria-modal-confirm-card';
+
+  const seal = document.createElement('div');
+  seal.className = 'samaria-modal-confirm-seal';
+  seal.setAttribute('aria-hidden', 'true');
+  const svg = document.createElementNS(SVG_NS, 'svg');
+  svg.setAttribute('viewBox', '0 0 28 28');
+  svg.setAttribute('width', '22');
+  svg.setAttribute('height', '22');
+  svg.setAttribute('fill', 'none');
+  const circle = document.createElementNS(SVG_NS, 'circle');
+  circle.setAttribute('cx', '14');
+  circle.setAttribute('cy', '14');
+  circle.setAttribute('r', '12.5');
+  circle.setAttribute('stroke', 'currentColor');
+  circle.setAttribute('stroke-opacity', '0.38');
+  circle.setAttribute('stroke-width', '1.25');
+  const path = document.createElementNS(SVG_NS, 'path');
+  path.setAttribute('d', 'M9.2 14.3L12.5 17.6L19.1 10.8');
+  path.setAttribute('stroke', 'currentColor');
+  path.setAttribute('stroke-linecap', 'round');
+  path.setAttribute('stroke-linejoin', 'round');
+  path.setAttribute('stroke-width', '1.8');
+  svg.appendChild(circle);
+  svg.appendChild(path);
+  seal.appendChild(svg);
+  card.appendChild(seal);
+
+  const eyebrow = document.createElement('div');
+  eyebrow.className = 'samaria-modal-confirm-eyebrow';
+  eyebrow.textContent = 'Inquiry received';
+  card.appendChild(eyebrow);
+
+  const title = document.createElement('h3');
+  title.className = 'samaria-modal-confirm-title';
+  title.textContent = 'Message received.';
+  card.appendChild(title);
+
+  const body = document.createElement('p');
+  body.className = 'samaria-modal-confirm-body';
+  body.textContent = 'We\u2019ll reply within one business day.';
+  card.appendChild(body);
+
+  if (referenceCode) {
+    const refBadge = document.createElement('div');
+    refBadge.className = 'samaria-lead-ref';
+    refBadge.textContent = `Reference: ${referenceCode}`;
+    card.appendChild(refBadge);
+    doneEl.dataset.leadRef = referenceCode;
+  } else {
+    delete doneEl.dataset.leadRef;
+  }
+
+  const resetBtn = document.createElement('button');
+  resetBtn.type = 'button';
+  resetBtn.className = 'samaria-modal-reset-btn hoverable';
+  resetBtn.textContent = 'Send another message';
+  resetBtn.addEventListener('click', () => {
+    doneEl.style.display = 'none';
+    if (form) {
+      form.reset();
+      form.querySelectorAll('.form-field-group.is-error').forEach((grp) => {
+        grp.classList.remove('is-error');
+      });
+      form.querySelectorAll('input, textarea').forEach((el) => {
+        el.removeAttribute('aria-invalid');
+      });
+      form.hidden = false;
+      const firstInput = form.querySelector('input[name="name"], input');
+      if (firstInput) firstInput.focus();
+    }
+  });
+  card.appendChild(resetBtn);
+
+  doneEl.textContent = '';
+  doneEl.setAttribute('role', 'status');
+  doneEl.setAttribute('aria-live', 'polite');
+  doneEl.appendChild(card);
+  doneEl.style.display = 'block';
+}
+
 function wireContactForms() {
   const forms = document.querySelectorAll('.contact-form-block form, .modal-form form');
   if (!forms.length) return;
@@ -366,15 +451,19 @@ function wireContactForms() {
           });
           form.hidden = true;
           if (doneEl) {
-            let refBadge = doneEl.querySelector('.samaria-lead-ref');
-            if (!refBadge) {
-              refBadge = document.createElement('div');
-              refBadge.className = 'samaria-lead-ref';
-              doneEl.appendChild(refBadge);
+            if (form.closest('.contact-modal')) {
+              renderModalConfirmation(doneEl, form, result.referenceCode);
+            } else {
+              let refBadge = doneEl.querySelector('.samaria-lead-ref');
+              if (!refBadge) {
+                refBadge = document.createElement('div');
+                refBadge.className = 'samaria-lead-ref';
+                doneEl.appendChild(refBadge);
+              }
+              refBadge.textContent = `Reference: ${result.referenceCode}`;
+              doneEl.style.display = 'block';
+              doneEl.dataset.leadRef = result.referenceCode;
             }
-            refBadge.textContent = `Reference: ${result.referenceCode}`;
-            doneEl.style.display = 'block';
-            doneEl.dataset.leadRef = result.referenceCode;
           }
         }
       } catch {
@@ -398,6 +487,8 @@ function wireContactForms() {
     }, true);
   });
 }
+
+window.__samariaModalConfirm = renderModalConfirmation;
 
 window.__samariaLeads = {
   submitContactInquiry,

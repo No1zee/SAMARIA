@@ -441,3 +441,71 @@ export function selectNextTwinkleIndex(
   return pool[Math.floor(r * pool.length)];
 }
 
+export interface OpticalLogoParams {
+  aspect: number;
+  fillDensity: number;
+  contentSpan?: number;
+  targetArea?: number;
+}
+
+export interface OpticalLogoBox {
+  width: number;
+  height: number;
+  opticalScale: number;
+}
+
+/**
+ * Computes a normalized outer logo box so marks with different aspect ratios,
+ * ink fill densities, and internal viewBox whitespace read with equal visual
+ * weight across Voronoi facets.
+ */
+export function computeOpticalLogoBox(params: OpticalLogoParams): OpticalLogoBox {
+  const safeAspect = Number.isFinite(params.aspect)
+    ? Math.max(0.5, Math.min(3.2, params.aspect))
+    : 1;
+  const safeFill = Number.isFinite(params.fillDensity)
+    ? Math.max(0.1, Math.min(0.75, params.fillDensity))
+    : 0.24;
+  const safeSpan = Number.isFinite(params.contentSpan)
+    ? Math.max(0.5, Math.min(1, params.contentSpan as number))
+    : 0.9;
+  const targetArea = Number.isFinite(params.targetArea) && (params.targetArea as number) > 0
+    ? (params.targetArea as number)
+    : 5200;
+
+  const densityAdjust = Math.pow(0.24 / safeFill, 0.24);
+  const aspectDamp = safeAspect > 1.25 ? Math.pow(safeAspect, -0.08) : 1;
+  const effectiveArea = targetArea * densityAdjust * aspectDamp;
+  const spanAdjust = Math.max(0.92, Math.min(1.32, 0.88 / safeSpan));
+
+  const visibleWidth = Math.sqrt(effectiveArea * safeAspect);
+  const visibleHeight = visibleWidth / safeAspect;
+  const width = Math.round(visibleWidth * spanAdjust);
+  const height = Math.round(visibleHeight * spanAdjust);
+
+  return {
+    width,
+    height,
+    opticalScale: Number((densityAdjust * aspectDamp * spanAdjust).toFixed(4)),
+  };
+}
+
+/**
+ * Computes a responsive transform scale for a normalized logo box so it scales
+ * proportionally with its Voronoi cell while keeping its half-diagonal safely
+ * inside `inscribedRadius * 0.84`.
+ */
+export function computeCellLogoScale(
+  inscribedRadius: number,
+  boxWidth: number,
+  boxHeight: number,
+): number {
+  const safeRadius = Number.isFinite(inscribedRadius) ? Math.max(12, inscribedRadius) : 48;
+  const safeW = Number.isFinite(boxWidth) ? Math.max(1, boxWidth) : 82;
+  const safeH = Number.isFinite(boxHeight) ? Math.max(1, boxHeight) : 82;
+
+  const baseRatio = Math.max(0.56, Math.min(1.06, safeRadius / 80));
+  const halfDiag = Math.hypot(safeW * 0.5, safeH * 0.5);
+  const maxFitScale = (safeRadius * 0.84) / halfDiag;
+  return Math.min(baseRatio, maxFitScale);
+}

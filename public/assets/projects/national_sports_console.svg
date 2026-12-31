@@ -1,0 +1,304 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-64 -40 1728 1080" width="1600" height="1000" role="img" aria-label="National Sports Match-Day Ticketing and Fundraising Operations Console">
+  <defs>
+    <linearGradient id="ns-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B0E14"/>
+      <stop offset="55%" stop-color="#11151E"/>
+      <stop offset="100%" stop-color="#0D1017"/>
+    </linearGradient>
+    <linearGradient id="ns-panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#161B26"/>
+      <stop offset="100%" stop-color="#11151E"/>
+    </linearGradient>
+    <linearGradient id="ns-gold-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B0872B" stop-opacity="0.1"/>
+      <stop offset="50%" stop-color="#D4AF5A" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#B0872B" stop-opacity="0.1"/>
+    </linearGradient>
+    <linearGradient id="ns-bar-gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B0872B"/>
+      <stop offset="100%" stop-color="#D4AF5A"/>
+    </linearGradient>
+    <linearGradient id="ns-bar-burg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7D1538"/>
+      <stop offset="100%" stop-color="#B82A5B"/>
+    </linearGradient>
+    <radialGradient id="ns-pitch-glow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#1F3B2E" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#0E141C" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="ns-frame-clip">
+      <rect x="44" y="128" width="1512" height="824" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer Canvas (expanded to keep safe margin under scale: 1.06 parallax) -->
+  <rect x="-64" y="-40" width="1728" height="1080" fill="url(#ns-bg)"/>
+
+  <!-- Masthead matching HEMS Operations Console rhythm -->
+  <text x="48" y="64" fill="#FAF9F6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="36" font-weight="700" letter-spacing="-0.6">National Sports Platform</text>
+  <text x="48" y="96" fill="#8B94A7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" letter-spacing="0.4">Match-Day Operations Console // Dual-Rail Ticketing, Diaspora Fundraising &amp; Statutory Audit</text>
+  <rect x="48" y="114" width="1504" height="1" fill="#FFFFFF" fill-opacity="0.08"/>
+
+  <!-- Right Masthead Status Pills -->
+  <g transform="translate(1078, 42)">
+    <rect width="246" height="34" rx="17" fill="#131922" stroke="#263042" stroke-width="1"/>
+    <circle cx="18" cy="17" r="4.5" fill="#22C55E"/>
+    <text x="31" y="22" fill="#D5DBE7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="0.6">RAILS: ECOCASH + CARDS OK</text>
+  </g>
+  <g transform="translate(1338, 42)">
+    <rect width="214" height="34" rx="17" fill="#131922" stroke="#B0872B" stroke-opacity="0.45" stroke-width="1"/>
+    <circle cx="18" cy="17" r="4.5" fill="#D4AF5A"/>
+    <text x="31" y="22" fill="#E8CE8B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="0.6">CH. 12:07 AUDIT ACTIVE</text>
+  </g>
+
+  <!-- Main Console Window Frame -->
+  <rect x="44" y="128" width="1512" height="824" rx="14" fill="#0F131B" stroke="#2A3242" stroke-width="1.5"/>
+
+  <g clip-path="url(#ns-frame-clip)">
+    <!-- Window Top Chrome Bar -->
+    <rect x="44" y="128" width="1512" height="68" fill="#141923"/>
+    <line x1="44" y1="196" x2="1556" y2="196" stroke="#252D3D" stroke-width="1"/>
+
+    <!-- Window Dots -->
+    <circle cx="76" cy="162" r="6" fill="#FF5F57"/>
+    <circle cx="98" cy="162" r="6" fill="#FEBC2E"/>
+    <circle cx="120" cy="162" r="6" fill="#28C840"/>
+
+    <!-- Brand Mark in Chrome -->
+    <rect x="148" y="153" width="14" height="18" rx="3" fill="#7D1538"/>
+    <rect x="151" y="156" width="8" height="4" rx="1" fill="#D4AF5A"/>
+    <text x="174" y="168" fill="#FAF9F6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18" font-weight="700" letter-spacing="1.2">MATCH-DAY</text>
+
+    <!-- Search Input -->
+    <rect x="316" y="144" width="230" height="36" rx="8" fill="#0C1017" stroke="#252D3D" stroke-width="1"/>
+    <circle cx="338" cy="161" r="6" fill="none" stroke="#6B758A" stroke-width="1.5"/>
+    <line x1="342.5" y1="165.5" x2="346.5" y2="169.5" stroke="#6B758A" stroke-width="1.5" stroke-linecap="round"/>
+    <text x="356" y="167" fill="#6B758A" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="13">Quick lookup ticket / ref</text>
+    <rect x="506" y="151" width="28" height="22" rx="4" fill="#171D29" stroke="#2B3447"/>
+    <text x="520" y="166" text-anchor="middle" fill="#8B94A7" font-family="ui-monospace, monospace" font-size="11">⌘K</text>
+
+    <!-- Navigation Tabs -->
+    <g transform="translate(592, 144)">
+      <rect x="0" y="0" width="112" height="36" rx="8" fill="none"/>
+      <text x="56" y="23" text-anchor="middle" fill="#8B94A7" font-family="-apple-system, sans-serif" font-size="13" font-weight="500">Overview</text>
+
+      <rect x="116" y="0" width="128" height="36" rx="8" fill="#7D1538" stroke="#A62652" stroke-width="1"/>
+      <text x="180" y="23" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">Live Gates</text>
+
+      <rect x="248" y="0" width="112" height="36" rx="8" fill="none"/>
+      <text x="304" y="23" text-anchor="middle" fill="#8B94A7" font-family="-apple-system, sans-serif" font-size="13" font-weight="500">Fundraising</text>
+
+      <rect x="364" y="0" width="102" height="36" rx="8" fill="none"/>
+      <text x="415" y="23" text-anchor="middle" fill="#8B94A7" font-family="-apple-system, sans-serif" font-size="13" font-weight="500">Settlement</text>
+
+      <rect x="470" y="0" width="96" height="36" rx="8" fill="none"/>
+      <text x="518" y="23" text-anchor="middle" fill="#8B94A7" font-family="-apple-system, sans-serif" font-size="13" font-weight="500">Audit Log</text>
+    </g>
+
+    <!-- Live Badge Right -->
+    <g transform="translate(1284, 144)">
+      <rect width="244" height="36" rx="18" fill="#0C1017" stroke="#252D3D"/>
+      <circle cx="20" cy="18" r="4" fill="#EF4444"/>
+      <text x="34" y="23" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="12" font-weight="600">QUALIFIER · KO 15:00</text>
+      <rect x="184" y="8" width="48" height="20" rx="10" fill="#7D1538" fill-opacity="0.35" stroke="#B82A5B" stroke-opacity="0.6"/>
+      <text x="208" y="22" text-anchor="middle" fill="#F9B4CB" font-family="ui-monospace, monospace" font-size="10" font-weight="600">LIVE</text>
+    </g>
+
+    <!-- 4-Column KPI Strip -->
+    <g transform="translate(44, 196)">
+      <rect x="0" y="0" width="1512" height="142" fill="#10141C"/>
+      <line x1="0" y1="142" x2="1512" y2="142" stroke="#252D3D" stroke-width="1"/>
+      <line x1="378" y1="22" x2="378" y2="120" stroke="#252D3D" stroke-width="1"/>
+      <line x1="756" y1="22" x2="756" y2="120" stroke="#252D3D" stroke-width="1"/>
+      <line x1="1134" y1="22" x2="1134" y2="120" stroke="#252D3D" stroke-width="1"/>
+
+      <!-- KPI 1 -->
+      <text x="36" y="64" fill="#FAF9F6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="44" font-weight="700">48,920</text>
+      <text x="220" y="64" fill="#6B758A" font-family="-apple-system, sans-serif" font-size="18">/ 60,000</text>
+      <text x="36" y="96" fill="#9CA3AF" font-family="-apple-system, sans-serif" font-size="15">Digital tickets issued</text>
+      <text x="36" y="118" fill="#22C55E" font-family="ui-monospace, monospace" font-size="12">▲ 81.5% bowl capacity allocated</text>
+
+      <!-- KPI 2 -->
+      <text x="414" y="64" fill="#22C55E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="44" font-weight="700">99.98%</text>
+      <text x="414" y="96" fill="#9CA3AF" font-family="-apple-system, sans-serif" font-size="15">Match-day edge cache hit</text>
+      <text x="414" y="118" fill="#6B758A" font-family="ui-monospace, monospace" font-size="12">Zero downtime across 142k RPS peak</text>
+
+      <!-- KPI 3 -->
+      <text x="792" y="64" fill="#D4AF5A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="44" font-weight="700">$142,680</text>
+      <text x="792" y="96" fill="#9CA3AF" font-family="-apple-system, sans-serif" font-size="15">Dual-rail &amp; diaspora ledger</text>
+      <text x="792" y="118" fill="#8B94A7" font-family="ui-monospace, monospace" font-size="12">EcoCash · InnBucks · Visa / MC</text>
+
+      <!-- KPI 4 -->
+      <text x="1170" y="64" fill="#FAF9F6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="44" font-weight="700">38 ms</text>
+      <text x="1170" y="96" fill="#9CA3AF" font-family="-apple-system, sans-serif" font-size="15">Gate QR verification p95</text>
+      <text x="1170" y="118" fill="#22C55E" font-family="ui-monospace, monospace" font-size="12">● 18 turnstile clusters synced</text>
+    </g>
+
+    <!-- Left Pane: Ticketing & Dual-Rail Settlement Ledger -->
+    <g transform="translate(76, 368)">
+      <rect width="584" height="552" rx="10" fill="url(#ns-panel)" stroke="#262F40" stroke-width="1"/>
+
+      <!-- Segmented Tabs -->
+      <rect x="20" y="20" width="544" height="40" rx="7" fill="#0C1017" stroke="#222A3A"/>
+      <rect x="24" y="24" width="176" height="32" rx="5" fill="#1E2636" stroke="#36425A"/>
+      <text x="112" y="45" text-anchor="middle" fill="#FAF9F6" font-family="-apple-system, sans-serif" font-size="13" font-weight="600">All Gates (18)</text>
+      <text x="292" y="45" text-anchor="middle" fill="#8B94A7" font-family="-apple-system, sans-serif" font-size="13">Settlement</text>
+      <text x="468" y="45" text-anchor="middle" fill="#8B94A7" font-family="-apple-system, sans-serif" font-size="13">Fundraising</text>
+
+      <!-- Active Row 1 -->
+      <g transform="translate(20, 78)">
+        <rect width="544" height="100" rx="8" fill="#121824" stroke="#B0872B" stroke-width="1.4"/>
+        <text x="20" y="34" fill="#FAF9F6" font-family="ui-monospace, monospace" font-size="16" font-weight="700">GATE-N1 · North Stand</text>
+        <rect x="406" y="16" width="118" height="24" rx="12" fill="#22C55E" fill-opacity="0.14" stroke="#22C55E" stroke-opacity="0.4"/>
+        <text x="465" y="32" text-anchor="middle" fill="#4ADE80" font-family="ui-monospace, monospace" font-size="11" font-weight="600">● 312 / min</text>
+        <text x="20" y="59" fill="#9CA3AF" font-family="-apple-system, sans-serif" font-size="13">QR Verified · 9,420 admitted · Zero duplicate scans</text>
+        <rect x="20" y="74" width="430" height="6" rx="3" fill="#202838"/>
+        <rect x="20" y="74" width="388" height="6" rx="3" fill="url(#ns-bar-gold)"/>
+        <text x="524" y="81" text-anchor="end" fill="#D4AF5A" font-family="ui-monospace, monospace" font-size="12" font-weight="600">90%</text>
+      </g>
+
+      <!-- Row 2 -->
+      <g transform="translate(20, 192)">
+        <rect width="544" height="92" rx="8" fill="#10151F" stroke="#232B3A"/>
+        <text x="20" y="33" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="16" font-weight="600">ECOCASH-ZW · Local Rail</text>
+        <rect x="412" y="15" width="112" height="24" rx="12" fill="#7D1538" fill-opacity="0.28" stroke="#B82A5B" stroke-opacity="0.5"/>
+        <text x="468" y="31" text-anchor="middle" fill="#F9B4CB" font-family="ui-monospace, monospace" font-size="11" font-weight="600">$68,420</text>
+        <text x="20" y="58" fill="#8B94A7" font-family="-apple-system, sans-serif" font-size="13">24,180 tickets settled · Instant SMS + QR receipt</text>
+        <text x="20" y="78" fill="#6B758A" font-family="ui-monospace, monospace" font-size="11">REF: NS-ZW-8842 · RECONCILED · 14:42 CAT</text>
+      </g>
+
+      <!-- Row 3 -->
+      <g transform="translate(20, 298)">
+        <rect width="544" height="92" rx="8" fill="#10151F" stroke="#232B3A"/>
+        <text x="20" y="33" fill="#E5E7EB" font-family="ui-monospace, monospace" font-size="16" font-weight="600">DIASPORA · Visa / MC</text>
+        <rect x="412" y="15" width="112" height="24" rx="12" fill="#B0872B" fill-opacity="0.16" stroke="#D4AF5A" stroke-opacity="0.45"/>
+        <text x="468" y="31" text-anchor="middle" fill="#E8CE8B" font-family="ui-monospace, monospace" font-size="11" font-weight="600">$54,190</text>
+        <text x="20" y="58" fill="#8B94A7" font-family="-apple-system, sans-serif" font-size="13">UK, SA &amp; EU fan donations + hospitality passes</text>
+        <text x="20" y="78" fill="#6B758A" font-family="ui-monospace, monospace" font-size="11">REF: NS-INT-3190 · IMMUTABLE LEDGER VERIFIED</text>
+      </g>
+
+      <!-- Row 4 -->
+      <g transform="translate(20, 404)">
+        <rect width="544" height="128" rx="8" fill="#0E131C" stroke="#232B3A"/>
+        <text x="20" y="30" fill="#D4AF5A" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.4">RECENT AUDIT &amp; STOREFRONT EVENTS</text>
+        <line x1="20" y1="42" x2="524" y2="42" stroke="#232B3A"/>
+        <circle cx="28" cy="64" r="3.5" fill="#22C55E"/>
+        <text x="42" y="68" fill="#D1D5DB" font-family="ui-monospace, monospace" font-size="12">14:43:08  Batch #409 jersey orders dispatched (142 units)</text>
+        <circle cx="28" cy="89" r="3.5" fill="#D4AF5A"/>
+        <text x="42" y="93" fill="#D1D5DB" font-family="ui-monospace, monospace" font-size="12">14:42:51  Auto-scaled ISR edge nodes (6 → 14 clusters)</text>
+        <circle cx="28" cy="114" r="3.5" fill="#B82A5B"/>
+        <text x="42" y="118" fill="#D1D5DB" font-family="ui-monospace, monospace" font-size="12">14:42:19  Hash-chained donor receipt sealed (SHA-256)</text>
+      </g>
+    </g>
+
+    <!-- Right Pane: Stadium Sector Capacity & Turnstile Throughput -->
+    <g transform="translate(684, 368)">
+      <rect width="840" height="552" rx="10" fill="url(#ns-panel)" stroke="#262F40" stroke-width="1"/>
+      <rect x="1" y="1" width="838" height="550" rx="9" fill="url(#ns-pitch-glow)"/>
+
+      <!-- Header inside right pane -->
+      <text x="28" y="38" fill="#FAF9F6" font-family="-apple-system, sans-serif" font-size="16" font-weight="600">National Stadium · Sector Capacity &amp; Turnstile Telemetry</text>
+      <text x="812" y="38" text-anchor="end" fill="#8B94A7" font-family="ui-monospace, monospace" font-size="12">HARARE · -17.8216° S, 30.9964° E</text>
+      <line x1="28" y1="54" x2="812" y2="54" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+      <!-- Subtle grid behind bowl -->
+      <g stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1">
+        <line x1="140" y1="54" x2="140" y2="412"/>
+        <line x1="280" y1="54" x2="280" y2="412"/>
+        <line x1="420" y1="54" x2="420" y2="412"/>
+        <line x1="560" y1="54" x2="560" y2="412"/>
+        <line x1="700" y1="54" x2="700" y2="412"/>
+        <line x1="28" y1="145" x2="812" y2="145"/>
+        <line x1="28" y1="236" x2="812" y2="236"/>
+        <line x1="28" y1="327" x2="812" y2="327"/>
+      </g>
+
+      <!-- Architectural Stadium Bowl Diagram -->
+      <g transform="translate(420, 234)">
+        <!-- Outer telemetry rings -->
+        <ellipse cx="0" cy="0" rx="286" ry="154" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-dasharray="4 6"/>
+        <ellipse cx="0" cy="0" rx="254" ry="136" fill="#0E131B" stroke="#2D3749" stroke-width="1.5"/>
+
+        <!-- Stadium bowl tier arcs -->
+        <!-- North Stand (Gold Active) -->
+        <path d="M -135 -122 A 242 128 0 0 1 135 -122 L 106 -94 A 192 98 0 0 0 -106 -94 Z" fill="#B0872B" fill-opacity="0.28" stroke="#D4AF5A" stroke-width="1.5"/>
+        <text x="0" y="-105" text-anchor="middle" fill="#F2DCA1" font-family="ui-monospace, monospace" font-size="11" font-weight="700">NORTH · 90%</text>
+
+        <!-- South Stand -->
+        <path d="M -135 122 A 242 128 0 0 0 135 122 L 106 94 A 192 98 0 0 1 -106 94 Z" fill="#22C55E" fill-opacity="0.16" stroke="#4ADE80" stroke-opacity="0.65" stroke-width="1.2"/>
+        <text x="0" y="113" text-anchor="middle" fill="#86EFAC" font-family="ui-monospace, monospace" font-size="11" font-weight="700">SOUTH · 76%</text>
+
+        <!-- West Stand / VIP Hospitality (Burgundy Active) -->
+        <path d="M -238 -48 A 242 128 0 0 0 -238 48 L -186 38 A 192 98 0 0 1 -186 -38 Z" fill="#7D1538" fill-opacity="0.45" stroke="#D94B7A" stroke-width="1.5"/>
+        <text x="-214" y="4" text-anchor="middle" fill="#F9B4CB" font-family="ui-monospace, monospace" font-size="10" font-weight="700" transform="rotate(-90 -214 4)">VIP · 96%</text>
+
+        <!-- East Stand -->
+        <path d="M 238 -48 A 242 128 0 0 1 238 48 L 186 38 A 192 98 0 0 0 186 -38 Z" fill="#3B82F6" fill-opacity="0.18" stroke="#60A5FA" stroke-opacity="0.65" stroke-width="1.2"/>
+        <text x="214" y="4" text-anchor="middle" fill="#BFDBFE" font-family="ui-monospace, monospace" font-size="10" font-weight="700" transform="rotate(90 214 4)">EAST · 84%</text>
+
+        <!-- Inner Field / Pitch -->
+        <rect x="-152" y="-74" width="304" height="148" rx="4" fill="#132A21" stroke="#3E6B55" stroke-width="1.4"/>
+        <!-- Pitch markings -->
+        <line x1="0" y1="-74" x2="0" y2="74" stroke="#7BA68F" stroke-opacity="0.48" stroke-width="1.2"/>
+        <circle cx="0" cy="0" r="26" fill="none" stroke="#7BA68F" stroke-opacity="0.48" stroke-width="1.2"/>
+        <circle cx="0" cy="0" r="2.5" fill="#D4AF5A"/>
+        <!-- Penalty boxes -->
+        <rect x="-152" y="-42" width="44" height="84" fill="none" stroke="#7BA68F" stroke-opacity="0.48" stroke-width="1.2"/>
+        <rect x="-152" y="-22" width="18" height="44" fill="none" stroke="#7BA68F" stroke-opacity="0.48" stroke-width="1.2"/>
+        <rect x="108" y="-42" width="44" height="84" fill="none" stroke="#7BA68F" stroke-opacity="0.48" stroke-width="1.2"/>
+        <rect x="134" y="-22" width="18" height="44" fill="none" stroke="#7BA68F" stroke-opacity="0.48" stroke-width="1.2"/>
+
+        <!-- Gate beacon pins -->
+        <circle cx="0" cy="-136" r="5" fill="#D4AF5A"/>
+        <circle cx="0" cy="-136" r="10" fill="#D4AF5A" fill-opacity="0.22"/>
+        <circle cx="-254" cy="0" r="5" fill="#D94B7A"/>
+        <circle cx="-254" cy="0" r="10" fill="#D94B7A" fill-opacity="0.22"/>
+        <circle cx="254" cy="0" r="5" fill="#60A5FA"/>
+        <circle cx="0" cy="136" r="5" fill="#4ADE80"/>
+      </g>
+
+      <!-- Bottom Throughput Bars Card -->
+      <g transform="translate(28, 418)">
+        <rect width="784" height="114" rx="8" fill="#0C1017" stroke="#232B3A"/>
+        <text x="20" y="28" fill="#9CA3AF" font-family="ui-monospace, monospace" font-size="11" letter-spacing="1.2">TURNSTILE THROUGHPUT · LAST 30 MINUTES</text>
+        <text x="764" y="28" text-anchor="end" fill="#4ADE80" font-family="ui-monospace, monospace" font-size="11" font-weight="600">PEAK 1,840 ADMISSIONS / MIN</text>
+
+        <!-- Bar Sparkline -->
+        <g transform="translate(20, 44)">
+          <rect x="0"   y="34" width="18" height="22" rx="2" fill="#283447"/>
+          <rect x="26"  y="28" width="18" height="28" rx="2" fill="#283447"/>
+          <rect x="52"  y="22" width="18" height="34" rx="2" fill="#324159"/>
+          <rect x="78"  y="26" width="18" height="30" rx="2" fill="#324159"/>
+          <rect x="104" y="18" width="18" height="38" rx="2" fill="#3F506D"/>
+          <rect x="130" y="14" width="18" height="42" rx="2" fill="#3F506D"/>
+          <rect x="156" y="20" width="18" height="36" rx="2" fill="#3F506D"/>
+          <rect x="182" y="10" width="18" height="46" rx="2" fill="#B0872B" fill-opacity="0.72"/>
+          <rect x="208" y="6"  width="18" height="50" rx="2" fill="#B0872B" fill-opacity="0.82"/>
+          <rect x="234" y="12" width="18" height="44" rx="2" fill="#B0872B" fill-opacity="0.78"/>
+          <rect x="260" y="4"  width="18" height="52" rx="2" fill="#D4AF5A"/>
+          <rect x="286" y="0"  width="18" height="56" rx="2" fill="#D4AF5A"/>
+          <rect x="312" y="8"  width="18" height="48" rx="2" fill="#D4AF5A"/>
+          <rect x="338" y="14" width="18" height="42" rx="2" fill="#B0872B"/>
+          <rect x="364" y="10" width="18" height="46" rx="2" fill="#7D1538"/>
+          <rect x="390" y="6"  width="18" height="50" rx="2" fill="#9E1E4A"/>
+          <rect x="416" y="12" width="18" height="44" rx="2" fill="#9E1E4A"/>
+          <rect x="442" y="16" width="18" height="40" rx="2" fill="#7D1538"/>
+          <rect x="468" y="20" width="18" height="36" rx="2" fill="#B0872B" fill-opacity="0.78"/>
+          <rect x="494" y="18" width="18" height="38" rx="2" fill="#B0872B" fill-opacity="0.85"/>
+          <rect x="520" y="14" width="18" height="42" rx="2" fill="#D4AF5A"/>
+          <rect x="546" y="22" width="18" height="34" rx="2" fill="#3F506D"/>
+          <rect x="572" y="26" width="18" height="30" rx="2" fill="#3F506D"/>
+          <rect x="598" y="20" width="18" height="36" rx="2" fill="#3F506D"/>
+          <rect x="624" y="16" width="18" height="40" rx="2" fill="#B0872B" fill-opacity="0.82"/>
+          <rect x="650" y="12" width="18" height="44" rx="2" fill="#D4AF5A"/>
+          <rect x="676" y="18" width="18" height="38" rx="2" fill="#B0872B"/>
+          <rect x="702" y="24" width="18" height="32" rx="2" fill="#3F506D"/>
+          <rect x="728" y="20" width="18" height="36" rx="2" fill="#4ADE80" fill-opacity="0.7"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- Sovereign Gold Bottom Crown Accent -->
+    <rect x="44" y="950" width="1512" height="2" fill="url(#ns-gold-line)"/>
+  </g>
+</svg>

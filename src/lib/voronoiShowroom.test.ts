@@ -6,7 +6,9 @@ import {
   TWINKLE_MAX_DURATION,
   TWINKLE_MIN_DURATION,
   computeAfterglowLevel,
+  computeCellLogoScale,
   computeLogoColorReveal,
+  computeOpticalLogoBox,
   computePowerVoronoiCells,
   computeTwinkleEnvelope,
   generateBalancedHomePositions,
@@ -174,3 +176,44 @@ test('selectNextTwinkleIndex avoids repeating lastIndex when alternatives exist'
   assert.equal(selectNextTwinkleIndex(3, [true, false, true], 0, 1.5), 2);
 });
 
+test('computeOpticalLogoBox balances ink mass across heavy discs and airy marks', () => {
+  const heavy = computeOpticalLogoBox({ aspect: 1.0, fillDensity: 0.5, contentSpan: 0.9 });
+  const airy = computeOpticalLogoBox({ aspect: 1.0, fillDensity: 0.185, contentSpan: 0.9 });
+
+  const heavyArea = heavy.width * heavy.height;
+  const airyArea = airy.width * airy.height;
+  assert.ok(heavyArea < airyArea, `expected heavy disc area (${heavyArea}) < airy mark area (${airyArea})`);
+
+  const heavyMass = heavyArea * Math.sqrt(0.5);
+  const airyMass = airyArea * Math.sqrt(0.185);
+  const ratio = heavyMass / airyMass;
+  assert.ok(ratio > 0.75 && ratio < 1.35, `expected balanced ink mass ratio, got ${ratio.toFixed(2)}`);
+});
+
+test('computeOpticalLogoBox lifts internally padded viewBoxes and preserves aspect ratio', () => {
+  const tight = computeOpticalLogoBox({ aspect: 1.0, fillDensity: 0.24, contentSpan: 0.9 });
+  const padded = computeOpticalLogoBox({ aspect: 1.0, fillDensity: 0.24, contentSpan: 0.65 });
+  assert.ok(padded.width > tight.width && padded.height > tight.height);
+
+  const wide = computeOpticalLogoBox({ aspect: 2.15, fillDensity: 0.217, contentSpan: 0.91 });
+  const wideAspect = wide.width / wide.height;
+  assert.ok(Math.abs(wideAspect - 2.15) < 0.08, `expected aspect ~2.15, got ${wideAspect.toFixed(2)}`);
+});
+
+test('computeCellLogoScale keeps wide and square logos inside inscribed cell radius', () => {
+  const cases = [
+    { r: 44, w: 108, h: 50 },
+    { r: 62, w: 96, h: 96 },
+    { r: 96, w: 108, h: 50 },
+    { r: 112, w: 72, h: 72 },
+  ];
+  for (const c of cases) {
+    const scale = computeCellLogoScale(c.r, c.w, c.h);
+    assert.ok(Number.isFinite(scale) && scale > 0);
+    const halfDiag = Math.hypot(c.w * scale * 0.5, c.h * scale * 0.5);
+    assert.ok(
+      halfDiag <= c.r * 0.84 + 1e-6,
+      `halfDiag (${halfDiag.toFixed(1)}) exceeded limit (${(c.r * 0.84).toFixed(1)}) for r=${c.r}`,
+    );
+  }
+});

@@ -18,6 +18,9 @@
       accentColor: '#C81E32',
       logoSrc: '/assets/clients/hems.png',
       logoMode: 'transparent-wide',
+      aspect: 2.15,
+      fillDensity: 0.217,
+      contentSpan: 0.91,
     },
     {
       id: 'shamwari-yerwendo',
@@ -27,6 +30,9 @@
       sector: 'Counselling & Mental Health',
       accentColor: '#14442A',
       logoSrc: '/assets/clients/shamwari-yerwendo.png',
+      aspect: 1.21,
+      fillDensity: 0.501,
+      contentSpan: 0.92,
     },
     {
       id: 'cg-gas',
@@ -36,6 +42,9 @@
       sector: 'Energy & Water Heating',
       accentColor: '#D96B27',
       logoSrc: '/assets/clients/cg-gas.png',
+      aspect: 1.02,
+      fillDensity: 0.249,
+      contentSpan: 0.92,
     },
     {
       id: 'connectlink-properties',
@@ -45,6 +54,9 @@
       sector: 'Construction & Fitted Interiors',
       accentColor: '#B0872B',
       logoSrc: '/assets/clients/connectlink.svg',
+      aspect: 1.0,
+      fillDensity: 0.21,
+      contentSpan: 0.66,
     },
     {
       id: 'wayne-grey',
@@ -54,6 +66,9 @@
       sector: 'Construction & Engineering',
       accentColor: '#3D5A80',
       logoSrc: '/assets/clients/wayne-grey.png',
+      aspect: 1.14,
+      fillDensity: 0.395,
+      contentSpan: 0.88,
     },
     {
       id: 'disability-digest',
@@ -63,6 +78,9 @@
       sector: 'Accessibility & Advocacy',
       accentColor: '#2A6F97',
       emblem: 'disability-digest',
+      aspect: 1.03,
+      fillDensity: 0.255,
+      contentSpan: 0.65,
     },
     {
       id: 'gabe-ram',
@@ -73,6 +91,9 @@
       accentColor: '#1F7A8C',
       logoSrc: '/assets/clients/gabe-ram.webp',
       logoMode: 'transparent-wide',
+      aspect: 1.64,
+      fillDensity: 0.185,
+      contentSpan: 0.9,
     },
     {
       id: 'tepo-industrial',
@@ -82,6 +103,9 @@
       sector: 'Industrial Inspection & NDT',
       accentColor: '#148573',
       logoSrc: '/assets/clients/tepo-industrial.svg',
+      aspect: 1.0,
+      fillDensity: 0.195,
+      contentSpan: 0.78,
     },
     {
       id: 'yakontent',
@@ -92,6 +116,9 @@
       accentColor: '#9A6B2F',
       logoSrc: '/assets/clients/yakontent.svg',
       logoMode: 'transparent-wide',
+      aspect: 1.79,
+      fillDensity: 0.235,
+      contentSpan: 0.94,
     },
   ];
 
@@ -149,6 +176,44 @@
     var bl = Math.round(a.b + (b.b - a.b) * u);
     var alpha = a.a + (b.a - a.a) * u;
     return 'rgba(' + r + ', ' + g + ', ' + bl + ', ' + alpha.toFixed(3) + ')';
+  }
+
+  function computeOpticalLogoBox(params) {
+    var safeAspect = isFinite(params.aspect)
+      ? Math.max(0.5, Math.min(3.2, params.aspect))
+      : 1;
+    var safeFill = isFinite(params.fillDensity)
+      ? Math.max(0.1, Math.min(0.75, params.fillDensity))
+      : 0.24;
+    var safeSpan = isFinite(params.contentSpan)
+      ? Math.max(0.5, Math.min(1, params.contentSpan))
+      : 0.9;
+    var targetArea = isFinite(params.targetArea) && params.targetArea > 0
+      ? params.targetArea
+      : 5200;
+
+    var densityAdjust = Math.pow(0.24 / safeFill, 0.24);
+    var aspectDamp = safeAspect > 1.25 ? Math.pow(safeAspect, -0.08) : 1;
+    var effectiveArea = targetArea * densityAdjust * aspectDamp;
+    var spanAdjust = Math.max(0.92, Math.min(1.32, 0.88 / safeSpan));
+
+    var visibleWidth = Math.sqrt(effectiveArea * safeAspect);
+    var visibleHeight = visibleWidth / safeAspect;
+    return {
+      width: Math.round(visibleWidth * spanAdjust),
+      height: Math.round(visibleHeight * spanAdjust),
+      opticalScale: Number((densityAdjust * aspectDamp * spanAdjust).toFixed(4)),
+    };
+  }
+
+  function computeCellLogoScale(inscribedRadius, boxWidth, boxHeight) {
+    var safeRadius = isFinite(inscribedRadius) ? Math.max(12, inscribedRadius) : 48;
+    var safeW = isFinite(boxWidth) ? Math.max(1, boxWidth) : 82;
+    var safeH = isFinite(boxHeight) ? Math.max(1, boxHeight) : 82;
+    var baseRatio = Math.max(0.56, Math.min(1.06, safeRadius / 80));
+    var halfDiag = Math.hypot(safeW * 0.5, safeH * 0.5);
+    var maxFitScale = (safeRadius * 0.84) / halfDiag;
+    return Math.min(baseRatio, maxFitScale);
   }
 
   function computeAfterglowLevel(elapsedSinceRelease, holdDuration, fadeDuration) {
@@ -759,15 +824,23 @@
       strokePaths.push(strokePath);
 
       var logoNode = document.createElement('div');
+      var logoBox = computeOpticalLogoBox({
+        aspect: client.aspect,
+        fillDensity: client.fillDensity,
+        contentSpan: client.contentSpan,
+      });
       logoNode.className = 'samaria-voronoi-logo';
       logoNode.setAttribute('data-client-id', client.id);
       logoNode.setAttribute('data-color-reveal', '0.00');
       if (client.logoMode) logoNode.setAttribute('data-logo-mode', client.logoMode);
+      logoNode.style.setProperty('--logo-box-w', logoBox.width + 'px');
+      logoNode.style.setProperty('--logo-box-h', logoBox.height + 'px');
       logoNode.style.setProperty('--facet-accent', client.accentColor);
       logoNode.style.setProperty('--facet-accent-rgb', rgb.r + ', ' + rgb.g + ', ' + rgb.b);
       logoNode.style.setProperty('--color-reveal', '0');
       logoNode.style.setProperty('--twinkle-glint', '0');
       logoNode.style.setProperty('--emblem-accent-fill', lerpRgbString(REST_INK_RGB, rgb, 0));
+      logoNode.__samariaLogoBox = logoBox;
 
       if (client.logoSrc) {
         var img = document.createElement('img');
@@ -1254,8 +1327,7 @@
           py = Math.max(-7, Math.min(7, (pointer.y - cell.centroid.y) * 0.065));
         }
 
-        var isWide = Boolean(CLIENTS[k].logoMode === 'transparent-wide');
-        var basePx = Math.max(44, Math.min(isWide ? 108 : 88, site.smoothedRadius * (isWide ? 1.14 : 1.0)));
+        var box = logoEls[k].__samariaLogoBox || { width: 82, height: 82 };
         var scaleMult = 1;
         if (prefersReduced) {
           scaleMult = 1;
@@ -1268,7 +1340,7 @@
         } else {
           scaleMult = 1 + Math.max(0.045 * effTwinkleGlint, 0.05 * st.afterglow);
         }
-        var scaleFactor = (basePx / 82) * scaleMult;
+        var scaleFactor = computeCellLogoScale(site.smoothedRadius, box.width, box.height) * scaleMult;
 
         logoEls[k].style.transform =
           'translate3d(' +
